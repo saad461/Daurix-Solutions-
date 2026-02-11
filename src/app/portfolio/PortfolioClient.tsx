@@ -8,7 +8,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { type Project } from "@/lib/data";
 
-const categories = ["All", "SaaS", "E-commerce", "Health-Tech", "Ed-Tech", "Non-Profit"];
+const categories = ["All", "SaaS", "E-commerce", "Health-Tech", "Ed-Tech", "Non-Profit", "Industrial SaaS", "Non-Profit ERP", "Luxury E-commerce"];
 
 export default function PortfolioClient({ projects }: { projects: Project[] }) {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -70,9 +70,14 @@ export default function PortfolioClient({ projects }: { projects: Project[] }) {
                   <p className="text-brand-offwhite/60 text-sm leading-relaxed mb-6 line-clamp-2">
                     {project.description}
                   </p>
-                  <Link href={project.url} target="_blank" className="inline-flex items-center gap-2 text-brand-blue font-bold text-sm group/link">
-                    View Project <ArrowUpRight size={16} className="group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
-                  </Link>
+                  <div className="flex flex-col gap-4">
+                    <Link href={`/portfolio/${project.slug}`} className="inline-flex items-center gap-2 text-brand-blue font-bold text-sm group/link">
+                      View Case Study <ArrowUpRight size={16} className="group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform" />
+                    </Link>
+                    <Link href={project.url} target="_blank" className="inline-flex items-center gap-2 text-brand-offwhite/40 hover:text-brand-offwhite font-bold text-sm transition-colors">
+                      Visit Live Site
+                    </Link>
+                  </div>
                 </div>
               </motion.div>
             ))}

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import PortfolioClient from "./PortfolioClient";
 import { getProjects } from "@/lib/data";
 import { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -38,7 +39,9 @@ export default function PortfolioPage() {
             See How We Can Elevate <br />
             Your Next Project.
           </h2>
-          <Button size="lg" className="px-10">Discuss Your Project</Button>
+          <Link href="/contact">
+            <Button size="lg" className="px-10">Discuss Your Project</Button>
+          </Link>
         </div>
       </Section>
     </div>

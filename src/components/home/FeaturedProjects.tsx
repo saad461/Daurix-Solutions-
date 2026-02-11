@@ -77,7 +77,7 @@ export const FeaturedProjects = ({ projects }: { projects: Project[] }) => {
                   {project.description}
                 </p>
                 <div className="flex flex-wrap gap-6">
-                  <Link href="/portfolio">
+                  <Link href={`/portfolio/${project.slug}`}>
                     <Button size="md" className="group/btn">
                       View Case Study
                     </Button>
