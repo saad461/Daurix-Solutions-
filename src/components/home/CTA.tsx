@@ -14,7 +14,7 @@ export const CTA = () => {
           <span className="text-brand-blue">Remarkable?</span>
         </h2>
         <p className="text-lg md:text-xl text-brand-offwhite/60 max-w-2xl mx-auto mb-12">
-          Let's discuss how we can help you architect your next digital success story.
+          Let&apos;s discuss how we can help you architect your next digital success story.
           Free consultations available.
         </p>
         <Link href="/contact">

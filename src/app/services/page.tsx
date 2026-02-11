@@ -3,6 +3,12 @@ import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import ServicesClient from "./ServicesClient";
 import { getServices } from "@/lib/data";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description: "Bespoke software development, SaaS engineering, and digital strategy. Discover how Daurix Solutions powers your growth through technical excellence.",
+};
 
 async function ServicesContent() {
   const services = await getServices();
@@ -30,7 +36,7 @@ export default function ServicesPage() {
 
       <Section className="py-0">
         <div className="text-center py-20 border-t border-white/5">
-           <h2 className="text-3xl font-bold mb-8 font-montserrat">Let's Discuss Your Specific Needs.</h2>
+           <h2 className="text-3xl font-bold mb-8 font-montserrat">Let&apos;s Discuss Your Specific Needs.</h2>
            <Button size="lg" className="px-12">Request a Consultation</Button>
         </div>
       </Section>
