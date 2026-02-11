@@ -21,7 +21,7 @@ const projects: Project[] = [
     category: "Industrial SaaS",
     slug: "byon-site",
     description: "Precision SVG optimization platform for industrial laser cutting. Engineered for high-accuracy path simplification and production-ready CAD exports.",
-    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=1200",
+    image: "/projects/byon-site.png",
     url: "https://byon.site",
     techStack: ["Next.js", "TypeScript", "Rust/Wasm", "Tailwind CSS", "Vercel"]
   },
@@ -30,7 +30,7 @@ const projects: Project[] = [
     category: "Non-Profit ERP",
     slug: "aaleimran-welfare",
     description: "Enterprise-grade financial transparency and donation management system for non-profit organizations, focusing on real-time auditing and community impact reporting.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200",
+    image: "/projects/aaleimran-welfare.png",
     url: "https://aaleimranwelfare.org",
     techStack: ["Next.js", "Supabase", "Node.js", "Tailwind CSS", "D3.js"]
   },
@@ -39,7 +39,7 @@ const projects: Project[] = [
     category: "Luxury E-commerce",
     slug: "musarat-boutique",
     description: "High-end luxury fashion e-commerce experience featuring a bespoke headless checkout, real-time inventory synchronization, and immersive brand storytelling.",
-    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1200",
+    image: "/projects/musarat-boutique.png",
     url: "https://musaratbotique.store",
     techStack: ["Next.js", "Shopify API", "Framer Motion", "Tailwind CSS", "Stripe"]
   },
@@ -48,7 +48,7 @@ const projects: Project[] = [
     category: "Health-Tech",
     slug: "fitneura",
     description: "Advanced fitness intelligence platform featuring 20+ clinical-grade calculation tools and personalized workout generation based on biometric data.",
-    image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=1200",
+    image: "/projects/fitneura.png",
     url: "https://fitneura.site",
     techStack: ["React", "Supabase", "Tailwind CSS", "PostgreSQL", "Radix UI"]
   },
@@ -57,7 +57,7 @@ const projects: Project[] = [
     category: "Ed-Tech AI",
     slug: "daurix-skills",
     description: "AI-driven skill assessment and validation ecosystem designed to bridge the gap between educational credentials and industry-standard technical proficiencies.",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1200",
+    image: "/projects/daurix-skills.png",
     url: "https://daurix-skills.vercel.app",
     techStack: ["Next.js", "OpenAI API", "Pinecone", "Tailwind CSS", "Supabase"]
   }
