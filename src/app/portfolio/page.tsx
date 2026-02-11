@@ -3,6 +3,12 @@ import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import PortfolioClient from "./PortfolioClient";
 import { getProjects } from "@/lib/data";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Portfolio",
+  description: "Explore the success stories of Daurix Solutions. A showcase of our bespoke software, SaaS platforms, and high-performance web applications.",
+};
 
 async function PortfolioGrid() {
   const projects = await getProjects();
@@ -17,7 +23,7 @@ export default function PortfolioPage() {
           Engineering <span className="text-brand-blue">Success Stories.</span>
         </h1>
         <p className="text-brand-offwhite/60 text-lg max-w-2xl mx-auto">
-          Explore the diverse range of bespoke solutions we've crafted for
+          Explore the diverse range of bespoke solutions we&apos;ve crafted for
           enterprise clients and high-growth startups.
         </p>
       </Section>

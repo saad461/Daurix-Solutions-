@@ -16,16 +16,44 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Daurix Solutions | Architecting Digital Excellence",
-  description: "Daurix Solutions: Crafting Scalable Software & Innovative Web Experiences.",
-  keywords: ["Software Development", "SaaS", "Digital Transformation", "Next.js", "AI Solutions"],
+  title: {
+    default: "Daurix Solutions | Architecting Digital Excellence",
+    template: "%s | Daurix Solutions",
+  },
+  description: "Daurix Solutions is a premium software agency specializing in scalable SaaS, high-performance web applications, and AI-driven digital transformation for global enterprises.",
+  keywords: ["Custom Software Development", "SaaS Engineering", "Next.js Agency", "AI Consultants", "Enterprise Web Apps", "Digital Transformation", "Daurix Solutions"],
   authors: [{ name: "Daurix Solutions" }],
+  creator: "Daurix Solutions",
+  metadataBase: new URL("https://daurixsolutions.com"),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Daurix Solutions",
-    description: "Architecting Digital Excellence.",
+    title: "Daurix Solutions | Architecting Digital Excellence",
+    description: "Crafting scalable software and immersive digital experiences for the modern enterprise.",
     url: "https://daurixsolutions.com",
     siteName: "Daurix Solutions",
+    images: [
+      {
+        url: "/og-image.png", // User should provide this eventually
+        width: 1200,
+        height: 630,
+        alt: "Daurix Solutions - Digital Excellence",
+      },
+    ],
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Daurix Solutions | Architecting Digital Excellence",
+    description: "Crafting scalable software and immersive digital experiences for the modern enterprise.",
+    creator: "@daurixsolutions",
+    images: ["/og-image.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
