@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Bot, User, Send, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ export const Advisor = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [input, setInput] = useState("");
 
-  const { messages, sendMessage, status } = useChat({
+  const { messages, sendMessage, status, error } = useChat({
     id: "daurix-advisor", // Stable ID to avoid Math.random() during prerender
     transport: new DefaultChatTransport({
       api: "/api/chat",
@@ -132,6 +132,11 @@ export const Advisor = () => {
 
       {/* Input */}
       <form onSubmit={onFormSubmit} className="p-6 border-t border-white/5 bg-brand-gray/10">
+        {error && (
+          <p className="text-[10px] text-red-400 mb-2 uppercase tracking-wider font-bold text-center">
+            Advisor connection error. Please check API configuration.
+          </p>
+        )}
         <div className="relative">
           <input
             value={input}

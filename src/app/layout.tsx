@@ -3,6 +3,7 @@ import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { FloatingContact } from "@/components/layout/FloatingContact";
 import { ViewTransitions } from "next-view-transitions";
 
 const inter = Inter({
@@ -71,6 +72,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <FloatingContact />
         </body>
       </html>
     </ViewTransitions>
