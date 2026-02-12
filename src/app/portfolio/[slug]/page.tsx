@@ -5,7 +5,7 @@ import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import { ImageCarousel } from "@/components/ui/ImageCarousel";
 
 export async function generateStaticParams() {
   const projects = await getProjects();
@@ -73,14 +73,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </div>
 
           <div className="relative aspect-square lg:aspect-[4/5] rounded-[40px] overflow-hidden border border-white/10">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              className="object-cover"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent opacity-60" />
+            <ImageCarousel images={project.images} title={project.title} />
+            <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent opacity-60 pointer-events-none" />
           </div>
         </div>
       </Section>

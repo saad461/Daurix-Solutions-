@@ -3,10 +3,10 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Section } from "@/components/layout/Section";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { type Project } from "@/lib/data";
+import { ImageCarousel } from "@/components/ui/ImageCarousel";
 
 const categories = ["All", "SaaS", "E-commerce", "Health-Tech", "Ed-Tech", "Non-Profit", "Industrial SaaS", "Non-Profit ERP", "Luxury E-commerce"];
 
@@ -54,13 +54,8 @@ export default function PortfolioClient({ projects }: { projects: Project[] }) {
                 className="group relative bg-brand-gray/20 rounded-2xl overflow-hidden border border-white/5 hover:border-brand-blue/30 transition-all"
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-brand-charcoal/40 group-hover:bg-brand-charcoal/20 transition-colors" />
+                  <ImageCarousel images={project.images} title={project.title} interval={7000} />
+                  <div className="absolute inset-0 bg-brand-charcoal/20 group-hover:bg-brand-charcoal/0 transition-colors pointer-events-none" />
                 </div>
                 <div className="p-8">
                   <span className="text-brand-blue text-xs font-bold uppercase tracking-widest mb-2 block">
