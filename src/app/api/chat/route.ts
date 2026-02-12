@@ -60,53 +60,61 @@ export async function POST(req: Request) {
     - Never mention you are an AI. You are the Daurix Project Advisor.`;
 
     const modelMessages = await convertToModelMessages(messages);
+    let lastError: any = null;
 
-    // Try xAI first if available
-    if (xaiKey) {
+    // --- STRATEGY 1: Try Google Gemini First ---
+    if (googleKey) {
       try {
-        console.log("Attempting xAI (grok-beta)...");
+        console.log("Attempting Google Gemini (gemini-1.5-flash)...");
         const result = streamText({
-          model: xai('grok-beta'),
+          model: google('gemini-1.5-flash'),
           system: systemPrompt,
           messages: modelMessages,
         });
-        // We need to trigger the stream to see if it's Forbidden
         return await result.toUIMessageStreamResponse();
-      } catch (xaiError: any) {
-        console.error("xAI Provider Error:", xaiError);
-        if (!googleKey) {
-          throw xaiError;
-        }
-        console.log("xAI failed (likely Forbidden/Auth). Falling back to Google Gemini...");
+      } catch (e: any) {
+        console.error("Google Gemini failed:", e);
+        lastError = e;
       }
     }
 
-    // Fallback to Google Gemini
-    if (googleKey) {
-      console.log("Using Google Gemini (gemini-1.5-flash)...");
-      const result = streamText({
-        model: google('gemini-1.5-flash'),
-        system: systemPrompt,
-        messages: modelMessages,
-      });
-      return result.toUIMessageStreamResponse();
+    // --- STRATEGY 2: Fallback to xAI (Grok) ---
+    if (xaiKey) {
+      try {
+        console.log("Attempting xAI (grok-2)...");
+        const result = streamText({
+          model: xai('grok-2'),
+          system: systemPrompt,
+          messages: modelMessages,
+        });
+        return await result.toUIMessageStreamResponse();
+      } catch (e: any) {
+        console.error("xAI Grok failed:", e);
+        lastError = e;
+      }
     }
 
-    throw new Error("Both AI providers (xAI & Google) failed or are misconfigured. Please check your Vercel environment variables.");
-  } catch (error: any) {
-    console.error("Chat API error:", error);
-
-    // Extract a clean message
-    let errorMessage = error.message || "Internal server error";
-    if (errorMessage.includes('403') || errorMessage.toLowerCase().includes('forbidden')) {
-      errorMessage = "Access Forbidden (403): Your API keys may be invalid, restricted, or have insufficient quota.";
-    }
+    // --- FAILSAFE: If both failed or were missing ---
+    const finalErrorMessage = lastError?.message || "All AI providers failed or are misconfigured.";
+    const isForbidden = finalErrorMessage.toLowerCase().includes('forbidden') || finalErrorMessage.includes('403');
 
     return new Response(JSON.stringify({
-      error: errorMessage,
-      details: error.name
+      error: isForbidden
+        ? "Access Forbidden (403): Your API keys are being rejected. Please check your Vercel environment variables for trailing spaces or invalid keys."
+        : finalErrorMessage,
+      details: lastError?.name || "ConfigurationError",
+      suggestion: "Verify XAI_API_KEY and GOOGLE_GENERATIVE_AI_API_KEY in Vercel settings."
     }), {
-      status: error.status || 500,
+      status: isForbidden ? 403 : 500,
+      headers: { 'Content-Type': 'application/json' }
+    });
+
+  } catch (error: any) {
+    console.error("Critical Chat API error:", error);
+    return new Response(JSON.stringify({
+      error: "Critical server error: " + (error.message || "Unknown issue"),
+    }), {
+      status: 500,
       headers: { 'Content-Type': 'application/json' }
     });
   }

@@ -16,3 +16,6 @@
 AI Configuration check: { hasXAI: false, hasGoogle: false }
  POST /api/chat 503 in 1623ms (compile: 1570ms, render: 53ms)
  GET / 200 in 808ms (compile: 32ms, render: 776ms)
+ GET / 200 in 655ms (compile: 55ms, render: 600ms)
+ GET / 200 in 862ms (compile: 117ms, render: 745ms)
+ GET / 200 in 300ms (compile: 6ms, render: 293ms)
