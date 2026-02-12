@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import ServicesClient from "./ServicesClient";
 import { getServices } from "@/lib/data";
 import { Metadata } from "next";
+import { LeadMagnet } from "@/components/ui/LeadMagnet";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -33,6 +34,10 @@ export default function ServicesPage() {
       <Suspense fallback={<div className="h-96 flex items-center justify-center text-brand-offwhite/20">Loading Expertise...</div>}>
         <ServicesContent />
       </Suspense>
+
+      <Section>
+        <LeadMagnet />
+      </Section>
 
       <Section className="py-0">
         <div className="text-center py-20 border-t border-white/5">

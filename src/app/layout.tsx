@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { ViewTransitions } from "next-view-transitions";
+import { ThemeProvider } from "@/components/layout/ThemeProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -65,14 +66,16 @@ export default function RootLayout({
 }>) {
   return (
     <ViewTransitions>
-      <html lang="en" className="dark">
-        <body className={`${inter.variable} ${montserrat.variable} antialiased bg-brand-charcoal text-brand-offwhite`}>
-          <Navbar />
-          <main className="min-h-screen">
-            {children}
-          </main>
-          <Footer />
-          <FloatingContact />
+      <html lang="en" suppressHydrationWarning>
+        <body className={`${inter.variable} ${montserrat.variable} antialiased bg-white dark:bg-brand-charcoal text-gray-900 dark:text-brand-offwhite transition-colors duration-300`}>
+          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+            <Navbar />
+            <main className="min-h-screen">
+              {children}
+            </main>
+            <Footer />
+            <FloatingContact />
+          </ThemeProvider>
         </body>
       </html>
     </ViewTransitions>

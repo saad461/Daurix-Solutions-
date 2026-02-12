@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Bot, User, Send, Sparkles, X, ArrowRight, ShieldCheck, Cpu } from "lucide-react";
+import { motion } from "framer-motion";
+import { Bot, User, Send, X, ArrowRight, ShieldCheck, Cpu } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { processQuery, type EngineResponse } from "@/lib/advisor/engine";
+import { processQuery } from "@/lib/advisor/engine";
 import Link from "next/link";
 
 interface Message {
@@ -20,6 +20,7 @@ interface Message {
 
 export const Advisor = () => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const msgCounter = useRef(0);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -41,8 +42,9 @@ export const Advisor = () => {
   const handleSend = async (text: string) => {
     if (!text.trim()) return;
 
+    msgCounter.current += 1;
     const userMsg: Message = {
-      id: Date.now().toString(),
+      id: `user-${msgCounter.current}`,
       role: "user",
       text: text.trim(),
     };
@@ -56,8 +58,9 @@ export const Advisor = () => {
 
     const result = processQuery(text);
 
+    msgCounter.current += 1;
     const assistantMsg: Message = {
-      id: result.id + Date.now(),
+      id: `assistant-${msgCounter.current}-${result.id}`,
       role: "assistant",
       title: result.title,
       text: result.response,
