@@ -4,8 +4,8 @@ import React from "react";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
+import { ImageCarousel } from "@/components/ui/ImageCarousel";
 import { cn } from "@/lib/utils";
 import { type Project } from "@/lib/data";
 
@@ -45,20 +45,8 @@ export const FeaturedProjects = ({ projects }: { projects: Project[] }) => {
             )}
           >
             <div className="w-full md:w-1/2 relative min-h-[400px] overflow-hidden">
-              <motion.div
-                initial={{ scale: 1.1 }}
-                whileInView={{ scale: 1 }}
-                transition={{ duration: 1.5 }}
-                className="h-full w-full"
-              >
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </motion.div>
-              <div className="absolute inset-0 bg-brand-charcoal/40 group-hover:bg-brand-charcoal/10 transition-colors duration-500" />
+              <ImageCarousel images={project.images} title={project.title} />
+              <div className="absolute inset-0 bg-brand-charcoal/20 group-hover:bg-brand-charcoal/0 transition-colors duration-500 pointer-events-none" />
             </div>
             <div className="w-full md:w-1/2 p-12 md:p-24 flex flex-col justify-center bg-brand-charcoal relative z-10">
               <motion.div
