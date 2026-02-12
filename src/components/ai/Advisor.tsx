@@ -137,12 +137,14 @@ export const Advisor = () => {
             <p className="text-[10px] text-red-400 uppercase tracking-wider font-bold text-center">
               Connection Error
             </p>
-            <p className="text-[9px] text-red-400/70 text-center mt-1 break-words px-4">
+            <p className="text-[9px] text-red-400/70 text-center mt-1 break-words px-4 whitespace-pre-wrap">
               {(() => {
                 try {
                   // Check if the error message is a JSON string (Vercel AI SDK sometimes wraps them)
                   const parsed = JSON.parse(error.message);
-                  return parsed.error || parsed.message || error.message;
+                  const msg = parsed.error || parsed.message || error.message;
+                  const suggestion = parsed.suggestion ? `\n\nSuggestion: ${parsed.suggestion}` : '';
+                  return `${msg}${suggestion}`;
                 } catch {
                   return error.message;
                 }
