@@ -62,7 +62,23 @@ export async function POST(req: Request) {
     const modelMessages = await convertToModelMessages(messages);
     let lastError: any = null;
 
-    // --- STRATEGY 1: Try Google Gemini First ---
+    // --- STRATEGY 1: xAI Grok (grok-beta) ---
+    if (xaiKey) {
+      try {
+        console.log("Attempting xAI (grok-beta)...");
+        const result = streamText({
+          model: xai('grok-beta'),
+          system: systemPrompt,
+          messages: modelMessages,
+        });
+        return result.toUIMessageStreamResponse();
+      } catch (e: any) {
+        console.error("xAI Grok failed:", e);
+        lastError = e;
+      }
+    }
+
+    // --- STRATEGY 2: Google Gemini (gemini-1.5-flash) ---
     if (googleKey) {
       try {
         console.log("Attempting Google Gemini (gemini-1.5-flash)...");
@@ -71,41 +87,30 @@ export async function POST(req: Request) {
           system: systemPrompt,
           messages: modelMessages,
         });
-        return await result.toUIMessageStreamResponse();
+        return result.toUIMessageStreamResponse();
       } catch (e: any) {
         console.error("Google Gemini failed:", e);
         lastError = e;
       }
     }
 
-    // --- STRATEGY 2: Fallback to xAI (Grok) ---
-    if (xaiKey) {
-      try {
-        console.log("Attempting xAI (grok-2)...");
-        const result = streamText({
-          model: xai('grok-2'),
-          system: systemPrompt,
-          messages: modelMessages,
-        });
-        return await result.toUIMessageStreamResponse();
-      } catch (e: any) {
-        console.error("xAI Grok failed:", e);
-        lastError = e;
-      }
+    // --- FAILSAFE: If both failed or were missing ---
+    let finalErrorMessage = lastError?.message || "All AI providers failed or are misconfigured.";
+    const isForbidden = finalErrorMessage.toLowerCase().includes('forbidden') || finalErrorMessage.includes('403');
+    const isModelNotFound = finalErrorMessage.toLowerCase().includes('not found') || finalErrorMessage.includes('supported for generateContent');
+
+    if (isForbidden) {
+      finalErrorMessage = "Access Forbidden (403): Your API keys are being rejected. Please check your Vercel environment variables for trailing spaces or invalid keys.";
+    } else if (isModelNotFound) {
+      finalErrorMessage = "Model Error: The selected AI model (Gemini 1.5 Flash) is not available for your API key or in your region. Please try again in a few moments or check your Google AI Studio settings.";
     }
 
-    // --- FAILSAFE: If both failed or were missing ---
-    const finalErrorMessage = lastError?.message || "All AI providers failed or are misconfigured.";
-    const isForbidden = finalErrorMessage.toLowerCase().includes('forbidden') || finalErrorMessage.includes('403');
-
     return new Response(JSON.stringify({
-      error: isForbidden
-        ? "Access Forbidden (403): Your API keys are being rejected. Please check your Vercel environment variables for trailing spaces or invalid keys."
-        : finalErrorMessage,
+      error: finalErrorMessage,
       details: lastError?.name || "ConfigurationError",
       suggestion: "Verify XAI_API_KEY and GOOGLE_GENERATIVE_AI_API_KEY in Vercel settings."
     }), {
-      status: isForbidden ? 403 : 500,
+      status: isForbidden ? 403 : isModelNotFound ? 404 : 500,
       headers: { 'Content-Type': 'application/json' }
     });
 

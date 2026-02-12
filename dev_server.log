@@ -19,3 +19,7 @@ AI Configuration check: { hasXAI: false, hasGoogle: false }
  GET / 200 in 655ms (compile: 55ms, render: 600ms)
  GET / 200 in 862ms (compile: 117ms, render: 745ms)
  GET / 200 in 300ms (compile: 6ms, render: 293ms)
+ GET / 200 in 314ms (compile: 7ms, render: 307ms)
+ GET / 200 in 1050ms (compile: 224ms, render: 826ms)
+ GET / 200 in 376ms (compile: 11ms, render: 365ms)
+ GET / 200 in 688ms (compile: 87ms, render: 601ms)
