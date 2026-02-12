@@ -28,23 +28,27 @@ export const FloatingContact = () => {
   }, []);
 
   return (
-    <div className="fixed bottom-8 right-8 z-[100] flex flex-col items-end gap-4 pointer-events-none">
-
-      {/* AI Advisor Panel Overlay */}
-      <div className="pointer-events-auto">
-        <AnimatePresence>
-          {isAdvisorOpen && (
+    <>
+      {/* AI Advisor Side Panel - Rendered outside the icon stack container */}
+      <AnimatePresence>
+        {isAdvisorOpen && (
+          <div className="fixed inset-0 z-[999] pointer-events-none">
+            {/* Dark Overlay for focus */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20, x: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0, x: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20, x: 20 }}
-              className="mb-4 origin-bottom-right"
-            >
-               <Advisor mode="floating" isOpen={isAdvisorOpen} onClose={() => setIsAdvisorOpen(false)} />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsAdvisorOpen(false)}
+              className="absolute inset-0 bg-brand-charcoal/40 backdrop-blur-sm pointer-events-auto"
+            />
+            <div className="relative h-full pointer-events-auto">
+              <Advisor mode="floating" isOpen={isAdvisorOpen} onClose={() => setIsAdvisorOpen(false)} />
+            </div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      <div className="fixed bottom-8 right-8 z-[100] flex flex-col items-end gap-4 pointer-events-none">
 
       {/* Global Actions Stack */}
       <div className="flex flex-col gap-4 pointer-events-auto">
@@ -162,5 +166,6 @@ export const FloatingContact = () => {
 
       </div>
     </div>
+    </>
   );
 };
