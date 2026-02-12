@@ -12,6 +12,7 @@ const WHATSAPP_NUMBER = "+1234567890"; // Replace with real number
 export const FloatingContact = () => {
   const [isAdvisorOpen, setIsAdvisorOpen] = useState(false);
   const [isWhatsAppHovered, setIsWhatsAppHovered] = useState(false);
+  const [isBookHovered, setIsBookHovered] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -48,7 +49,7 @@ export const FloatingContact = () => {
       {/* Global Actions Stack */}
       <div className="flex flex-col gap-4 pointer-events-auto">
 
-        {/* Sub-menu for secondary contacts (Email/Call) */}
+        {/* Email Link (Sub-menu style) */}
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
@@ -66,20 +67,11 @@ export const FloatingContact = () => {
                   Email Us
                 </span>
               </Link>
-              <Link
-                href="#contact"
-                className="w-12 h-12 rounded-full bg-brand-charcoal border border-white/10 text-white flex items-center justify-center shadow-xl hover:bg-white hover:text-brand-charcoal transition-all group relative"
-              >
-                <Calendar size={20} />
-                <span className="absolute right-16 px-3 py-1 bg-brand-charcoal border border-white/10 rounded-lg text-[10px] font-bold uppercase tracking-wider text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
-                  Book Call
-                </span>
-              </Link>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* WhatsApp Button - Standalone with unique animation */}
+        {/* 1. WhatsApp Button */}
         <div className="relative group">
            <AnimatePresence>
             {(showTooltip || isWhatsAppHovered) && (
@@ -119,13 +111,11 @@ export const FloatingContact = () => {
               <Phone size={28} strokeWidth={2.5} />
             </motion.div>
             <span className="absolute inset-0 rounded-full border-4 border-green-400 animate-ping opacity-20 pointer-events-none" />
-
-            {/* Subtle glow effect */}
             <div className="absolute inset-0 rounded-full bg-green-400 blur-xl opacity-0 group-hover:opacity-30 transition-opacity" />
           </Link>
         </div>
 
-        {/* Primary AI Advisor Toggle */}
+        {/* 2. AI Advisor Toggle */}
         <div className="relative group">
           <button
             onClick={() => {
@@ -136,7 +126,7 @@ export const FloatingContact = () => {
               "w-16 h-16 rounded-full flex items-center justify-center shadow-2xl transition-all duration-500 relative overflow-hidden",
               isAdvisorOpen
                 ? "bg-brand-charcoal border border-white/20 text-white rotate-90"
-                : "bg-brand-blue text-white hover:shadow-[0_15px_35px_rgba(0,122,255,0.4)] hover:scale-110"
+                : "bg-brand-blue text-white hover:shadow-[0_15px_35_rgba(0,122,255,0.4)] hover:scale-110"
             )}
           >
             {isAdvisorOpen ? <X size={28} /> : (
@@ -145,8 +135,6 @@ export const FloatingContact = () => {
                 <span className="absolute -top-1 -right-1 w-3 h-3 bg-white rounded-full border-2 border-brand-blue animate-pulse" />
               </div>
             )}
-
-            {/* Background shimmers for Advisor */}
             {!isAdvisorOpen && (
               <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
             )}
@@ -166,7 +154,34 @@ export const FloatingContact = () => {
           </AnimatePresence>
         </div>
 
-        {/* Menu Toggle (for the rest) */}
+        {/* 3. Discovery Call Button (The "Last" Icon) */}
+        <div className="relative group">
+          <Link
+            href="#contact"
+            onMouseEnter={() => setIsBookHovered(true)}
+            onMouseLeave={() => setIsBookHovered(false)}
+            className="w-16 h-16 rounded-full bg-brand-charcoal border border-white/10 text-white flex items-center justify-center shadow-2xl transition-all duration-500 hover:scale-110 active:scale-95 hover:border-brand-blue group"
+          >
+            <Calendar size={28} strokeWidth={2.5} />
+            <div className="absolute inset-0 rounded-full bg-brand-blue/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
+          </Link>
+
+          <AnimatePresence>
+            {isBookHovered && (
+              <motion.div
+                initial={{ opacity: 0, x: 20, scale: 0.8 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: 10, scale: 0.8 }}
+                className="absolute right-20 top-1/2 -translate-y-1/2 bg-white text-brand-charcoal px-4 py-2 rounded-2xl text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap shadow-2xl z-50"
+              >
+                Schedule Discovery Call
+                <div className="absolute right-[-6px] top-1/2 -translate-y-1/2 border-[6px] border-transparent border-l-white" />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Mini Toggle for Email */}
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           className={cn(
