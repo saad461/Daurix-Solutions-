@@ -137,8 +137,16 @@ export const Advisor = () => {
             <p className="text-[10px] text-red-400 uppercase tracking-wider font-bold text-center">
               Connection Error
             </p>
-            <p className="text-[9px] text-red-400/70 text-center mt-1 break-all">
-              {error.message || "Please check API configuration and environment variables."}
+            <p className="text-[9px] text-red-400/70 text-center mt-1 break-words px-4">
+              {(() => {
+                try {
+                  // Check if the error message is a JSON string (Vercel AI SDK sometimes wraps them)
+                  const parsed = JSON.parse(error.message);
+                  return parsed.error || parsed.message || error.message;
+                } catch {
+                  return error.message;
+                }
+              })() || "Please check API configuration and environment variables."}
             </p>
           </div>
         )}
