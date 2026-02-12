@@ -133,9 +133,14 @@ export const Advisor = () => {
       {/* Input */}
       <form onSubmit={onFormSubmit} className="p-6 border-t border-white/5 bg-brand-gray/10">
         {error && (
-          <p className="text-[10px] text-red-400 mb-2 uppercase tracking-wider font-bold text-center">
-            Advisor connection error. Please check API configuration.
-          </p>
+          <div className="mb-4 p-2 bg-red-500/10 border border-red-500/20 rounded-lg">
+            <p className="text-[10px] text-red-400 uppercase tracking-wider font-bold text-center">
+              Connection Error
+            </p>
+            <p className="text-[9px] text-red-400/70 text-center mt-1 break-all">
+              {error.message || "Please check API configuration and environment variables."}
+            </p>
+          </div>
         )}
         <div className="relative">
           <input
