@@ -1,5 +1,5 @@
 import Fuse from "fuse.js";
-import { KNOWLEDGE_BASE, FALLBACK_INTENT } from "./knowledge";
+import { KNOWLEDGE_BASE, FALLBACK_INTENT, type Intent } from "./knowledge";
 
 const fuseOptions = {
   keys: ["keywords", "title"],
