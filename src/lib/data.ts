@@ -2,6 +2,8 @@ export interface Project {
   title: string;
   category: string;
   description: string;
+  image: string;
+  featuredImage: string;
   images: string[];
   url: string;
   techStack: string[];
@@ -21,6 +23,8 @@ const projects: Project[] = [
     category: "Industrial SaaS",
     slug: "byon-site",
     description: "Precision SVG optimization platform for industrial laser cutting. Engineered for high-accuracy path simplification and production-ready CAD exports.",
+    image: "/projects/byon-site.png",
+    featuredImage: "/projects/byon-site.png",
     images: [
       "/projects/byon-site/1.png",
       "/projects/byon-site/2.png",
@@ -35,6 +39,8 @@ const projects: Project[] = [
     category: "Non-Profit ERP",
     slug: "aaleimran-welfare",
     description: "Enterprise-grade financial transparency and donation management system for non-profit organizations, focusing on real-time auditing and community impact reporting.",
+    image: "/projects/aaleimran-welfare.png",
+    featuredImage: "/projects/aaleimran-welfare.png",
     images: ["/projects/aaleimran-welfare.png"],
     url: "https://aaleimranwelfare.org",
     techStack: ["Next.js", "Supabase", "Node.js", "Tailwind CSS", "D3.js"]
@@ -44,6 +50,8 @@ const projects: Project[] = [
     category: "Luxury E-commerce",
     slug: "musarat-boutique",
     description: "High-end luxury fashion e-commerce experience featuring a bespoke headless checkout, real-time inventory synchronization, and immersive brand storytelling.",
+    image: "/projects/musarat-boutique.png",
+    featuredImage: "/projects/musarat-boutique.png",
     images: [
       "/projects/musarat-boutique/1.png",
       "/projects/musarat-boutique/2.png",
@@ -58,6 +66,8 @@ const projects: Project[] = [
     category: "Health-Tech",
     slug: "fitneura",
     description: "Advanced fitness intelligence platform featuring 20+ clinical-grade calculation tools and personalized workout generation based on biometric data.",
+    image: "/projects/fitneura.png",
+    featuredImage: "/projects/fitneura.png",
     images: [
       "/projects/fitneura/1.png",
       "/projects/fitneura/2.png"
@@ -70,6 +80,8 @@ const projects: Project[] = [
     category: "Ed-Tech AI",
     slug: "daurix-skills",
     description: "AI-driven skill assessment and validation ecosystem designed to bridge the gap between educational credentials and industry-standard technical proficiencies.",
+    image: "/projects/daurix-skills.png",
+    featuredImage: "/projects/daurix-skills.png",
     images: [
       "/projects/daurix-skills/1.png",
       "/projects/daurix-skills/2.png",

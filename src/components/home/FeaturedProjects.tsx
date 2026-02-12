@@ -5,9 +5,9 @@ import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { ImageCarousel } from "@/components/ui/ImageCarousel";
 import { cn } from "@/lib/utils";
 import { type Project } from "@/lib/data";
+import { ImageCarousel } from "@/components/ui/ImageCarousel";
 
 import { motion } from "framer-motion";
 
@@ -45,8 +45,17 @@ export const FeaturedProjects = ({ projects }: { projects: Project[] }) => {
             )}
           >
             <div className="w-full md:w-1/2 relative min-h-[400px] overflow-hidden">
-              <ImageCarousel images={project.images} title={project.title} />
-              <div className="absolute inset-0 bg-brand-charcoal/20 group-hover:bg-brand-charcoal/0 transition-colors duration-500 pointer-events-none" />
+              <motion.div
+                initial={{ scale: 1.1 }}
+                whileInView={{ scale: 1 }}
+                transition={{ duration: 1.5 }}
+                className="h-full w-full"
+              >
+                <ImageCarousel
+                  images={project.images}
+                  title={project.title}
+                />
+              </motion.div>
             </div>
             <div className="w-full md:w-1/2 p-12 md:p-24 flex flex-col justify-center bg-brand-charcoal relative z-10">
               <motion.div
