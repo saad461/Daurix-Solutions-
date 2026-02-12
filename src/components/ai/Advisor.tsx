@@ -18,9 +18,16 @@ interface Message {
   isCTA?: boolean;
 }
 
-export const Advisor = () => {
+export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" | "floating"; isOpen?: boolean; onClose?: () => void }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [input, setInput] = useState("");
+
+  // Sync internal expansion with external isOpen for floating mode
+  useEffect(() => {
+    if (mode === "floating" && isOpen !== undefined) {
+      setIsExpanded(isOpen);
+    }
+  }, [isOpen, mode]);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
@@ -75,7 +82,7 @@ export const Advisor = () => {
     handleSend(input);
   };
 
-  if (!isExpanded) {
+  if (!isExpanded && mode === "inline") {
     return (
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
@@ -102,10 +109,18 @@ export const Advisor = () => {
     );
   }
 
+  if (mode === "floating" && !isExpanded) return null;
+
   return (
     <motion.div
-      layoutId="advisor"
-      className="bg-brand-charcoal border border-white/10 rounded-[32px] overflow-hidden flex flex-col h-[650px] shadow-2xl relative"
+      layoutId={mode === "inline" ? "advisor" : undefined}
+      initial={mode === "floating" ? { opacity: 0, y: 20, scale: 0.95 } : undefined}
+      animate={mode === "floating" ? { opacity: 1, y: 0, scale: 1 } : undefined}
+      exit={mode === "floating" ? { opacity: 0, y: 20, scale: 0.95 } : undefined}
+      className={cn(
+        "bg-brand-charcoal border border-white/10 rounded-[32px] overflow-hidden flex flex-col shadow-2xl relative",
+        mode === "floating" ? "w-[400px] h-[600px] max-h-[80vh]" : "h-[650px]"
+      )}
     >
       {/* Header */}
       <div className="p-6 border-b border-white/5 bg-brand-gray/20 flex items-center justify-between backdrop-blur-md">
@@ -121,7 +136,13 @@ export const Advisor = () => {
             </div>
           </div>
         </div>
-        <button onClick={() => setIsExpanded(false)} className="text-white/40 hover:text-white transition-colors p-2 hover:bg-white/5 rounded-full">
+        <button
+          onClick={() => {
+            setIsExpanded(false);
+            onClose?.();
+          }}
+          className="text-white/40 hover:text-white transition-colors p-2 hover:bg-white/5 rounded-full"
+        >
           <X size={20} />
         </button>
       </div>
