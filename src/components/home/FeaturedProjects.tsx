@@ -7,14 +7,13 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { type Project } from "@/lib/data";
-import { ImageCarousel } from "@/components/ui/ImageCarousel";
-
 import { motion } from "framer-motion";
+import { ImageCarousel } from "@/components/ui/ImageCarousel";
 
 export const FeaturedProjects = ({ projects }: { projects: Project[] }) => {
   return (
-    <Section className="px-0 py-0 overflow-hidden bg-brand-charcoal">
-      <div className="px-6 pt-24 pb-12 text-center">
+    <Section className="bg-brand-charcoal overflow-hidden">
+      <div className="text-center mb-24">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -35,31 +34,33 @@ export const FeaturedProjects = ({ projects }: { projects: Project[] }) => {
         </motion.p>
       </div>
 
-      <div className="mt-12">
+      <div className="space-y-32">
         {projects.map((project, index) => (
           <div
             key={project.title}
             className={cn(
-              "flex flex-col md:flex-row items-stretch min-h-[70vh] border-t border-white/5 group",
+              "flex flex-col md:flex-row items-center gap-12 lg:gap-24 group",
               index % 2 === 1 ? "md:flex-row-reverse" : ""
             )}
           >
-            <div className="w-full md:w-1/2 relative min-h-[400px] overflow-hidden">
+            {/* Image Section */}
+            <div className="w-full md:w-1/2">
               <motion.div
-                initial={{ scale: 1.1 }}
-                whileInView={{ scale: 1 }}
-                transition={{ duration: 1.5 }}
-                className="h-full w-full"
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+                className="relative aspect-square lg:aspect-[4/5] rounded-[40px] overflow-hidden border border-white/10 group-hover:border-brand-blue/30 transition-colors duration-500"
               >
-                <ImageCarousel
-                  images={project.images}
-                  title={project.title}
-                />
+                <ImageCarousel images={project.images} title={project.title} />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent opacity-60 pointer-events-none" />
               </motion.div>
             </div>
-            <div className="w-full md:w-1/2 p-12 md:p-24 flex flex-col justify-center bg-brand-charcoal relative z-10">
+
+            {/* Content Section */}
+            <div className="w-full md:w-1/2">
               <motion.div
-                initial={{ opacity: 0, x: index % 2 === 1 ? 20 : -20 }}
+                initial={{ opacity: 0, x: index % 2 === 1 ? -20 : 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
@@ -70,17 +71,30 @@ export const FeaturedProjects = ({ projects }: { projects: Project[] }) => {
                 <h3 className="text-4xl md:text-6xl font-bold mb-8 font-montserrat tracking-tight">
                   {project.title}
                 </h3>
-                <p className="text-brand-offwhite/60 mb-12 leading-relaxed max-w-md text-lg font-light">
+                <p className="text-brand-offwhite/60 mb-8 leading-relaxed text-lg font-light">
                   {project.description}
                 </p>
+
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-3 mb-10">
+                  {project.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-4 py-2 bg-brand-gray/30 border border-white/5 rounded-lg text-sm text-brand-offwhite/80"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
                 <div className="flex flex-wrap gap-6">
                   <Link href={`/portfolio/${project.slug}`}>
-                    <Button size="md" className="group/btn">
+                    <Button size="lg" className="group/btn">
                       View Case Study
                     </Button>
                   </Link>
                   <Link href={project.url} target="_blank">
-                    <Button variant="outline" size="md" className="border-white/10 text-white hover:border-brand-blue">
+                    <Button variant="outline" size="lg" className="border-white/10 text-white hover:border-brand-blue">
                       Explore Live <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
                     </Button>
                   </Link>
