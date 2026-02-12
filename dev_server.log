@@ -15,3 +15,4 @@
  GET /contact 200 in 4.4s (compile: 3.9s, render: 479ms)
 AI Configuration check: { hasXAI: false, hasGoogle: false }
  POST /api/chat 503 in 1623ms (compile: 1570ms, render: 53ms)
+ GET / 200 in 808ms (compile: 32ms, render: 776ms)
