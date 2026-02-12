@@ -55,9 +55,8 @@ export const Expertise = () => {
             className="p-8 rounded-[32px] bg-brand-gray/20 border border-white/5 hover:border-brand-blue/30 transition-all group glow-card"
           >
             <div className="mb-8 p-4 bg-brand-blue/10 rounded-2xl w-fit group-hover:bg-brand-blue group-hover:text-white transition-all duration-300">
-              {React.cloneElement(service.icon as React.ReactElement<React.ComponentProps<"svg">>, {
+              {React.cloneElement(service.icon as React.ReactElement<any>, {
                 className: "group-hover:text-white transition-colors",
-                // @ts-expect-error - lucide icons support size prop
                 size: 28
               })}
             </div>

@@ -8,34 +8,6 @@ export interface Intent {
 }
 
 export const KNOWLEDGE_BASE: Intent[] = [
-  // GREETINGS
-  {
-    id: "greeting",
-    keywords: ["hi", "hello", "hey", "greetings", "good morning", "good afternoon", "good evening", "yo"],
-    title: "Welcome to Daurix Solutions",
-    response: "Hello! I'm your Daurix Technical Advisor. I can help you architect your next SaaS, E-commerce platform, or custom Enterprise solution. What are you looking to build today?",
-    category: "meta",
-    suggestions: ["Build a SaaS MVP", "E-commerce Architecture", "Pricing & Timelines"]
-  },
-
-  // STARTUP & FOUNDER TRACK
-  {
-    id: "startup-mvp",
-    keywords: ["startup", "founder", "mvp", "launch", "seed", "bootstrap", "investor", "validate"],
-    title: "Startup MVP Strategy",
-    response: "For founders, speed and validation are everything. We specialize in 'Lean Engineering'—building a production-ready MVP in 6-8 weeks that is scalable enough for a Series A but lean enough to pivot. We focus on core 'Killer Features' and leverage Next.js + Supabase to minimize infrastructure overhead.",
-    category: "industry",
-    suggestions: ["6-week MVP Roadmap", "Technical Debt Management", "Investor-Ready Tech Stack"]
-  },
-  {
-    id: "startup-scale",
-    keywords: ["scaling", "growth", "performance", "optimize", "infrastructure", "100k users"],
-    title: "Architecting for Scale",
-    response: "Scaling isn't just about bigger servers; it's about efficient data patterns. We use Next.js Partial Prerendering (PPR) and Supabase's global edge network to ensure your app stays fast from 1 to 1M users. Our architectures are designed to handle sudden traffic spikes without cost-bloat.",
-    category: "industry",
-    suggestions: ["Global Edge Deployment", "Database Indexing Strategy", "Caching Layers"]
-  },
-
   // INDUSTRIES
   {
     id: "saas-enterprise",
@@ -129,7 +101,7 @@ export const KNOWLEDGE_BASE: Intent[] = [
     title: "Project Investment & Value",
     response: "At Daurix, we view development as a 'Strategic Investment'. While we provide standard MVP packages, we typically offer bespoke quotes based on your specific architectural complexity. Our goal is to maximize ROI by building scalable foundations that grow with your business.",
     category: "meta",
-    suggestions: ["Calculate Project Cost", "Retainer Models", "Book Discovery Call"]
+    suggestions: ["MVP Pricing", "Retainer Models", "Book Discovery Call"]
   },
   {
     id: "meta-timeline",

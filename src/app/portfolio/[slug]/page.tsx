@@ -84,24 +84,24 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <div>
             <h3 className="text-2xl font-bold mb-4 font-montserrat">The Challenge</h3>
             <p className="text-brand-offwhite/60 leading-relaxed">
-              {project.challenge}
+              We were tasked with creating a solution that could handle complex data workflows while maintaining a premium, intuitive user experience. The primary goal was to ensure scalability and high performance under heavy load.
             </p>
           </div>
           <div>
-            <h3 className="text-2xl font-bold mb-4 font-montserrat">Technical Architecture</h3>
-            <ul className="space-y-3">
-              {project.architecture.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-brand-offwhite/60">
-                  <span className="w-1.5 h-1.5 rounded-full bg-brand-blue mt-2 shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            <h3 className="text-2xl font-bold mb-4 font-montserrat">The Solution</h3>
+            <p className="text-brand-offwhite/60 leading-relaxed">
+              Leveraging a modern tech stack centered around Next.js and specialized backend services, we built a modular architecture that allows for rapid iteration and seamless feature deployments.
+            </p>
           </div>
           <div>
-            <h3 className="text-2xl font-bold mb-4 font-montserrat">The Impact</h3>
+            <h3 className="text-2xl font-bold mb-4 font-montserrat">The Result</h3>
             <ul className="space-y-3">
-              {project.results.map((item) => (
+              {[
+                "100% Custom Architecture",
+                "Optimized Performance Metrics",
+                "Scalable Infrastructure",
+                "Seamless Third-party Integrations"
+              ].map((item) => (
                 <li key={item} className="flex items-center gap-3 text-brand-offwhite/60">
                   <CheckCircle2 size={18} className="text-brand-blue shrink-0" />
                   <span>{item}</span>

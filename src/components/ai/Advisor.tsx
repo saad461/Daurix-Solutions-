@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Bot, User, Send, X, ArrowRight, ShieldCheck, Cpu } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Bot, User, Send, Sparkles, X, ArrowRight, ShieldCheck, Cpu } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { processQuery } from "@/lib/advisor/engine";
+import { processQuery, type EngineResponse } from "@/lib/advisor/engine";
 import Link from "next/link";
 
 interface Message {
@@ -20,7 +20,6 @@ interface Message {
 
 export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" | "floating"; isOpen?: boolean; onClose?: () => void }) => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const msgCounter = useRef(0);
   const [input, setInput] = useState("");
 
   // Sync internal expansion with external isOpen for floating mode
@@ -49,9 +48,8 @@ export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" 
   const handleSend = async (text: string) => {
     if (!text.trim()) return;
 
-    msgCounter.current += 1;
     const userMsg: Message = {
-      id: `user-${msgCounter.current}`,
+      id: Date.now().toString(),
       role: "user",
       text: text.trim(),
     };
@@ -65,9 +63,8 @@ export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" 
 
     const result = processQuery(text);
 
-    msgCounter.current += 1;
     const assistantMsg: Message = {
-      id: `assistant-${msgCounter.current}-${result.id}`,
+      id: result.id + Date.now(),
       role: "assistant",
       title: result.title,
       text: result.response,

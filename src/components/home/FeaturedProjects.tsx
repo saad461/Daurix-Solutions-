@@ -13,7 +13,7 @@ import { motion } from "framer-motion";
 
 export const FeaturedProjects = ({ projects }: { projects: Project[] }) => {
   return (
-    <Section className="px-0 py-0 overflow-hidden bg-white dark:bg-brand-charcoal">
+    <Section className="px-0 py-0 overflow-hidden bg-brand-charcoal">
       <div className="px-6 pt-24 pb-12 text-center">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
@@ -57,7 +57,7 @@ export const FeaturedProjects = ({ projects }: { projects: Project[] }) => {
                 />
               </motion.div>
             </div>
-            <div className="w-full md:w-1/2 p-12 md:p-24 flex flex-col justify-center bg-white dark:bg-brand-charcoal relative z-10">
+            <div className="w-full md:w-1/2 p-12 md:p-24 flex flex-col justify-center bg-brand-charcoal relative z-10">
               <motion.div
                 initial={{ opacity: 0, x: index % 2 === 1 ? 20 : -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
