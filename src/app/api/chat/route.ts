@@ -7,24 +7,34 @@ export const maxDuration = 30;
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const messages: UIMessage[] = body.messages || [];
+    const { messages }: { messages: UIMessage[] } = await req.json();
 
     if (!messages || messages.length === 0) {
-      return new Response(JSON.stringify({ error: "No messages provided" }), { status: 400 });
+      return new Response(JSON.stringify({ error: "No messages provided" }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' }
+      });
     }
 
-    const hasXAI = !!process.env.XAI_API_KEY;
-    const hasGoogle = !!process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+    const xaiKey = process.env.XAI_API_KEY;
+    const googleKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
 
-    if (!hasXAI && !hasGoogle) {
+    console.log("AI Configuration check:", {
+      hasXAI: !!xaiKey,
+      hasGoogle: !!googleKey,
+    });
+
+    if (!xaiKey && !googleKey) {
       return new Response(JSON.stringify({
-        error: "AI Advisor is currently in 'Consultation Mode'. Please configure API keys to enable live technical architecture."
-      }), { status: 503 });
+        error: "AI Advisor configuration missing. Please ensure XAI_API_KEY or GOOGLE_GENERATIVE_AI_API_KEY is set in Vercel."
+      }), {
+        status: 503,
+        headers: { 'Content-Type': 'application/json' }
+      });
     }
 
     // Use Grok (xAI) if available for premium reasoning, fallback to Gemini Flash for speed
-    const model = hasXAI
+    const model = xaiKey
       ? xai('grok-beta')
       : google('gemini-1.5-flash');
 
@@ -59,8 +69,14 @@ export async function POST(req: Request) {
     });
 
     return result.toUIMessageStreamResponse();
-  } catch (error) {
+  } catch (error: any) {
     console.error("Chat API error:", error);
-    return new Response(JSON.stringify({ error: "Internal server error" }), { status: 500 });
+    return new Response(JSON.stringify({
+      error: error.message || "Internal server error",
+      details: error.name
+    }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' }
+    });
   }
 }
