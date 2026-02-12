@@ -114,14 +114,13 @@ export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" 
   return (
     <motion.div
       layoutId={mode === "inline" ? "advisor" : undefined}
-      initial={mode === "floating" ? { x: "100%" } : undefined}
-      animate={mode === "floating" ? { x: 0 } : undefined}
-      exit={mode === "floating" ? { x: "100%" } : undefined}
-      transition={{ type: "spring", damping: 25, stiffness: 200 }}
+      initial={mode === "floating" ? { opacity: 0, y: 20, scale: 0.95 } : undefined}
+      animate={mode === "floating" ? { opacity: 1, y: 0, scale: 1 } : undefined}
+      exit={mode === "floating" ? { opacity: 0, y: 20, scale: 0.95 } : undefined}
       className={cn(
         "bg-brand-charcoal border-white/10 overflow-hidden flex flex-col shadow-2xl relative",
         mode === "floating"
-          ? "fixed top-0 right-0 h-screen w-full sm:w-[450px] z-[1000] border-l rounded-none"
+          ? "w-[92vw] sm:w-[380px] h-[600px] max-h-[80vh] rounded-[24px] border"
           : "h-[650px] rounded-[32px] border"
       )}
     >

@@ -29,26 +29,16 @@ export const FloatingContact = () => {
 
   return (
     <>
-      {/* AI Advisor Side Panel - Rendered outside the icon stack container */}
-      <AnimatePresence>
-        {isAdvisorOpen && (
-          <div className="fixed inset-0 z-[999] pointer-events-none">
-            {/* Dark Overlay for focus */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsAdvisorOpen(false)}
-              className="absolute inset-0 bg-brand-charcoal/40 backdrop-blur-sm pointer-events-auto"
-            />
-            <div className="relative h-full pointer-events-auto">
-              <Advisor mode="floating" isOpen={isAdvisorOpen} onClose={() => setIsAdvisorOpen(false)} />
-            </div>
-          </div>
-        )}
-      </AnimatePresence>
-
       <div className="fixed bottom-8 right-8 z-[100] flex flex-col items-end gap-4 pointer-events-none">
+
+        {/* AI Advisor Floating Card */}
+        <div className="pointer-events-auto mb-2 origin-bottom-right">
+          <AnimatePresence>
+            {isAdvisorOpen && (
+              <Advisor mode="floating" isOpen={isAdvisorOpen} onClose={() => setIsAdvisorOpen(false)} />
+            )}
+          </AnimatePresence>
+        </div>
 
       {/* Global Actions Stack */}
       <div className="flex flex-col gap-4 pointer-events-auto">
@@ -72,6 +62,7 @@ export const FloatingContact = () => {
           <Link
             href={`https://wa.me/${WHATSAPP_NUMBER}`}
             target="_blank"
+            aria-label="Chat on WhatsApp"
             onMouseEnter={() => setIsWhatsAppHovered(true)}
             onMouseLeave={() => setIsWhatsAppHovered(false)}
             className="w-16 h-16 rounded-full bg-green-500 text-white flex items-center justify-center shadow-[0_15px_35px_rgba(34,197,94,0.35)] relative transition-all duration-500 hover:scale-110 active:scale-95 group"
@@ -97,6 +88,7 @@ export const FloatingContact = () => {
         <div className="relative group">
           <button
             onClick={() => setIsAdvisorOpen(!isAdvisorOpen)}
+            aria-label="Ask AI Advisor"
             className={cn(
               "w-16 h-16 rounded-full flex items-center justify-center shadow-2xl transition-all duration-500 relative overflow-hidden",
               isAdvisorOpen
@@ -129,6 +121,7 @@ export const FloatingContact = () => {
         {/* 3. Email Link (Small) */}
         <Link
           href="/contact"
+          aria-label="Send Email"
           className="w-12 h-12 rounded-full bg-brand-charcoal border border-white/10 text-brand-blue flex items-center justify-center shadow-xl hover:bg-brand-blue hover:text-white transition-all self-end mr-2 group relative"
         >
           <Mail size={20} />
@@ -141,6 +134,7 @@ export const FloatingContact = () => {
         <div className="relative group self-end mr-3">
           <Link
             href="#contact"
+            aria-label="Book Discovery Call"
             onMouseEnter={() => setIsBookHovered(true)}
             onMouseLeave={() => setIsBookHovered(false)}
             className="w-10 h-10 rounded-full bg-brand-gray/20 border border-white/10 text-white flex items-center justify-center shadow-2xl transition-all duration-500 hover:scale-110 active:scale-95 hover:border-brand-blue group"
