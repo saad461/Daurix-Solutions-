@@ -1,39 +1,76 @@
 "use client";
 
-import React, { useState } from "react";
-import { useChat } from "@ai-sdk/react";
-import { DefaultChatTransport, type UIMessage } from "ai";
+import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bot, User, Send, Sparkles, X } from "lucide-react";
+import { Bot, User, Send, Sparkles, X, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { getAdvisorResponse, ADVISOR_KNOWLEDGE, type AdvisorResponse } from "@/lib/advisor-data";
+import Link from "next/link";
+
+interface Message {
+  id: string;
+  role: "assistant" | "user";
+  text: string;
+  suggestions?: string[];
+  cta?: {
+    text: string;
+    url: string;
+  };
+}
 
 export const Advisor = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [input, setInput] = useState("");
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: "welcome",
+      role: "assistant",
+      text: ADVISOR_KNOWLEDGE.welcome.text,
+      suggestions: ADVISOR_KNOWLEDGE.welcome.suggestions,
+    },
+  ]);
+  const [isTyping, setIsTyping] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  const { messages, sendMessage, status, error } = useChat({
-    id: "daurix-advisor", // Stable ID to avoid Math.random() during prerender
-    transport: new DefaultChatTransport({
-      api: "/api/chat",
-    }),
-    messages: [
-      {
-        id: "welcome",
-        role: "assistant",
-        parts: [{ type: 'text', text: "Hi! I'm the Daurix Project Advisor. I can help you scope your project, estimate timelines, or recommend the best tech stack for your vision. What are we building today?" }]
-      },
-    ] as UIMessage[],
-  });
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages, isTyping]);
 
-  const isLoading = status === "submitted" || status === "streaming";
+  const handleSend = async (text: string) => {
+    if (!text.trim()) return;
+
+    const userMsg: Message = {
+      id: Date.now().toString(),
+      role: "user",
+      text: text.trim(),
+    };
+
+    setMessages((prev) => [...prev, userMsg]);
+    setInput("");
+    setIsTyping(true);
+
+    // Simulate thinking/typing delay
+    await new Promise((resolve) => setTimeout(resolve, 1000 + Math.random() * 1000));
+
+    const response = getAdvisorResponse(text);
+    const assistantMsg: Message = {
+      id: response.id + Date.now(),
+      role: "assistant",
+      text: response.text,
+      suggestions: response.suggestions,
+      cta: response.cta,
+    };
+
+    setMessages((prev) => [...prev, assistantMsg]);
+    setIsTyping(false);
+  };
 
   const onFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (input.trim() && status === "ready") {
-      sendMessage({ text: input });
-      setInput("");
-    }
+    handleSend(input);
   };
 
   if (!isExpanded) {
@@ -52,7 +89,7 @@ export const Advisor = () => {
             <h3 className="text-xl font-bold font-montserrat">Talk to our Project Advisor</h3>
           </div>
           <p className="text-brand-offwhite/60 text-sm leading-relaxed mb-6">
-            Get instant AI-driven insights on your project requirements,
+            Get instant expert insights on your project requirements,
             tech stacks, and feasibility.
           </p>
           <Button variant="outline" className="group-hover:bg-brand-blue group-hover:text-white transition-colors">
@@ -79,7 +116,7 @@ export const Advisor = () => {
             <h3 className="font-bold text-sm">Project Advisor</h3>
             <div className="flex items-center gap-1.5">
               <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
-              <span className="text-[10px] text-green-500 font-bold uppercase tracking-wider">Agent Online</span>
+              <span className="text-[10px] text-green-500 font-bold uppercase tracking-wider">Expert Online</span>
             </div>
           </div>
         </div>
@@ -89,32 +126,60 @@ export const Advisor = () => {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-hide">
+      <div
+        ref={scrollRef}
+        className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-hide scroll-smooth"
+      >
         {messages.map((m) => (
-          <div
-            key={m.id}
-            className={cn(
-              "flex items-start gap-3 max-w-[85%]",
-              m.role === "user" ? "ml-auto flex-row-reverse" : ""
+          <div key={m.id} className="space-y-4">
+            <div
+              className={cn(
+                "flex items-start gap-3 max-w-[85%]",
+                m.role === "user" ? "ml-auto flex-row-reverse" : ""
+              )}
+            >
+              <div className={cn(
+                "w-8 h-8 rounded-full flex items-center justify-center shrink-0",
+                m.role === "user" ? "bg-brand-blue" : "bg-brand-gray"
+              )}>
+                {m.role === "user" ? <User size={14} /> : <Bot size={14} />}
+              </div>
+              <div className={cn(
+                "p-4 rounded-2xl text-sm leading-relaxed",
+                m.role === "user" ? "bg-brand-blue text-white rounded-tr-none" : "bg-brand-gray/40 text-brand-offwhite/90 rounded-tl-none border border-white/5"
+              )}>
+                {m.text}
+              </div>
+            </div>
+
+            {/* Suggestions & CTA */}
+            {m.role === "assistant" && (m.suggestions || m.cta) && (
+              <div className="pl-11 space-y-3">
+                {m.suggestions && m.suggestions.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {m.suggestions.map((s, i) => (
+                      <button
+                        key={i}
+                        onClick={() => handleSend(s)}
+                        className="text-[11px] px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-brand-blue/50 hover:bg-brand-blue/10 transition-all text-brand-offwhite/60 hover:text-white"
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {m.cta && (
+                  <Link href={m.cta.url} className="inline-block">
+                    <Button size="sm" variant="outline" className="text-[11px] h-8 gap-2 border-brand-blue/30 text-brand-blue hover:bg-brand-blue hover:text-white">
+                      {m.cta.text} <ArrowRight size={12} />
+                    </Button>
+                  </Link>
+                )}
+              </div>
             )}
-          >
-            <div className={cn(
-              "w-8 h-8 rounded-full flex items-center justify-center shrink-0",
-              m.role === "user" ? "bg-brand-blue" : "bg-brand-gray"
-            )}>
-              {m.role === "user" ? <User size={14} /> : <Bot size={14} />}
-            </div>
-            <div className={cn(
-              "p-4 rounded-2xl text-sm leading-relaxed",
-              m.role === "user" ? "bg-brand-blue text-white rounded-tr-none" : "bg-brand-gray/40 text-brand-offwhite/90 rounded-tl-none border border-white/5"
-            )}>
-              {m.parts && m.parts.length > 0 && m.parts.map((part, i) => (
-                part.type === 'text' ? <span key={i}>{part.text}</span> : null
-              ))}
-            </div>
           </div>
         ))}
-        {isLoading && (
+        {isTyping && (
           <div className="flex items-start gap-3">
             <div className="w-8 h-8 bg-brand-gray rounded-full flex items-center justify-center">
               <Bot size={14} />
@@ -132,44 +197,24 @@ export const Advisor = () => {
 
       {/* Input */}
       <form onSubmit={onFormSubmit} className="p-6 border-t border-white/5 bg-brand-gray/10">
-        {error && (
-          <div className="mb-4 p-2 bg-red-500/10 border border-red-500/20 rounded-lg">
-            <p className="text-[10px] text-red-400 uppercase tracking-wider font-bold text-center">
-              Connection Error
-            </p>
-            <p className="text-[9px] text-red-400/70 text-center mt-1 break-words px-4 whitespace-pre-wrap">
-              {(() => {
-                try {
-                  // Check if the error message is a JSON string (Vercel AI SDK sometimes wraps them)
-                  const parsed = JSON.parse(error.message);
-                  const msg = parsed.error || parsed.message || error.message;
-                  const suggestion = parsed.suggestion ? `\n\nSuggestion: ${parsed.suggestion}` : '';
-                  return `${msg}${suggestion}`;
-                } catch {
-                  return error.message;
-                }
-              })() || "Please check API configuration and environment variables."}
-            </p>
-          </div>
-        )}
         <div className="relative">
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Describe your vision..."
-            disabled={status !== "ready"}
+            disabled={isTyping}
             className="w-full bg-brand-charcoal border border-white/10 rounded-2xl pl-4 pr-12 py-3 focus:border-brand-blue focus:ring-1 focus:ring-brand-blue outline-none transition-all text-sm"
           />
           <button
             type="submit"
-            disabled={!input || status !== "ready"}
+            disabled={!input || isTyping}
             className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-brand-blue text-white rounded-xl flex items-center justify-center disabled:opacity-50 hover:bg-brand-blue/80 transition-all"
           >
             <Send size={14} />
           </button>
         </div>
         <p className="text-[10px] text-center text-brand-offwhite/30 mt-4 uppercase tracking-widest font-bold">
-          Powered by Daurix AI Engine
+          Daurix Intelligent Advisor Engine
         </p>
       </form>
     </motion.div>
