@@ -1,5 +1,5 @@
-import { google } from '@ai-sdk/google';
-import { xai } from '@ai-sdk/xai';
+import { createGoogleGenerativeAI } from '@ai-sdk/google';
+import { createXai } from '@ai-sdk/xai';
 import { convertToModelMessages, streamText, UIMessage } from 'ai';
 
 // Allow streaming responses up to 30 seconds
@@ -16,12 +16,14 @@ export async function POST(req: Request) {
       });
     }
 
-    const xaiKey = process.env.XAI_API_KEY;
-    const googleKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+    const xaiKey = process.env.XAI_API_KEY?.trim();
+    const googleKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY?.trim();
 
     console.log("AI Configuration check:", {
       hasXAI: !!xaiKey,
+      xaiPrefix: xaiKey ? xaiKey.substring(0, 5) : 'none',
       hasGoogle: !!googleKey,
+      googlePrefix: googleKey ? googleKey.substring(0, 5) : 'none',
     });
 
     if (!xaiKey && !googleKey) {
@@ -65,15 +67,28 @@ export async function POST(req: Request) {
     // --- STRATEGY 1: xAI Grok (grok-beta) ---
     if (xaiKey) {
       try {
-        console.log("Attempting xAI (grok-beta)...");
+        console.log("Attempting xAI (grok-beta) with explicit key factory...");
+        const xaiProvider = createXai({ apiKey: xaiKey });
         const result = streamText({
-          model: xai('grok-beta'),
+          model: xaiProvider('grok-beta'),
           system: systemPrompt,
           messages: modelMessages,
         });
-        return result.toUIMessageStreamResponse();
+        const response = await result.toUIMessageStreamResponse();
+
+        if (response.status < 400) {
+          console.log("xAI Grok stream initialized successfully.");
+          return response;
+        }
+
+        const errorData = await response.clone().json().catch(() => ({}));
+        console.error(`xAI failed with status ${response.status}:`, errorData);
+        lastError = {
+          message: errorData.error?.message || errorData.message || `xAI status ${response.status}`,
+          status: response.status
+        };
       } catch (e: any) {
-        console.error("xAI Grok failed:", e);
+        console.error("xAI Grok execution failed:", e);
         lastError = e;
       }
     }
@@ -81,23 +96,36 @@ export async function POST(req: Request) {
     // --- STRATEGY 2: Google Gemini (gemini-1.5-flash) ---
     if (googleKey) {
       try {
-        console.log("Attempting Google Gemini (gemini-1.5-flash)...");
+        console.log("Attempting Google Gemini (gemini-1.5-flash) with explicit key factory...");
+        const googleProvider = createGoogleGenerativeAI({ apiKey: googleKey });
         const result = streamText({
-          model: google('gemini-1.5-flash'),
+          model: googleProvider('gemini-1.5-flash'),
           system: systemPrompt,
           messages: modelMessages,
         });
-        return result.toUIMessageStreamResponse();
+        const response = await result.toUIMessageStreamResponse();
+
+        if (response.status < 400) {
+          console.log("Google Gemini stream initialized successfully.");
+          return response;
+        }
+
+        const errorData = await response.clone().json().catch(() => ({}));
+        console.error(`Google Gemini failed with status ${response.status}:`, errorData);
+        lastError = {
+          message: errorData.error?.message || errorData.message || `Google status ${response.status}`,
+          status: response.status
+        };
       } catch (e: any) {
-        console.error("Google Gemini failed:", e);
+        console.error("Google Gemini execution failed:", e);
         lastError = e;
       }
     }
 
     // --- FAILSAFE: If both failed or were missing ---
     let finalErrorMessage = lastError?.message || "All AI providers failed or are misconfigured.";
-    const isForbidden = finalErrorMessage.toLowerCase().includes('forbidden') || finalErrorMessage.includes('403');
-    const isModelNotFound = finalErrorMessage.toLowerCase().includes('not found') || finalErrorMessage.includes('supported for generateContent');
+    const isForbidden = finalErrorMessage.toLowerCase().includes('forbidden') || finalErrorMessage.includes('403') || lastError?.status === 403;
+    const isModelNotFound = finalErrorMessage.toLowerCase().includes('not found') || finalErrorMessage.includes('supported for generateContent') || lastError?.status === 404;
 
     if (isForbidden) {
       finalErrorMessage = "Access Forbidden (403): Your API keys are being rejected. Please check your Vercel environment variables for trailing spaces or invalid keys.";
