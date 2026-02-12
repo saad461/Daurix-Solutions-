@@ -17,9 +17,16 @@ export const CTA = () => {
           Let&apos;s discuss how we can help you architect your next digital success story.
           Free consultations available.
         </p>
-        <Link href="/contact">
-          <Button size="lg" className="px-12">Get a Free Consultation</Button>
-        </Link>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link href="/contact">
+            <Button size="lg" className="px-12 w-full sm:w-auto">Get a Free Consultation</Button>
+          </Link>
+          <Link href="/plan">
+            <Button size="lg" variant="secondary" className="px-12 w-full sm:w-auto">
+              Plan Your Project
+            </Button>
+          </Link>
+        </div>
       </div>
     </Section>
   );
