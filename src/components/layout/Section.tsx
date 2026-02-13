@@ -10,7 +10,7 @@ interface SectionProps {
 
 export const Section = ({ children, className, id, containerClassName }: SectionProps) => {
   return (
-    <section id={id} className={cn("py-20 md:py-32 px-6", className)}>
+    <section id={id} className={cn("py-16 md:py-24 px-6", className)}>
       <div className={cn("max-w-7xl mx-auto", containerClassName)}>
         {children}
       </div>
