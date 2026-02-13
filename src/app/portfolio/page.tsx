@@ -18,7 +18,7 @@ async function PortfolioGrid() {
 
 export default function PortfolioPage() {
   return (
-    <div className="pt-24 pb-20">
+    <div className="pt-24 pb-20 bg-brand-charcoal text-brand-offwhite">
       <Section className="text-center pb-12">
         <h1 className="text-4xl md:text-6xl font-bold mb-6 font-montserrat">
           Engineering <span className="text-brand-blue">Success Stories.</span>
@@ -36,12 +36,19 @@ export default function PortfolioPage() {
       <Section className="mt-20">
         <div className="bg-brand-blue/10 p-12 md:p-20 rounded-[40px] text-center border border-brand-blue/20">
           <h2 className="text-3xl md:text-5xl font-bold mb-8 font-montserrat">
-            See How We Can Elevate <br />
-            Your Next Project.
+            Ready to Architect <br />
+            Your Next Vision?
           </h2>
-          <Link href="/contact">
-            <Button size="lg" className="px-10">Discuss Your Project</Button>
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+            <Link href="/contact">
+              <Button size="lg" className="px-10 w-full sm:w-auto">Discuss Your Project</Button>
+            </Link>
+            <Link href="/plan">
+              <Button size="lg" variant="outline" className="px-10 w-full sm:w-auto bg-white/5 backdrop-blur-sm border-white/10 text-white hover:border-brand-blue transition-colors">
+                Strategic Project Planner
+              </Button>
+            </Link>
+          </div>
         </div>
       </Section>
     </div>

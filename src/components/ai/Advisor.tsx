@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Bot, User, Send, Sparkles, X, ArrowRight, ShieldCheck, Cpu } from "lucide-react";
+import { motion } from "framer-motion";
+import { Bot, User, Send, X, ArrowRight, ShieldCheck, Cpu } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { processQuery, type EngineResponse } from "@/lib/advisor/engine";
+import { processQuery } from "@/lib/advisor/engine";
 import Link from "next/link";
 
 interface Message {
@@ -21,6 +21,7 @@ interface Message {
 export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" | "floating"; isOpen?: boolean; onClose?: () => void }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [input, setInput] = useState("");
+  const msgCounter = useRef(0);
 
   // Sync internal expansion with external isOpen for floating mode
   useEffect(() => {
@@ -28,11 +29,12 @@ export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" 
       setIsExpanded(isOpen);
     }
   }, [isOpen, mode]);
+
   const [messages, setMessages] = useState<Message[]>([
     {
-      id: "welcome",
+      id: "initial",
       role: "assistant",
-      text: "Hi! I'm the Daurix Technical Advisor. I'm here to provide professional architectural roadmaps for your software vision. What are we architecting today?",
+      text: "Hello, I am the Daurix Solutions AI Expert. I specialize in architecting complex digital ecosystems. My knowledge base includes multi-tenant SaaS, high-performance E-commerce, and bespoke enterprise systems. I provide professional architectural roadmaps for your software vision. What are we architecting today?",
       suggestions: ["Build an Enterprise SaaS", "High-Performance E-commerce", "AI & RAG Integration", "Fintech Grade Security"],
     },
   ]);
@@ -48,8 +50,9 @@ export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" 
   const handleSend = async (text: string) => {
     if (!text.trim()) return;
 
+    msgCounter.current += 1;
     const userMsg: Message = {
-      id: Date.now().toString(),
+      id: `user-${msgCounter.current}`,
       role: "user",
       text: text.trim(),
     };
@@ -63,8 +66,9 @@ export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" 
 
     const result = processQuery(text);
 
+    msgCounter.current += 1;
     const assistantMsg: Message = {
-      id: result.id + Date.now(),
+      id: `assistant-${msgCounter.current}-${result.id}`,
       role: "assistant",
       title: result.title,
       text: result.response,

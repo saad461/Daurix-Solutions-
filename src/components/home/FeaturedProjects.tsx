@@ -20,17 +20,16 @@ export const FeaturedProjects = ({ projects }: { projects: Project[] }) => {
           viewport={{ once: true }}
           className="text-4xl md:text-6xl font-bold font-montserrat"
         >
-          Featured <span className="text-brand-blue">Projects.</span>
+          Selected <span className="text-brand-blue">Projects.</span>
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-brand-offwhite/40 mt-4 max-w-xl mx-auto"
+          className="text-brand-offwhite/40 mt-6 max-w-xl mx-auto"
         >
-          A selection of our latest work, ranging from complex SaaS platforms
-          to high-performance e-commerce experiences.
+          A curated selection of high-impact digital solutions architected for scale, performance, and strategic growth.
         </motion.p>
       </div>
 
@@ -65,10 +64,10 @@ export const FeaturedProjects = ({ projects }: { projects: Project[] }) => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.8 }}
               >
-                <span className="text-brand-blue font-bold tracking-[0.2em] text-xs mb-6 block uppercase">
-                  {project.category} / 0{index + 1}
+                <span className="text-brand-blue font-bold tracking-[0.2em] text-xs mb-4 block uppercase">
+                  {project.category}
                 </span>
-                <h3 className="text-4xl md:text-6xl font-bold mb-8 font-montserrat tracking-tight">
+                <h3 className="text-4xl md:text-6xl font-bold mb-8 font-montserrat tracking-tight text-white">
                   {project.title}
                 </h3>
                 <p className="text-brand-offwhite/60 mb-8 leading-relaxed text-lg font-light">

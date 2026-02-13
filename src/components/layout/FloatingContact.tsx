@@ -1,22 +1,21 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { Link } from "next-view-transitions";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Phone, Mail, Calendar, Bot } from "lucide-react";
-import Link from "next/link";
+import { Phone, Mail, Calendar, X, Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Advisor } from "@/components/ai/Advisor";
 
-const WHATSAPP_NUMBER = "+1234567890"; // Replace with real number
+const WHATSAPP_NUMBER = "447546684074";
 
 export const FloatingContact = () => {
   const [isAdvisorOpen, setIsAdvisorOpen] = useState(false);
   const [isWhatsAppHovered, setIsWhatsAppHovered] = useState(false);
   const [isBookHovered, setIsBookHovered] = useState(false);
-
-  // Cyclic tooltip state: 3s hidden, 2s visible
   const [showCyclicTooltips, setShowCyclicTooltips] = useState(false);
 
+  // Synchronized cyclic tooltip logic
   useEffect(() => {
     // 3 seconds off, 2 seconds on = 5 second cycle
     const interval = setInterval(() => {
@@ -93,7 +92,7 @@ export const FloatingContact = () => {
               "w-16 h-16 rounded-full flex items-center justify-center shadow-2xl transition-all duration-500 relative overflow-hidden",
               isAdvisorOpen
                 ? "bg-brand-charcoal border border-white/20 text-white rotate-90"
-                : "bg-brand-blue text-white hover:shadow-[0_15px_35_rgba(0,122,255,0.4)] hover:scale-110"
+                : "bg-brand-blue text-white hover:shadow-[0_15px_35px_rgba(0,122,255,0.4)] hover:scale-110"
             )}
           >
             {isAdvisorOpen ? <X size={28} /> : (
@@ -133,7 +132,7 @@ export const FloatingContact = () => {
         {/* 4. Discovery Call Button (Smallest / Bottom-most position) */}
         <div className="relative group self-end mr-3">
           <Link
-            href="#contact"
+            href="/contact"
             aria-label="Book Discovery Call"
             onMouseEnter={() => setIsBookHovered(true)}
             onMouseLeave={() => setIsBookHovered(false)}
