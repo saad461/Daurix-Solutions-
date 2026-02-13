@@ -70,7 +70,7 @@ export const Process = () => {
 
       <div className="relative">
         {/* Connection Line */}
-        <div className="absolute top-0 bottom-0 left-[2.25rem] md:left-1/2 w-px bg-gradient-to-b from-brand-blue via-brand-blue/30 to-transparent md:-translate-x-1/2" />
+        <div className="absolute top-0 bottom-0 left-6 md:left-1/2 w-px bg-gradient-to-b from-brand-blue via-brand-blue/30 to-transparent md:-translate-x-1/2" />
 
         <div className="space-y-24 relative">
           {steps.map((step, index) => (
@@ -79,11 +79,11 @@ export const Process = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              className={`flex flex-col md:flex-row items-center gap-8 ${
+              className={`flex flex-col md:flex-row items-start md:items-center gap-8 ${
                 index % 2 === 1 ? "md:flex-row-reverse" : ""
               }`}
             >
-              <div className="flex-1 w-full md:text-right md:pr-12 group">
+              <div className="flex-1 w-full md:text-right md:pr-12 group pl-16 md:pl-0">
                 <div className={`${index % 2 === 1 ? "md:text-left md:pl-12 md:pr-0" : ""}`}>
                   <span className="text-brand-blue font-mono text-sm tracking-widest">{step.duration}</span>
                   <h3 className="text-2xl font-bold mt-2 mb-4 text-white group-hover:text-brand-blue transition-colors">{step.title}</h3>
@@ -93,7 +93,7 @@ export const Process = () => {
                 </div>
               </div>
 
-              <div className="relative z-10 flex-shrink-0">
+              <div className="relative z-10 flex-shrink-0 ml-0 md:ml-0">
                 <div className="w-12 h-12 md:w-16 md:h-16 bg-brand-charcoal border-2 border-brand-blue rounded-full flex items-center justify-center text-brand-blue shadow-[0_0_20px_rgba(0,122,255,0.2)]">
                   <step.icon size={24} className="md:w-8 md:h-8" />
                 </div>
