@@ -118,24 +118,24 @@ export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" 
   return (
     <motion.div
       layoutId={mode === "inline" ? "advisor" : undefined}
-      initial={mode === "floating" ? { opacity: 0, y: 20, scale: 0.95 } : undefined}
+      initial={mode === "floating" ? { opacity: 0, y: 20, scale: 0.9, transformOrigin: "bottom right" } : undefined}
       animate={mode === "floating" ? { opacity: 1, y: 0, scale: 1 } : undefined}
-      exit={mode === "floating" ? { opacity: 0, y: 20, scale: 0.95 } : undefined}
+      exit={mode === "floating" ? { opacity: 0, y: 20, scale: 0.9, transformOrigin: "bottom right" } : undefined}
       className={cn(
         "bg-brand-charcoal border-white/10 overflow-hidden flex flex-col shadow-2xl relative",
         mode === "floating"
-          ? "w-[92vw] sm:w-[380px] h-[600px] max-h-[80vh] rounded-[24px] border"
+          ? "w-[calc(100vw-3rem)] sm:w-[340px] h-[500px] max-h-[60vh] sm:max-h-[70vh] rounded-[24px] border"
           : "h-[650px] rounded-[32px] border"
       )}
     >
       {/* Header */}
-      <div className="p-6 border-b border-white/5 bg-brand-gray/20 flex items-center justify-between backdrop-blur-md">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-brand-blue rounded-full flex items-center justify-center shadow-lg shadow-brand-blue/20">
-            <ShieldCheck className="text-white" size={18} />
+      <div className="p-4 border-b border-white/5 bg-brand-gray/20 flex items-center justify-between backdrop-blur-md">
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 bg-brand-blue rounded-full flex items-center justify-center shadow-lg shadow-brand-blue/20">
+            <ShieldCheck className="text-white" size={16} />
           </div>
           <div>
-            <h3 className="font-bold text-sm tracking-tight">Technical Advisor</h3>
+            <h3 className="font-bold text-xs tracking-tight">Technical Advisor</h3>
             <div className="flex items-center gap-1.5">
               <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
               <span className="text-[10px] text-green-500 font-bold uppercase tracking-widest">Daurix Proprietary Engine</span>
@@ -156,30 +156,30 @@ export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" 
       {/* Messages */}
       <div
         ref={scrollRef}
-        className="flex-1 overflow-y-auto p-6 space-y-8 scrollbar-hide scroll-smooth"
+        className="flex-1 overflow-y-auto p-4 space-y-6 scrollbar-hide scroll-smooth"
       >
         {messages.map((m) => (
-          <div key={m.id} className="space-y-4">
+          <div key={m.id} className="space-y-3">
             <div
               className={cn(
-                "flex items-start gap-3 max-w-[90%]",
+                "flex items-start gap-2.5 max-w-[92%]",
                 m.role === "user" ? "ml-auto flex-row-reverse" : ""
               )}
             >
               <div className={cn(
-                "w-8 h-8 rounded-full flex items-center justify-center shrink-0 shadow-sm",
+                "w-7 h-7 rounded-full flex items-center justify-center shrink-0 shadow-sm",
                 m.role === "user" ? "bg-brand-blue" : "bg-brand-gray/80"
               )}>
-                {m.role === "user" ? <User size={14} /> : <Bot size={14} />}
+                {m.role === "user" ? <User size={12} /> : <Bot size={12} />}
               </div>
-              <div className="space-y-2 max-w-[85%]">
+              <div className="space-y-1.5 max-w-[85%]">
                 {m.title && (
-                  <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-brand-blue/80 ml-1">
+                  <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-brand-blue/80 ml-1">
                     {m.title}
                   </span>
                 )}
                 <div className={cn(
-                  "p-5 rounded-2xl text-sm leading-relaxed shadow-lg whitespace-pre-wrap",
+                  "p-4 rounded-2xl text-[13px] leading-relaxed shadow-lg whitespace-pre-wrap",
                   m.role === "user"
                     ? "bg-brand-blue text-white rounded-tr-none"
                     : "bg-brand-gray/30 text-brand-offwhite/90 rounded-tl-none border border-white/5 backdrop-blur-sm"
@@ -191,24 +191,24 @@ export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" 
 
             {/* Intents, Suggestions & CTA */}
             {m.role === "assistant" && (
-              <div className="pl-11 space-y-4">
+              <div className="pl-9 space-y-3">
                 {m.intents && m.intents.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {m.intents.map((intent, i) => (
-                      <span key={i} className="text-[9px] font-bold px-2 py-1 rounded bg-brand-blue/10 border border-brand-blue/20 text-brand-blue uppercase tracking-tighter">
-                        Intent: {intent}
+                      <span key={i} className="text-[8px] font-bold px-1.5 py-0.5 rounded bg-brand-blue/10 border border-brand-blue/20 text-brand-blue uppercase tracking-tighter">
+                        {intent}
                       </span>
                     ))}
                   </div>
                 )}
 
                 {m.suggestions && m.suggestions.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {m.suggestions.map((s, i) => (
                       <button
                         key={i}
                         onClick={() => handleSend(s)}
-                        className="text-[11px] px-4 py-2 rounded-full bg-white/5 border border-white/10 hover:border-brand-blue/40 hover:bg-brand-blue/5 transition-all duration-300 text-brand-offwhite/50 hover:text-white"
+                        className="text-[10px] px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-brand-blue/40 hover:bg-brand-blue/5 transition-all duration-300 text-brand-offwhite/50 hover:text-white"
                       >
                         {s}
                       </button>
@@ -217,10 +217,10 @@ export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" 
                 )}
 
                 {m.isCTA && (
-                  <div className="pt-2">
+                  <div className="pt-1">
                     <Link href="/contact">
-                      <Button size="sm" className="bg-brand-blue hover:bg-brand-blue/80 text-white rounded-full px-6 shadow-lg shadow-brand-blue/20 text-[11px] h-9 gap-2">
-                        Get Bespoke Architecture Proposal <ArrowRight size={14} />
+                      <Button size="sm" className="bg-brand-blue hover:bg-brand-blue/80 text-white rounded-full px-5 shadow-lg shadow-brand-blue/20 text-[10px] h-8 gap-1.5">
+                        Get Proposal <ArrowRight size={12} />
                       </Button>
                     </Link>
                   </div>
@@ -251,28 +251,28 @@ export const Advisor = ({ mode = "inline", isOpen, onClose }: { mode?: "inline" 
       </div>
 
       {/* Input */}
-      <form onSubmit={onFormSubmit} className="p-6 border-t border-white/5 bg-brand-gray/10 backdrop-blur-md">
+      <form onSubmit={onFormSubmit} className="p-4 border-t border-white/5 bg-brand-gray/10 backdrop-blur-md">
         <div className="relative group">
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Describe your vision (e.g., Enterprise SaaS, Luxury E-commerce)..."
+            placeholder="Describe your vision..."
             disabled={isAnalyzing}
-            className="w-full bg-brand-charcoal/50 border border-white/10 rounded-2xl pl-5 pr-14 py-4 focus:border-brand-blue/50 focus:ring-2 focus:ring-brand-blue/20 outline-none transition-all text-sm placeholder:text-white/20"
+            className="w-full bg-brand-charcoal/50 border border-white/10 rounded-xl pl-4 pr-12 py-3 focus:border-brand-blue/50 focus:ring-2 focus:ring-brand-blue/20 outline-none transition-all text-[13px] placeholder:text-white/20"
           />
           <button
             type="submit"
             disabled={!input || isAnalyzing}
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-brand-blue text-white rounded-xl flex items-center justify-center disabled:opacity-30 disabled:grayscale hover:bg-brand-blue/90 transition-all shadow-lg shadow-brand-blue/20"
+            className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-brand-blue text-white rounded-lg flex items-center justify-center disabled:opacity-30 disabled:grayscale hover:bg-brand-blue/90 transition-all shadow-lg shadow-brand-blue/20"
           >
-            <Send size={16} />
+            <Send size={14} />
           </button>
         </div>
-        <div className="flex items-center justify-between mt-4 px-1">
-          <span className="text-[9px] text-brand-offwhite/20 uppercase tracking-[0.3em] font-bold">
-            Strategic Success by Daurix
+        <div className="flex items-center justify-between mt-3 px-1">
+          <span className="text-[8px] text-brand-offwhite/20 uppercase tracking-[0.3em] font-bold">
+            Daurix Proprietary
           </span>
-          <span className="text-[9px] text-brand-blue/40 font-bold">
+          <span className="text-[8px] text-brand-blue/40 font-bold uppercase tracking-tighter">
             Free Technical Resource
           </span>
         </div>
