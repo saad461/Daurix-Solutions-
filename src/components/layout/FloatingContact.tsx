@@ -28,18 +28,8 @@ export const FloatingContact = () => {
 
   return (
     <>
-      <div className="fixed bottom-8 right-8 z-[100] flex flex-col items-end gap-4 pointer-events-none">
+      <div className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-[100] flex flex-col items-end gap-3 sm:gap-4 pointer-events-none">
 
-        {/* AI Advisor Floating Card */}
-        <div className="pointer-events-auto mb-2 origin-bottom-right">
-          <AnimatePresence>
-            {isAdvisorOpen && (
-              <Advisor mode="floating" isOpen={isAdvisorOpen} onClose={() => setIsAdvisorOpen(false)} />
-            )}
-          </AnimatePresence>
-        </div>
-
-      {/* Global Actions Stack */}
       <div className="flex flex-col gap-4 pointer-events-auto">
 
         {/* 1. WhatsApp Button (Big) */}
@@ -85,6 +75,16 @@ export const FloatingContact = () => {
 
         {/* 2. AI Advisor Toggle (Big) */}
         <div className="relative group">
+          <AnimatePresence>
+            {isAdvisorOpen && (
+              <div className="absolute bottom-0 right-0 pointer-events-none">
+                <div className="absolute bottom-[80px] right-0 pointer-events-auto">
+                   <Advisor mode="floating" isOpen={isAdvisorOpen} onClose={() => setIsAdvisorOpen(false)} />
+                </div>
+              </div>
+            )}
+          </AnimatePresence>
+
           <button
             onClick={() => setIsAdvisorOpen(!isAdvisorOpen)}
             aria-label="Ask AI Advisor"
