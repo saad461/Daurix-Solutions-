@@ -23,8 +23,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   }
 
   return (
-    <div className="pt-24 pb-20 bg-brand-charcoal text-brand-offwhite">
-      <Section>
+    <div className="bg-brand-charcoal text-brand-offwhite">
+      <Section className="pt-32 md:pt-40">
         <Link
           href="/portfolio"
           className="inline-flex items-center gap-2 text-brand-offwhite/40 hover:text-brand-blue transition-colors mb-12 group"

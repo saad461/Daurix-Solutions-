@@ -18,9 +18,9 @@ async function ServicesContent() {
 
 export default function ServicesPage() {
   return (
-    <div className="pt-24 pb-20 bg-brand-charcoal text-brand-offwhite">
+    <div className="bg-brand-charcoal text-brand-offwhite">
       {/* Hero */}
-      <Section className="text-center">
+      <Section className="text-center pt-32 md:pt-40">
         <h1 className="text-4xl md:text-6xl font-bold mb-6 font-montserrat">
           Comprehensive Solutions for the <br />
           <span className="text-brand-blue">Digital Age.</span>
