@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function PlanPage() {
   return (
-    <main className="min-h-screen pt-32 pb-20 px-6 bg-brand-charcoal text-brand-offwhite">
+    <main className="min-h-screen pt-24 md:pt-32 pb-20 px-6 bg-brand-charcoal text-brand-offwhite">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16 space-y-4">
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight">

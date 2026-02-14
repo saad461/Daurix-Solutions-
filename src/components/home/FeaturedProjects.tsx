@@ -13,7 +13,7 @@ import { ImageCarousel } from "@/components/ui/ImageCarousel";
 export const FeaturedProjects = ({ projects }: { projects: Project[] }) => {
   return (
     <Section className="bg-brand-charcoal overflow-hidden">
-      <div className="text-center mb-24">
+      <div className="text-center mb-20">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -33,7 +33,7 @@ export const FeaturedProjects = ({ projects }: { projects: Project[] }) => {
         </motion.p>
       </div>
 
-      <div className="space-y-32">
+      <div className="space-y-24">
         {projects.map((project, index) => (
           <div
             key={project.title}
