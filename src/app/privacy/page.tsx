@@ -4,7 +4,7 @@ import { Section } from "@/components/layout/Section";
 export default function PrivacyPage() {
   return (
     <div>
-      <Section className="pt-32 md:pt-40">
+      <Section className="pt-24 md:pt-32">
         <h1 className="text-4xl md:text-6xl font-bold mb-12 font-montserrat">Privacy Policy</h1>
         <div className="prose prose-invert max-w-none text-brand-offwhite/70 space-y-8">
           <section>

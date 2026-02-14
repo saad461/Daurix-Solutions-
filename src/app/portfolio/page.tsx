@@ -19,7 +19,7 @@ async function PortfolioGrid() {
 export default function PortfolioPage() {
   return (
     <div className="bg-brand-charcoal text-brand-offwhite">
-      <Section className="text-center pt-32 md:pt-40 pb-12">
+      <Section className="text-center pt-24 md:pt-32 pb-12">
         <h1 className="text-4xl md:text-6xl font-bold mb-6 font-montserrat">
           Engineering <span className="text-brand-blue">Success Stories.</span>
         </h1>

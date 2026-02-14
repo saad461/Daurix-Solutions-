@@ -8,7 +8,7 @@ import Link from "next/link";
 
 export const Hero = () => {
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-20">
+    <div className="relative min-h-[80vh] md:min-h-[850px] flex flex-col items-center justify-start overflow-hidden pt-32 md:pt-48">
       <div className="absolute inset-0 z-0">
         <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-brand-blue/20 rounded-full blur-[120px] animate-pulse" />
         <div className="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-brand-blue/10 rounded-full blur-[100px]" />
@@ -73,7 +73,18 @@ export const Hero = () => {
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       >
         <span className="text-[10px] uppercase tracking-[0.2em] text-white/30 font-bold">Scroll to explore</span>
-        <div className="w-px h-12 bg-gradient-to-b from-brand-blue to-transparent" />
+        <motion.div
+          animate={{
+            y: [0, 10, 0],
+            opacity: [0.3, 1, 0.3]
+          }}
+          transition={{
+            duration: 2,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="w-px h-12 bg-gradient-to-b from-brand-blue to-transparent"
+        />
       </motion.div>
     </div>
   );

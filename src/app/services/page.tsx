@@ -20,7 +20,7 @@ export default function ServicesPage() {
   return (
     <div className="bg-brand-charcoal text-brand-offwhite">
       {/* Hero */}
-      <Section className="text-center pt-32 md:pt-40">
+      <Section className="text-center pt-24 md:pt-32">
         <h1 className="text-4xl md:text-6xl font-bold mb-6 font-montserrat">
           Comprehensive Solutions for the <br />
           <span className="text-brand-blue">Digital Age.</span>

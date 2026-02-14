@@ -25,7 +25,7 @@ export default function ContactClient() {
   return (
     <div>
       {/* Hero */}
-      <Section className="text-center pt-32 md:pt-40 pb-12">
+      <Section className="text-center pt-24 md:pt-32 pb-12">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
