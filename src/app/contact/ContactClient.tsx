@@ -4,7 +4,7 @@ import React, { useState, useTransition } from "react";
 import { motion } from "framer-motion";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
-import { Mail, Linkedin, Github, Twitter, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { Mail, Linkedin, Github, Twitter, MapPin, Send, CheckCircle2, Phone } from "lucide-react";
 import { Advisor } from "@/components/ai/Advisor";
 import { submitContactForm } from "./actions";
 
@@ -158,6 +158,12 @@ export default function ContactClient() {
                       <Mail size={20} className="text-brand-blue" />
                     </div>
                     info@daurixsolutions.com
+                  </a>
+                  <a href="tel:+17039878099" className="flex items-center gap-4 text-brand-offwhite/60 hover:text-brand-blue transition-colors group">
+                    <div className="w-10 h-10 bg-brand-blue/10 rounded-lg flex items-center justify-center group-hover:bg-brand-blue/20">
+                      <Phone size={20} className="text-brand-blue" />
+                    </div>
+                    +1 (703) 987-8099
                   </a>
                   <div className="flex items-center gap-4 text-brand-offwhite/60">
                     <div className="w-10 h-10 bg-brand-blue/10 rounded-lg flex items-center justify-center">

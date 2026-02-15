@@ -7,7 +7,7 @@ import { Phone, Mail, Calendar, X, Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Advisor } from "@/components/ai/Advisor";
 
-const WHATSAPP_NUMBER = "447546684074";
+const WHATSAPP_NUMBER = "17039878099";
 
 export const FloatingContact = () => {
   const [isAdvisorOpen, setIsAdvisorOpen] = useState(false);
