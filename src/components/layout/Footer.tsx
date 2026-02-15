@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Github, Linkedin, Twitter } from "lucide-react";
+import { Github, Linkedin, Twitter, Phone, Mail } from "lucide-react";
 
 const footerLinks = {
   QuickLinks: [
@@ -32,6 +32,14 @@ export const Footer = () => {
               Architecting digital excellence through high-performance software,
               SaaS solutions, and digital transformation for enterprise clients.
             </p>
+            <div className="flex flex-col gap-2 mb-6">
+              <a href="mailto:info@daurixsolutions.com" className="text-brand-offwhite/60 hover:text-brand-blue transition-colors text-sm flex items-center gap-2">
+                <Mail size={16} /> info@daurixsolutions.com
+              </a>
+              <a href="tel:+17039878099" className="text-brand-offwhite/60 hover:text-brand-blue transition-colors text-sm flex items-center gap-2">
+                <Phone size={16} /> +1 (703) 987-8099
+              </a>
+            </div>
             <div className="flex gap-4">
               <Link href="#" className="text-brand-offwhite/40 hover:text-brand-blue transition-colors">
                 <Linkedin size={20} />
