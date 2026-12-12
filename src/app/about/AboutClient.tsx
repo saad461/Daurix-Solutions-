@@ -1,156 +1,191 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
 import { Section } from "@/components/layout/Section";
-import { Search, Lightbulb, Code2, ShieldCheck, HeartHandshake } from "lucide-react";
+import { Compass } from "lucide-react";
+import { Reveal } from "@/components/ui/Motion";
+import aboutAtelierImg from "@/assets/images/about_architecture_atelier_1796982877412.jpg";
 
 const steps = [
   {
-    icon: <Search className="text-brand-blue" />,
-    title: "Discovery",
-    description: "Deep dive into your business logic, user needs, and market landscape."
+    index: "01",
+    title: "Chat",
+    description:
+      "We learn about your business goals, audience, and budget in plain English.",
   },
   {
-    icon: <Lightbulb className="text-brand-blue" />,
-    title: "Strategy",
-    description: "Architecting a roadmap focused on scalability, security, and ROI."
+    index: "02",
+    title: "Plan",
+    description:
+      "You get a clear feature list, timeline, and price range before we start.",
   },
   {
-    icon: <Code2 className="text-brand-blue" />,
-    title: "Development",
-    description: "Agile execution using the latest tech stacks and best practices."
+    index: "03",
+    title: "Build",
+    description:
+      "We design and code your site or app with weekly live preview links.",
   },
   {
-    icon: <ShieldCheck className="text-brand-blue" />,
-    title: "QA & Deployment",
-    description: "Rigorous testing and seamless deployment to cloud environments."
+    index: "04",
+    title: "Test",
+    description:
+      "We check every button, form, and mobile screen so launch day goes smoothly.",
   },
   {
-    icon: <HeartHandshake className="text-brand-blue" />,
-    title: "Support",
-    description: "Continuous monitoring and evolution of your digital product."
-  }
+    index: "05",
+    title: "Launch",
+    description:
+      "Your site goes live on your domain and you receive full ownership of everything.",
+  },
 ];
 
 const values = [
   {
-    title: "Client-Centric",
-    description: "We don't just build for you; we build with you, aligning every line of code with your business goals."
+    index: "01",
+    title: "Clear Communication",
+    description:
+      "No confusing tech jargon or ghosting. You get honest updates, live weekly previews, and quick answers.",
   },
   {
-    title: "Excellence in Execution",
-    description: "Our standards are high. We focus on performance, security, and maintainable architecture."
+    index: "02",
+    title: "Quality Over Shortcuts",
+    description:
+      "Clean, fast-loading websites and apps built carefully—not bloated templates that break six months later.",
   },
   {
-    title: "Continuous Learning",
-    description: "In a fast-paced tech world, we stay ahead of the curve to bring you the most innovative solutions."
-  }
+    index: "03",
+    title: "100% Ownership",
+    description:
+      "We set up everything under your accounts and hand over clean code so you are never locked into us.",
+  },
 ];
 
 export default function AboutClient() {
+  const [imgError, setImgError] = useState(false);
+
   return (
-    <div>
-      {/* Hero */}
-      <Section className="text-center pt-24 md:pt-32">
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-4xl md:text-6xl font-bold mb-6 font-montserrat"
+    <div className="bg-white text-[#0F172A]">
+      <Section className="pt-28 md:pt-36 pb-12 border-b border-[#CBD5E1] bg-white bg-arch-grid">
+        <p className="text-xs font-semibold text-[#0F172A] mb-3 animate-enter-up">
+          About Daurix Solutions
+        </p>
+        <h1
+          className="font-display text-4xl md:text-6xl font-bold tracking-tight text-[#0F172A] max-w-3xl mb-5 animate-enter-up"
+          style={{ animationDelay: "70ms" }}
         >
-          Innovation, Expertise, <span className="text-brand-blue">Partnership.</span>
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-brand-offwhite/60 text-lg max-w-2xl mx-auto"
+          Modern websites and apps built with care.
+        </h1>
+        <p
+          className="text-[#475569] text-base md:text-lg max-w-2xl leading-relaxed animate-enter-up"
+          style={{ animationDelay: "140ms" }}
         >
-          Meet the driving force behind Daurix Solutions and our commitment to
-          redefining digital boundaries.
-        </motion.p>
+          We are a hands-on web design and software studio helping founders, startups, and small businesses launch fast, reliable digital products.
+        </p>
       </Section>
 
-      {/* Story */}
-      <Section className="bg-brand-gray/10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-8 font-montserrat">Our Journey & Philosophy.</h2>
-            <div className="space-y-6 text-brand-offwhite/70 leading-relaxed text-lg">
+      <Section className="py-14 md:py-20 border-b border-[#CBD5E1] bg-white">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <Reveal className="lg:col-span-6 space-y-6">
+            <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[#0F172A]">
+              Why We Started Daurix
+            </h2>
+            <div className="space-y-5 text-[#475569] text-base leading-relaxed">
               <p>
-                Founded on the principle of technical excellence, Daurix Solutions began as a
-                boutique team of architects and engineers passionate about solving complex
-                business problems through elegant code.
+                Too many businesses get stuck between expensive big agencies that charge $50k+ and slow freelancers who deliver messy templates. Daurix Solutions was created to offer something better: clean, modern engineering at honest prices.
               </p>
               <p>
-                We saw a gap in the market where companies had to choose between speed and
-                quality. We decided that our clients shouldn&apos;t have to compromise. Our
-                philosophy centers on building high-performance, secure, and scalable
-                applications that serve as the backbone for high-growth startups and enterprises.
+                Because you work directly with the builder from day one, nothing gets lost in translation. You see real progress every week and launch with software you actually understand and own.
               </p>
               <p>
-                Today, we continue to push the envelope of what&apos;s possible, integrating AI
-                and cutting-edge cloud architectures into everything we build.
+                So far, we have shipped live websites, online stores, health calculators, and AI learning tools—and we bring that same focus and speed to every new client.
               </p>
             </div>
-          </div>
-          <div className="relative aspect-square bg-gradient-to-br from-brand-blue/20 to-transparent rounded-3xl overflow-hidden border border-white/5">
-             <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-1/2 h-1/2 bg-brand-blue/10 blur-[80px] rounded-full animate-pulse" />
-                <span className="text-brand-blue font-bold text-9xl opacity-20 select-none">D</span>
-             </div>
-          </div>
+          </Reveal>
+
+          <Reveal delay={60} className="lg:col-span-6">
+            <div className="group aspect-[4/3] rounded-2xl overflow-hidden border border-[#CBD5E1] bg-[#F1F5F9] shadow-[0_20px_44px_-20px_rgba(15,23,42,0.16)]">
+              {imgError ? (
+                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center text-[#475569]">
+                  <Compass size={28} className="mb-3 opacity-60" />
+                  <p className="font-display font-semibold text-[#0F172A]">
+                    Daurix Architecture Atelier
+                  </p>
+                </div>
+              ) : (
+                <img
+                  src={aboutAtelierImg.src}
+                  alt="Technical architect sketching system blueprints beside a laptop on a travertine desk"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgError(true)}
+                  className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                />
+              )}
+            </div>
+          </Reveal>
         </div>
       </Section>
 
-      {/* Process */}
-      <Section>
-        <h2 className="text-3xl md:text-4xl font-bold mb-16 text-center font-montserrat">Our Proven Approach.</h2>
-        <div className="relative">
-          {/* Connecting Line (Desktop) */}
-          <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-white/5 -translate-y-1/2 z-0" />
+      <Section className="py-14 md:py-20 bg-[#1E293B] bg-arch-grid-navy text-white">
+        <Reveal>
+          <div className="mb-10">
+            <p className="text-xs font-semibold text-[#E2E8F0] mb-2">
+              Methodology
+            </p>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-white">
+              Our Five-Stage Delivery Approach
+            </h2>
+          </div>
+        </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 relative z-10">
-            {steps.map((step, index) => (
-              <motion.div
-                key={step.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-brand-charcoal p-8 rounded-2xl border border-white/5 text-center flex flex-col items-center group hover:border-brand-blue/30 transition-all"
+        <Reveal delay={60}>
+          <div className="grid grid-cols-1 md:grid-cols-5 border border-white/20 rounded-2xl bg-white/5 divide-y md:divide-y-0 md:divide-x divide-white/15 overflow-hidden">
+            {steps.map((step) => (
+              <div
+                key={step.index}
+                className="p-6 space-y-3 hover:bg-white/10 transition-colors"
               >
-                <div className="w-16 h-16 bg-brand-blue/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                  {step.icon}
-                </div>
-                <h3 className="text-xl font-bold mb-4">{step.title}</h3>
-                <p className="text-brand-offwhite/60 text-sm leading-relaxed">
+                <span className="font-mono tabular-nums text-xs font-semibold text-[#E2E8F0] block">
+                  {step.index}
+                </span>
+                <h3 className="font-display text-lg font-bold text-white">
+                  {step.title}
+                </h3>
+                <p className="text-xs md:text-sm text-white/80 leading-relaxed">
                   {step.description}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </Section>
 
-      {/* Values */}
-      <Section className="bg-brand-gray/20">
-        <h2 className="text-3xl md:text-4xl font-bold mb-16 text-center font-montserrat">Our Core Values.</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          {values.map((value, index) => (
-            <motion.div
-              key={value.title}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="text-center p-8"
-            >
-              <h3 className="text-2xl font-bold mb-6 text-brand-blue font-montserrat">{value.title}</h3>
-              <p className="text-brand-offwhite/60 leading-relaxed">
-                {value.description}
-              </p>
-            </motion.div>
+      <Section className="bg-[#F1F5F9] border-t border-[#CBD5E1]">
+        <Reveal>
+          <div className="mb-10">
+            <p className="text-xs font-semibold text-[#0F172A] mb-2">
+              Operating Principles
+            </p>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-[#0F172A]">
+              What Guides Every Engagement
+            </h2>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {values.map((value, idx) => (
+            <Reveal key={value.title} delay={idx * 60}>
+              <div className="h-full bg-white border border-[#CBD5E1] rounded-2xl p-8 space-y-3 transition-all duration-200 hover:-translate-y-1 hover:border-[#0F172A] hover:shadow-[0_20px_40px_-16px_rgba(15,23,42,0.16)]">
+                <span className="font-mono text-xs font-semibold text-[#0F172A] block">
+                  {value.index}
+                </span>
+                <h3 className="font-display text-xl font-bold text-[#0F172A]">
+                  {value.title}
+                </h3>
+                <p className="text-sm text-[#475569] leading-relaxed">
+                  {value.description}
+                </p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </Section>

@@ -2,106 +2,120 @@
 
 import React from "react";
 import { Section } from "@/components/layout/Section";
-import { Button } from "@/components/ui/Button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import { type Project } from "@/lib/data";
-import { motion } from "framer-motion";
 import { ImageCarousel } from "@/components/ui/ImageCarousel";
 
 export const FeaturedProjects = ({ projects }: { projects: Project[] }) => {
   return (
-    <Section className="bg-brand-charcoal overflow-hidden">
-      <div className="text-center mb-20">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-4xl md:text-6xl font-bold font-montserrat"
+    <Section className="bg-white border-b border-[#CBD5E1]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-[#E2E8F0]">
+        <div>
+          <p className="text-xs font-semibold text-[#0F172A] mb-2">
+            Selected Work
+          </p>
+          <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-[#0F172A]">
+            Recent projects built for real clients.
+          </h2>
+        </div>
+
+        <Link
+          href="/portfolio"
+          className="group text-sm font-semibold text-[#0F172A] hover:text-[#475569] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
         >
-          Selected <span className="text-brand-blue">Projects.</span>
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="text-brand-offwhite/40 mt-6 max-w-xl mx-auto"
-        >
-          A curated selection of high-impact digital solutions architected for scale, performance, and strategic growth.
-        </motion.p>
+          <span>View All Projects</span>
+          <ArrowRight
+            size={15}
+            className="transition-transform duration-150 group-hover:translate-x-1"
+          />
+        </Link>
       </div>
 
-      <div className="space-y-24">
-        {projects.map((project, index) => (
-          <div
-            key={project.title}
-            className={cn(
-              "flex flex-col md:flex-row items-center gap-12 lg:gap-24 group",
-              index % 2 === 1 ? "md:flex-row-reverse" : ""
-            )}
-          >
-            {/* Image Section */}
-            <div className="w-full md:w-1/2">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                className="relative aspect-square lg:aspect-[4/5] rounded-[40px] overflow-hidden border border-white/10 group-hover:border-brand-blue/30 transition-colors duration-500"
-              >
-                <ImageCarousel images={project.images} title={project.title} />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-transparent opacity-60 pointer-events-none" />
-              </motion.div>
-            </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {projects.map((project, index) => {
+          const cardImages = [
+            project.featuredImage,
+            ...project.images.filter((img) => img !== project.featuredImage),
+          ];
 
-            {/* Content Section */}
-            <div className="w-full md:w-1/2">
-              <motion.div
-                initial={{ opacity: 0, x: index % 2 === 1 ? -20 : 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-              >
-                <span className="text-brand-blue font-bold tracking-[0.2em] text-xs mb-4 block uppercase">
-                  {project.category}
-                </span>
-                <h3 className="text-4xl md:text-6xl font-bold mb-8 font-montserrat tracking-tight text-white">
-                  {project.title}
-                </h3>
-                <p className="text-brand-offwhite/60 mb-8 leading-relaxed text-lg font-light">
-                  {project.description}
+          return (
+            <article
+              key={project.slug}
+              className="bg-white border border-[#CBD5E1] rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-1.5 hover:border-[#0F172A] hover:shadow-[0_20px_40px_-16px_rgba(15,23,42,0.18)]"
+            >
+              <div>
+                <div className="aspect-[16/10] border-b border-[#E2E8F0] bg-[#F1F5F9]">
+                  <ImageCarousel
+                    images={cardImages}
+                    title={project.title}
+                    href={`/portfolio/${project.slug}`}
+                  />
+                </div>
+
+                <div className="p-6 space-y-3">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#475569]">
+                    <span className="font-mono tabular-nums font-semibold text-[#0F172A]">
+                      0{index + 1}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-medium text-[#0F172A]">
+                      {project.category}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-xl md:text-2xl font-bold tracking-tight text-[#0F172A]">
+                    <Link
+                      href={`/portfolio/${project.slug}`}
+                      className="hover:text-[#475569] transition-colors"
+                    >
+                      {project.title}
+                    </Link>
+                  </h3>
+
+                  <p className="text-[#475569] text-sm leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  {project.results[0] && (
+                    <p className="text-xs font-semibold text-[#0F172A] pt-1">
+                      {project.results[0]}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="px-6 pb-6 pt-4 border-t border-[#E2E8F0] space-y-4">
+                <p className="font-mono text-[11px] text-[#475569] truncate">
+                  {project.techStack.join(" · ")}
                 </p>
 
-                {/* Tech Stack */}
-                <div className="flex flex-wrap gap-3 mb-10">
-                  {project.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-4 py-2 bg-brand-gray/30 border border-white/5 rounded-lg text-sm text-brand-offwhite/80"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <div className="flex items-center justify-between gap-4">
+                  <Link
+                    href={`/portfolio/${project.slug}`}
+                    className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] hover:text-[#475569] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <span>Read Case Study</span>
+                    <ArrowRight
+                      size={14}
+                      className="transition-transform duration-150 group-hover:translate-x-1"
+                    />
+                  </Link>
 
-                <div className="flex flex-wrap gap-6">
-                  <Link href={`/portfolio/${project.slug}`}>
-                    <Button size="lg" className="group/btn">
-                      View Case Study
-                    </Button>
-                  </Link>
-                  <Link href={project.url} target="_blank">
-                    <Button variant="outline" size="lg" className="border-white/10 text-white hover:border-brand-blue">
-                      Explore Live <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
-                    </Button>
+                  <Link
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#475569] hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <span>Live Site</span>
+                    <ArrowUpRight size={13} />
                   </Link>
                 </div>
-              </motion.div>
-            </div>
-          </div>
-        ))}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </Section>
   );

@@ -1,42 +1,82 @@
+import React, { Suspense } from "react";
 import ProjectPlanner from "@/components/ui/ProjectPlanner";
 import { Metadata } from "next";
+import { Section } from "@/components/layout/Section";
 
 export const metadata: Metadata = {
-  title: "Project Strategic Planner | Daurix Solutions",
-  description: "Estimate your project investment and timeline with our interactive strategic planner. Professional roadmaps for SaaS, E-commerce, and Custom Software.",
+  title: "Project Budget Estimator",
+  description:
+    "Get an instant budget range and launch timeline for your website, online store, or app with the Daurix Solutions project planner.",
 };
 
 export default function PlanPage() {
   return (
-    <main className="min-h-screen pt-24 md:pt-32 pb-20 px-6 bg-brand-charcoal text-brand-offwhite">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16 space-y-4">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-            Strategic <span className="text-blue-500">Project Planner</span>
-          </h1>
-          <p className="text-brand-offwhite/60 text-lg max-w-2xl mx-auto">
-            Get an instant architectural roadmap and investment estimate for your next digital venture.
-            Built on industry benchmarks and high-velocity delivery standards.
-          </p>
-        </div>
+    <div className="bg-white text-[#0F172A]">
+      <Section className="pt-28 md:pt-36 pb-12 border-b border-[#CBD5E1] bg-white bg-arch-grid">
+        <p className="text-xs font-semibold text-[#0F172A] mb-3 animate-enter-up">
+          Instant Cost &amp; Timeline Guide
+        </p>
+        <h1
+          className="font-display text-4xl md:text-6xl font-bold tracking-tight text-[#0F172A] max-w-3xl mb-5 animate-enter-up"
+          style={{ animationDelay: "70ms" }}
+        >
+          Project Budget Planner.
+        </h1>
+        <p
+          className="text-[#475569] text-base md:text-lg max-w-2xl leading-relaxed animate-enter-up"
+          style={{ animationDelay: "140ms" }}
+        >
+          Pick what you want to build, choose any features you need, and get a realistic price range and launch timeline in 30 seconds.
+        </p>
+      </Section>
 
-        <ProjectPlanner />
+      <Section className="py-12 md:py-16 bg-[#F1F5F9]">
+        <Suspense
+          fallback={
+            <div className="h-96 rounded-2xl border border-[#CBD5E1] bg-white flex items-center justify-center text-sm text-[#475569]">
+              Loading project planner...
+            </div>
+          }
+        >
+          <ProjectPlanner />
+        </Suspense>
 
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-12 text-center max-w-5xl mx-auto">
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold">Transparent Pricing</h3>
-            <p className="text-sm text-brand-offwhite/40">No hidden fees. We provide clear investment ranges based on functional complexity and business goals.</p>
+        <div className="mt-16 grid grid-cols-1 md:grid-cols-3 border border-[#CBD5E1] rounded-2xl bg-white divide-y md:divide-y-0 md:divide-x divide-[#E2E8F0] overflow-hidden shadow-[0_14px_32px_-20px_rgba(15,23,42,0.12)]">
+          <div className="p-8 space-y-2">
+            <span className="font-mono text-xs font-semibold text-[#0F172A] block">
+              01
+            </span>
+            <h2 className="font-display text-lg font-bold text-[#0F172A]">
+              Clear, Honest Pricing
+            </h2>
+            <p className="text-sm text-[#475569] leading-relaxed">
+              No hidden retainers or surprise fees. You see a clear price range before we even hop on a call.
+            </p>
           </div>
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold">Agile Delivery</h3>
-            <p className="text-sm text-brand-offwhite/40">Our estimates assume high-velocity 2-week sprints with continuous deployment and feedback loops.</p>
+          <div className="p-8 space-y-2">
+            <span className="font-mono text-xs font-semibold text-[#0F172A] block">
+              02
+            </span>
+            <h2 className="font-display text-lg font-bold text-[#0F172A]">
+              Weekly Live Previews
+            </h2>
+            <p className="text-sm text-[#475569] leading-relaxed">
+              See your site or app take shape every week on a private preview link and request tweaks as we go.
+            </p>
           </div>
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold">Strategic Launch</h3>
-            <p className="text-sm text-brand-offwhite/40">We don&apos;t just build; we strategize for market entry, scalability, and technical longevity.</p>
+          <div className="p-8 space-y-2">
+            <span className="font-mono text-xs font-semibold text-[#0F172A] block">
+              03
+            </span>
+            <h2 className="font-display text-lg font-bold text-[#0F172A]">
+              Full Code Ownership
+            </h2>
+            <p className="text-sm text-[#475569] leading-relaxed">
+              Once launched, you own 100% of your website, design, domain, and source code with zero lock-in.
+            </p>
           </div>
         </div>
-      </div>
-    </main>
+      </Section>
+    </div>
   );
 }

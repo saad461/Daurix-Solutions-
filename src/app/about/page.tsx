@@ -3,8 +3,9 @@ import AboutClient from "./AboutClient";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Us",
-  description: "Meet the driving force behind Daurix Solutions. Learn about our journey, our philosophy of technical excellence, and our commitment to strategic partnership.",
+  title: "About",
+  description:
+    "Meet the systems architects and engineers behind Daurix Solutions. Learn about our methodology and technical principles.",
 };
 
 export default function AboutPage() {

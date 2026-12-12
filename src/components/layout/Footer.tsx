@@ -1,13 +1,13 @@
 import React from "react";
 import Link from "next/link";
-import { Github, Linkedin, Twitter, Phone, Mail } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 const footerLinks = {
-  QuickLinks: [
-    { name: "Home", href: "/" },
+  Practice: [
     { name: "Portfolio", href: "/portfolio" },
     { name: "Services", href: "/services" },
-    { name: "About Us", href: "/about" },
+    { name: "Project Planner", href: "/plan" },
+    { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
   ],
   Legal: [
@@ -18,47 +18,45 @@ const footerLinks = {
 
 export const Footer = () => {
   return (
-    <footer className="bg-brand-charcoal border-t border-white/5 pt-16 pb-8 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          <div className="col-span-1 md:col-span-2">
-            <Link href="/" className="flex items-center gap-2 mb-6">
-              <div className="w-8 h-8 bg-brand-blue rounded-md flex items-center justify-center">
-                <span className="text-white font-bold text-lg">D</span>
-              </div>
-              <span className="text-white font-bold text-lg tracking-tight">DAURIX SOLUTIONS</span>
+    <footer className="bg-white border-t border-[#CBD5E1] pt-16 pb-20 sm:pb-10 px-6 md:px-10 text-[#0F172A]">
+      <div className="max-w-[1200px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[#E2E8F0]">
+          <div className="md:col-span-6 space-y-5">
+            <Link
+              href="/"
+              className="font-display font-bold text-lg tracking-tight text-[#0F172A] inline-block hover:text-[#475569] transition-colors"
+            >
+              {siteConfig.name}
             </Link>
-            <p className="text-brand-offwhite/60 max-w-sm mb-6">
-              Architecting digital excellence through high-performance software,
-              SaaS solutions, and digital transformation for enterprise clients.
+            <p className="text-[#475569] text-sm leading-relaxed max-w-md">
+              Website design and custom software built cleanly for startups and growing brands. Remote-first, serving clients globally.
             </p>
-            <div className="flex flex-col gap-2 mb-6">
-              <a href="mailto:info@daurixsolutions.com" className="text-brand-offwhite/60 hover:text-brand-blue transition-colors text-sm flex items-center gap-2">
-                <Mail size={16} /> info@daurixsolutions.com
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 pt-1 text-sm">
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="text-[#0F172A] hover:text-[#475569] transition-colors font-semibold"
+              >
+                {siteConfig.email}
               </a>
-              <a href="tel:+17039878099" className="text-brand-offwhite/60 hover:text-brand-blue transition-colors text-sm flex items-center gap-2">
-                <Phone size={16} /> +1 (703) 987-8099
+              <span className="hidden sm:inline text-[#CBD5E1]" aria-hidden="true">·</span>
+              <a
+                href={siteConfig.phoneHref}
+                className="text-[#475569] hover:text-[#0F172A] transition-colors font-mono tabular-nums text-xs"
+              >
+                {siteConfig.phone}
               </a>
-            </div>
-            <div className="flex gap-4">
-              <Link href="#" className="text-brand-offwhite/40 hover:text-brand-blue transition-colors">
-                <Linkedin size={20} />
-              </Link>
-              <Link href="#" className="text-brand-offwhite/40 hover:text-brand-blue transition-colors">
-                <Github size={20} />
-              </Link>
-              <Link href="#" className="text-brand-offwhite/40 hover:text-brand-blue transition-colors">
-                <Twitter size={20} />
-              </Link>
             </div>
           </div>
 
-          <div>
-            <h4 className="text-white font-bold mb-6">Quick Links</h4>
-            <ul className="flex flex-col gap-4">
-              {footerLinks.QuickLinks.map((link) => (
+          <div className="md:col-span-3">
+            <h4 className="font-display font-semibold text-sm text-[#0F172A] mb-4">Navigation</h4>
+            <ul className="flex flex-col gap-3">
+              {footerLinks.Practice.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-brand-offwhite/60 hover:text-white transition-colors text-sm">
+                  <Link
+                    href={link.href}
+                    className="text-[#475569] hover:text-[#0F172A] transition-colors text-sm"
+                  >
                     {link.name}
                   </Link>
                 </li>
@@ -66,12 +64,15 @@ export const Footer = () => {
             </ul>
           </div>
 
-          <div>
-            <h4 className="text-white font-bold mb-6">Legal</h4>
-            <ul className="flex flex-col gap-4">
+          <div className="md:col-span-3">
+            <h4 className="font-display font-semibold text-sm text-[#0F172A] mb-4">Legal</h4>
+            <ul className="flex flex-col gap-3">
               {footerLinks.Legal.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-brand-offwhite/60 hover:text-white transition-colors text-sm">
+                  <Link
+                    href={link.href}
+                    className="text-[#475569] hover:text-[#0F172A] transition-colors text-sm"
+                  >
                     {link.name}
                   </Link>
                 </li>
@@ -80,13 +81,9 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-brand-offwhite/40 text-sm">
-            © 2024 Daurix Solutions. All rights reserved.
-          </p>
-          <p className="text-brand-offwhite/40 text-xs">
-            Crafted with precision for technical excellence.
-          </p>
+        <div className="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-[#64748B]">
+          <p>© 2026 Daurix Solutions. All rights reserved.</p>
+          <p>Software Engineering &amp; Product Architecture</p>
         </div>
       </div>
     </footer>

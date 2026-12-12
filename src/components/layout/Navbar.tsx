@@ -1,98 +1,173 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "next-view-transitions";
-import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { name: "Home", href: "/" },
   { name: "Portfolio", href: "/portfolio" },
   { name: "Services", href: "/services" },
-  { name: "About Us", href: "/about" },
-  { name: "Contact", href: "/contact" },
+  { name: "Planner", href: "/plan" },
+  { name: "About", href: "/about" },
 ];
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const y = window.scrollY;
+      setScrolled(y > 12);
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [isOpen]);
 
   return (
-    <nav
+    <header
+      ref={headerRef}
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-6",
-        scrolled ? "bg-brand-charcoal/80 backdrop-blur-xl border-b border-white/5 py-4" : "bg-transparent"
+        "fixed top-0 left-0 right-0 z-50 transition-colors duration-200 border-b",
+        scrolled
+          ? "bg-white/95 backdrop-blur-md border-[#CBD5E1] shadow-[0_8px_24px_-16px_rgba(15,23,42,0.16)]"
+          : "bg-white/95 backdrop-blur-sm border-[#E2E8F0]"
       )}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-11 h-11 bg-brand-blue rounded-xl flex items-center justify-center group-hover:rotate-6 transition-all duration-300 shadow-[0_0_20px_rgba(0,122,255,0.3)]">
-            <span className="text-white font-black text-2xl">D</span>
-          </div>
-          <span className="text-white font-bold text-xl tracking-tighter font-montserrat group-hover:text-brand-blue transition-colors">DAURIX SOLUTIONS</span>
+      <div className="max-w-[1200px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-8">
+        <Link
+          href="/"
+          onClick={() => setIsOpen(false)}
+          className="font-display font-bold text-lg tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 hover:text-[#475569] transition-colors"
+        >
+          Daurix Solutions
         </Link>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-10">
-          {navItems.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className="text-brand-offwhite/70 hover:text-brand-blue transition-all text-xs font-bold uppercase tracking-widest"
-            >
-              {item.name}
-            </Link>
-          ))}
-          <Link href="/contact">
-            <Button size="sm" className="px-6">Get a Quote</Button>
+        <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+          {navItems.map((item) => {
+            const isActive =
+              pathname === item.href ||
+              (item.href !== "/" && pathname.startsWith(item.href));
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={cn(
+                  "text-sm font-medium whitespace-nowrap shrink-0 transition-colors relative py-1",
+                  isActive
+                    ? "text-[#0F172A] font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#0F172A]"
+                    : "text-[#475569] hover:text-[#0F172A] hover:underline underline-offset-4 decoration-[#94A3B8]"
+                )}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="hidden md:flex items-center shrink-0">
+          <Link
+            href="/contact"
+            className="px-4 py-2 text-xs font-semibold text-white bg-[#0F172A] hover:bg-[#334155] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[38px] inline-flex items-center"
+          >
+            Start a Project
           </Link>
         </div>
 
-        {/* Mobile Toggle */}
         <button
-          className="md:hidden text-white"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
+          type="button"
+          className="md:hidden text-[#0F172A] p-2 -mr-2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg hover:bg-[#F1F5F9]"
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
         >
-          {isOpen ? <X /> : <Menu />}
+          {isOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-brand-charcoal border-b border-white/10 overflow-hidden"
-          >
-            <div className="flex flex-col gap-4 p-6">
-              {navItems.map((item) => (
+      <div
+        aria-hidden="true"
+        className="h-[2px] w-full bg-transparent overflow-hidden pointer-events-none"
+      >
+        <div
+          className="h-full w-full bg-[#0F172A] origin-left transition-transform duration-100 ease-out"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+      </div>
+
+      {isOpen && (
+        <div className="md:hidden bg-white border-t border-[#E2E8F0] px-6 py-4 shadow-[0_18px_36px_-16px_rgba(15,23,42,0.2)]">
+          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
+            {navItems.map((item) => {
+              const isActive =
+                pathname === item.href ||
+                (item.href !== "/" && pathname.startsWith(item.href));
+              return (
                 <Link
                   key={item.name}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="text-brand-offwhite/80 hover:text-brand-blue text-lg font-medium"
+                  className={cn(
+                    "text-base py-3 px-3 rounded-lg min-h-[44px] flex items-center justify-between transition-colors",
+                    isActive
+                      ? "bg-[#F1F5F9] text-[#0F172A] font-semibold"
+                      : "text-[#0F172A] hover:bg-[#F8FAFC] hover:text-[#475569] font-medium"
+                  )}
                 >
-                  {item.name}
+                  <span>{item.name}</span>
+                  {isActive && (
+                    <span className="w-1.5 h-1.5 rounded-sm bg-[#0F172A]" aria-hidden="true" />
+                  )}
                 </Link>
-              ))}
-              <Button className="w-full">Get a Quote</Button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+              );
+            })}
+            <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="mt-3 w-full py-3 px-4 text-center text-sm font-semibold text-white bg-[#0F172A] hover:bg-[#334155] rounded-lg min-h-[44px] flex items-center justify-center transition-colors"
+            >
+              Start a Project
+            </Link>
+          </nav>
+        </div>
+      )}
+    </header>
   );
 };

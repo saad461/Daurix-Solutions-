@@ -1,61 +1,79 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { ViewTransitions } from "next-view-transitions";
+import { siteConfig } from "@/lib/site-config";
 
-const inter = Inter({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-bricolage",
 });
 
-const montserrat = Montserrat({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-montserrat",
+  variable: "--font-jakarta",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Daurix Solutions | Architecting Digital Excellence",
-    template: "%s | Daurix Solutions",
+    default: `${siteConfig.name} | ${siteConfig.tagline}`,
+    template: `%s | ${siteConfig.name}`,
   },
-  description: "Daurix Solutions is a premium software agency specializing in scalable SaaS, high-performance web applications, and AI-driven digital transformation for global enterprises.",
-  keywords: ["Custom Software Development", "SaaS Engineering", "Next.js Agency", "AI Consultants", "Enterprise Web Apps", "Digital Transformation", "Daurix Solutions"],
-  authors: [{ name: "Daurix Solutions" }],
-  creator: "Daurix Solutions",
-  metadataBase: new URL("https://daurixsolutions.com"),
+  description: siteConfig.description,
+  keywords: [
+    "Business Website Design",
+    "Online Store Development",
+    "Startup MVP Studio",
+    "Next.js Web Apps",
+    "Custom Web Applications",
+    siteConfig.name,
+  ],
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
+  metadataBase: new URL(siteConfig.baseUrl),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Daurix Solutions | Architecting Digital Excellence",
-    description: "Crafting scalable software and immersive digital experiences for the modern enterprise.",
-    url: "https://daurixsolutions.com",
-    siteName: "Daurix Solutions",
-    images: [
-      {
-        url: "/og-image.png", // User should provide this eventually
-        width: 1200,
-        height: 630,
-        alt: "Daurix Solutions - Digital Excellence",
-      },
-    ],
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    description:
+      "Fast business websites, online stores, and custom web apps built cleanly for growing brands.",
+    url: siteConfig.baseUrl,
+    siteName: siteConfig.name,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Daurix Solutions | Architecting Digital Excellence",
-    description: "Crafting scalable software and immersive digital experiences for the modern enterprise.",
-    creator: "@daurixsolutions",
-    images: ["/og-image.png"],
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
+    description:
+      "Fast business websites, online stores, and custom web apps built cleanly for growing brands.",
+    creator: siteConfig.twitterHandle,
   },
   robots: {
     index: true,
     follow: true,
   },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: siteConfig.name,
+  description: siteConfig.description,
+  url: siteConfig.baseUrl,
+  email: siteConfig.email,
+  telephone: siteConfig.phone,
+  areaServed: "Worldwide",
+  priceRange: "$$",
 };
 
 export default function RootLayout({
@@ -65,12 +83,17 @@ export default function RootLayout({
 }>) {
   return (
     <ViewTransitions>
-      <html lang="en" className="dark">
-        <body className={`${inter.variable} ${montserrat.variable} antialiased bg-brand-charcoal text-brand-offwhite`}>
+      <html
+        lang="en"
+        className={`${bricolage.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      >
+        <body className="antialiased bg-white text-[#0F172A] selection:bg-[#0F172A] selection:text-white">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          />
           <Navbar />
-          <main className="min-h-screen">
-            {children}
-          </main>
+          <main className="min-h-screen">{children}</main>
           <Footer />
           <FloatingContact />
         </body>

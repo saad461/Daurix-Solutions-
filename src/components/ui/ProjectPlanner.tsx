@@ -1,27 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useSearchParams } from "next/navigation";
 import { Link } from "next-view-transitions";
 import {
   Rocket,
   ShoppingBag,
   Building2,
   Cpu,
-  CheckCircle2,
+  Check,
   ChevronRight,
   ChevronLeft,
   ShieldCheck,
   Zap,
   Globe,
-  Database,
+  FileText,
   Bot,
-  LucideIcon
+  Copy,
+  RotateCcw,
+  type LucideIcon,
 } from "lucide-react";
 
 interface Step {
   id: string;
   title: string;
+  subtitle: string;
   options: Option[];
 }
 
@@ -37,51 +40,135 @@ interface Option {
 const STEPS: Step[] = [
   {
     id: "type",
-    title: "What are you looking to build?",
+    title: "What do you want to build?",
+    subtitle: "Pick the option that best matches your project.",
     options: [
-      { id: "saas", label: "SaaS Platform", description: "Multi-tenant software with subscriptions.", icon: Rocket, basePrice: 15000, multiplier: 1 },
-      { id: "ecommerce", label: "E-commerce", description: "High-performance headless storefront.", icon: ShoppingBag, basePrice: 12000, multiplier: 1 },
-      { id: "corporate", label: "Corporate Site", description: "Premium brand presence and lead gen.", icon: Building2, basePrice: 8000, multiplier: 1 },
-      { id: "custom", label: "Custom Solution", description: "Bespoke internal tools or complex apps.", icon: Cpu, basePrice: 20000, multiplier: 1 },
-    ]
+      {
+        id: "website",
+        label: "Business Website",
+        description: "Clean, fast site to showcase your company and capture leads.",
+        icon: Building2,
+        basePrice: 60,
+        multiplier: 1,
+      },
+      {
+        id: "ecommerce",
+        label: "Online Store",
+        description: "Custom shop with product catalog, cart, and card checkout.",
+        icon: ShoppingBag,
+        basePrice: 250,
+        multiplier: 1,
+      },
+      {
+        id: "mvp",
+        label: "Startup MVP / Web App",
+        description: "Version 1 software product with accounts and dashboards.",
+        icon: Rocket,
+        basePrice: 550,
+        multiplier: 1,
+      },
+      {
+        id: "custom",
+        label: "Custom Portal or Tool",
+        description: "Booking system, client dashboard, or internal workflow app.",
+        icon: Cpu,
+        basePrice: 400,
+        multiplier: 1,
+      },
+    ],
   },
   {
     id: "features",
-    title: "Which core features do you need?",
+    title: "Which features should we include?",
+    subtitle: "Select any add-ons you need (or skip if you just need the basics).",
     options: [
-      { id: "auth", label: "User Auth & Roles", description: "Secure login & permission systems.", icon: ShieldCheck, multiplier: 0.15 },
-      { id: "payments", label: "Payments & Billing", description: "Stripe integration for revenue.", icon: Zap, multiplier: 0.2 },
-      { id: "ai", label: "AI & LLM Integration", description: "Smart features and automated logic.", icon: Bot, multiplier: 0.35 },
-      { id: "realtime", label: "Real-time Sync", description: "Live updates and collaboration.", icon: Database, multiplier: 0.25 },
-    ]
+      {
+        id: "auth",
+        label: "User Login & Accounts",
+        description: "Sign-up, password reset, and private member or client pages.",
+        icon: ShieldCheck,
+        multiplier: 0.2,
+      },
+      {
+        id: "payments",
+        label: "Online Payments",
+        description: "Accept cards, one-time orders, or monthly subscriptions.",
+        icon: Zap,
+        multiplier: 0.25,
+      },
+      {
+        id: "ai",
+        label: "AI Assistant or Search",
+        description: "Smart chat help, document Q&A, or automated workflows.",
+        icon: Bot,
+        multiplier: 0.35,
+      },
+      {
+        id: "cms",
+        label: "Blog & Easy Editing",
+        description: "Update pages, images, and blog posts easily without coding.",
+        icon: FileText,
+        multiplier: 0.15,
+      },
+    ],
   },
   {
     id: "complexity",
-    title: "What is the project scale?",
+    title: "Which package level fits your stage?",
+    subtitle: "Choose the size and polish level you want for launch.",
     options: [
-      { id: "mvp", label: "MVP (V1)", description: "Launch fast with core features.", icon: Rocket, multiplier: 1 },
-      { id: "growth", label: "Growth", description: "Ready for high traffic and scaling.", icon: Globe, multiplier: 1.5 },
-      { id: "enterprise", label: "Enterprise", description: "Highest security and complexity.", icon: ShieldCheck, multiplier: 2.5 },
-    ]
-  }
+      {
+        id: "starter",
+        label: "Starter Launch",
+        description: "Focused, clean build to get online and start winning clients fast.",
+        icon: Rocket,
+        multiplier: 1,
+      },
+      {
+        id: "growth",
+        label: "Growth Package",
+        description: "Extra custom pages, third-party tools, SEO setup, and analytics.",
+        icon: Globe,
+        multiplier: 1.4,
+      },
+      {
+        id: "scale",
+        label: "Full Product Build",
+        description: "Custom multi-role dashboards, heavy integrations, and priority care.",
+        icon: ShieldCheck,
+        multiplier: 2,
+      },
+    ],
+  },
 ];
 
-export default function ProjectPlanner() {
-  const [currentStep, setCurrentStep] = useState(0);
-  const [selections, setSelections] = useState<Record<string, string[]>>({
-    type: [],
-    features: [],
-    complexity: []
-  });
-  const [isFinished, setIsFinished] = useState(false);
+const VALID_TYPES = new Set(["website", "ecommerce", "mvp", "custom"]);
 
-  const toggleOption = (stepId: string, optionId: string, isSingle: boolean = false) => {
-    setSelections(prev => {
+export default function ProjectPlanner() {
+  const searchParams = useSearchParams();
+  const typeParam = searchParams.get("type") || "";
+  const initialType = VALID_TYPES.has(typeParam) ? typeParam : "";
+
+  const [currentStep, setCurrentStep] = useState(0);
+  const [selections, setSelections] = useState<Record<string, string[]>>(() => ({
+    type: initialType ? [initialType] : [],
+    features: [],
+    complexity: [],
+  }));
+  const [isFinished, setIsFinished] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const toggleOption = (
+    stepId: string,
+    optionId: string,
+    isSingle: boolean = false
+  ) => {
+    setSelections((prev) => {
       const current = prev[stepId];
       if (isSingle) return { ...prev, [stepId]: [optionId] };
 
       const next = current.includes(optionId)
-        ? current.filter(id => id !== optionId)
+        ? current.filter((id) => id !== optionId)
         : [...current, optionId];
       return { ...prev, [stepId]: next };
     });
@@ -99,163 +186,308 @@ export default function ProjectPlanner() {
     if (currentStep > 0) setCurrentStep(currentStep - 1);
   };
 
+  const resetPlanner = () => {
+    setSelections({ type: [], features: [], complexity: [] });
+    setCurrentStep(0);
+    setIsFinished(false);
+    setCopied(false);
+  };
+
   const calculateResults = () => {
-    const type = STEPS[0].options.find(o => o.id === selections.type[0]);
-    if (!type) return { min: 0, max: 0, timeline: "" };
+    const type = STEPS[0].options.find((o) => o.id === selections.type[0]);
+    if (!type) {
+      return {
+        min: 0,
+        max: 0,
+        timeline: "",
+        typeLabel: "",
+        featureLabels: [] as string[],
+        stageLabel: "",
+      };
+    }
 
     let totalMultiplier = 1;
-    selections.features.forEach(fId => {
-      const feature = STEPS[1].options.find(o => o.id === fId);
-      if (feature) totalMultiplier += feature.multiplier;
+    const featureLabels: string[] = [];
+    selections.features.forEach((fId) => {
+      const feature = STEPS[1].options.find((o) => o.id === fId);
+      if (feature) {
+        totalMultiplier += feature.multiplier;
+        featureLabels.push(feature.label);
+      }
     });
 
-    const complexity = STEPS[2].options.find(o => o.id === selections.complexity[0]);
+    const complexity = STEPS[2].options.find(
+      (o) => o.id === selections.complexity[0]
+    );
     if (complexity) totalMultiplier *= complexity.multiplier;
 
-    const base = type.basePrice || 10000;
+    const base = type.basePrice || 60;
     const finalPrice = base * totalMultiplier;
+    const unit = finalPrice < 300 ? 10 : 25;
+    const min = Math.max(base, Math.round((finalPrice * 0.95) / unit) * unit);
+    const max = Math.max(
+      min + (finalPrice < 200 ? 30 : 100),
+      Math.round((finalPrice * 1.35) / unit) * unit
+    );
 
-    let timeline = "6-8 weeks";
-    if (totalMultiplier > 1.5) timeline = "10-14 weeks";
-    if (totalMultiplier > 2.5) timeline = "4-6 months";
+    let timeline = "1–2 weeks";
+    if (type.id !== "website" || totalMultiplier > 1.25) timeline = "2–4 weeks";
+    if (totalMultiplier > 1.6) timeline = "4–6 weeks";
+    if (totalMultiplier > 2.2) timeline = "6–8 weeks";
 
     return {
-      min: Math.round(finalPrice * 0.9 / 1000) * 1000,
-      max: Math.round(finalPrice * 1.2 / 1000) * 1000,
-      timeline
+      min,
+      max,
+      timeline,
+      typeLabel: type.label,
+      featureLabels,
+      stageLabel: complexity?.label || "Starter Launch",
     };
   };
 
   const results = calculateResults();
+  const activeStep = STEPS[currentStep];
+  const isFeaturesStep = activeStep.id === "features";
+  const canProceed =
+    isFeaturesStep || selections[activeStep.id].length > 0;
+
+  const summaryText = `Project Type: ${results.typeLabel} (${results.stageLabel})${
+    results.featureLabels.length > 0
+      ? ` | Features: ${results.featureLabels.join(", ")}`
+      : ""
+  } | Estimated Budget: $${results.min.toLocaleString()}–$${results.max.toLocaleString()} | Estimated Timeline: ${results.timeline}`;
+
+  const handleCopySummary = async () => {
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
-    <div className="max-w-4xl mx-auto p-6 bg-white/5 rounded-3xl border border-white/10 backdrop-blur-xl">
-      <AnimatePresence mode="wait">
-        {!isFinished ? (
-          <motion.div
-            key={currentStep}
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            className="space-y-8"
-          >
-            <div className="flex justify-between items-end">
-              <div>
-                <span className="text-blue-500 font-mono text-sm tracking-widest uppercase">
-                  Step {currentStep + 1} of {STEPS.length}
-                </span>
-                <h2 className="text-3xl font-bold mt-2">{STEPS[currentStep].title}</h2>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {STEPS[currentStep].options.map((option) => {
-                const isSelected = selections[STEPS[currentStep].id].includes(option.id);
-                const Icon = option.icon;
-
-                return (
-                  <button
-                    key={option.id}
-                    onClick={() => toggleOption(STEPS[currentStep].id, option.id, STEPS[currentStep].id !== "features")}
-                    className={`flex items-start gap-4 p-6 rounded-2xl border transition-all text-left group ${
-                      isSelected
-                        ? "bg-blue-600/10 border-blue-500 ring-1 ring-blue-500"
-                        : "bg-white/5 border-white/10 hover:border-white/20"
-                    }`}
-                  >
-                    <div className={`p-3 rounded-xl transition-colors ${
-                      isSelected ? "bg-blue-600 text-white" : "bg-white/5 text-gray-400 group-hover:text-white"
-                    }`}>
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-lg">{option.label}</h3>
-                      <p className="text-gray-400 text-sm mt-1">{option.description}</p>
-                    </div>
-                    {isSelected && (
-                      <CheckCircle2 className="w-5 h-5 text-blue-500 ml-auto flex-shrink-0" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex justify-between pt-8 border-t border-white/10">
-              <button
-                onClick={prevStep}
-                disabled={currentStep === 0}
-                className="px-6 py-3 text-gray-400 hover:text-white disabled:opacity-0 transition-all flex items-center gap-2"
-              >
-                <ChevronLeft className="w-5 h-5" /> Back
-              </button>
-              <button
-                onClick={nextStep}
-                disabled={selections[STEPS[currentStep].id].length === 0}
-                className="px-8 py-3 bg-blue-600 hover:bg-blue-500 rounded-xl font-bold flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
-              >
-                {currentStep === STEPS.length - 1 ? "Calculate Investment" : "Next Step"}
-                <ChevronRight className="w-5 h-5" />
-              </button>
-            </div>
-          </motion.div>
-        ) : (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="text-center py-12 space-y-8"
-          >
-            <div className="inline-flex p-4 rounded-full bg-green-500/10 text-green-500 mb-4">
-              <CheckCircle2 className="w-12 h-12" />
-            </div>
-            <div className="space-y-4">
-              <h2 className="text-4xl font-bold">Your Project Roadmap</h2>
-              <p className="text-gray-400 max-w-lg mx-auto">
-                Based on your requirements, we&apos;ve estimated the investment and timeline for your {selections.type[0]} project.
+    <div className="bg-white border border-[#CBD5E1] rounded-2xl p-6 md:p-10 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.14)]">
+      {!isFinished ? (
+        <div key={activeStep.id} className="space-y-8 animate-panel-in">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
+            <div>
+              <span className="font-mono tabular-nums text-xs font-semibold text-[#0F172A] block mb-2">
+                Step 0{currentStep + 1} / 0{STEPS.length}
+              </span>
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-[#0F172A]">
+                {activeStep.title}
+              </h2>
+              <p className="text-sm text-[#475569] mt-1">
+                {activeStep.subtitle}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto pt-8">
-              <div className="p-8 bg-white/5 rounded-3xl border border-white/10 text-left">
-                <span className="text-sm text-gray-400 uppercase tracking-widest font-mono">Investment Range</span>
-                <div className="text-3xl font-bold mt-2 text-blue-500">
-                  ${results.min.toLocaleString()} — ${results.max.toLocaleString()}
-                </div>
-                <p className="text-xs text-gray-500 mt-2">Professional MVP to Enterprise Grade</p>
+            <div className="flex gap-1.5" aria-hidden="true">
+              {STEPS.map((s, idx) => (
+                <div
+                  key={s.id}
+                  className={`h-1.5 w-10 rounded-sm transition-colors ${
+                    idx <= currentStep ? "bg-[#0F172A]" : "bg-[#E2E8F0]"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {activeStep.options.map((option) => {
+              const isSelected = selections[activeStep.id].includes(option.id);
+              const Icon = option.icon;
+
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() =>
+                    toggleOption(
+                      activeStep.id,
+                      option.id,
+                      activeStep.id !== "features"
+                    )
+                  }
+                  className={`flex items-start gap-4 p-5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
+                    isSelected
+                      ? "bg-[#0F172A] border-[#0F172A] text-white shadow-[0_16px_32px_-16px_rgba(15,23,42,0.45)]"
+                      : "bg-[#F8FAFC] border-[#CBD5E1] text-[#0F172A] hover:border-[#0F172A] hover:bg-white"
+                  }`}
+                >
+                  <div
+                    className={`p-2.5 rounded-lg shrink-0 ${
+                      isSelected
+                        ? "bg-white text-[#0F172A]"
+                        : "bg-white border border-[#CBD5E1] text-[#0F172A]"
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3
+                      className={`font-display font-semibold text-base ${
+                        isSelected ? "text-white" : "text-[#0F172A]"
+                      }`}
+                    >
+                      {option.label}
+                    </h3>
+                    <p
+                      className={`text-xs md:text-sm mt-1 leading-relaxed ${
+                        isSelected ? "text-white/85" : "text-[#475569]"
+                      }`}
+                    >
+                      {option.description}
+                    </p>
+                  </div>
+                  {isSelected && (
+                    <Check className="w-5 h-5 text-white shrink-0 mt-0.5" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {results.min > 0 && (
+            <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="text-xs text-[#475569]">
+                <span className="font-semibold text-[#0F172A]">
+                  Live Running Estimate:
+                </span>{" "}
+                {results.typeLabel}
+                {results.featureLabels.length > 0
+                  ? ` + ${results.featureLabels.length} add-on${
+                      results.featureLabels.length > 1 ? "s" : ""
+                    }`
+                  : ""}
               </div>
-              <div className="p-8 bg-white/5 rounded-3xl border border-white/10 text-left">
-                <span className="text-sm text-gray-400 uppercase tracking-widest font-mono">Estimated Timeline</span>
-                <div className="text-3xl font-bold mt-2 text-white">
-                  {results.timeline}
-                </div>
-                <p className="text-xs text-gray-500 mt-2">From Discovery to Production Launch</p>
+              <div className="flex items-center gap-3 font-mono tabular-nums text-xs font-semibold text-[#0F172A]">
+                <span>
+                  ${results.min.toLocaleString()}–${results.max.toLocaleString()}
+                </span>
+                <span className="text-[#94A3B8]" aria-hidden="true">
+                  ·
+                </span>
+                <span className="text-[#475569]">{results.timeline}</span>
               </div>
+            </div>
+          )}
+
+          <div className="flex items-center justify-between pt-6 border-t border-[#E2E8F0]">
+            <button
+              type="button"
+              onClick={prevStep}
+              disabled={currentStep === 0}
+              className="px-4 py-2.5 text-sm font-medium text-[#475569] hover:text-[#0F172A] disabled:opacity-0 inline-flex items-center gap-1.5 min-h-[44px] cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              <span>Back</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={nextStep}
+              disabled={!canProceed}
+              className="px-6 py-3 bg-[#0F172A] hover:bg-[#334155] text-white text-sm font-semibold rounded-lg inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed transition-colors min-h-[44px] cursor-pointer whitespace-nowrap"
+            >
+              <span>
+                {currentStep === STEPS.length - 1
+                  ? "See Your Estimate"
+                  : "Continue"}
+              </span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="space-y-8 py-4 animate-panel-in">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0]">
+            <div>
+              <span className="text-xs font-semibold text-[#475569] block mb-2">
+                Your Custom Estimate
+              </span>
+              <h2 className="font-display text-3xl font-bold text-[#0F172A]">
+                {results.typeLabel} · {results.stageLabel}
+              </h2>
+              {results.featureLabels.length > 0 && (
+                <p className="text-xs text-[#475569] mt-2">
+                  Included extras: {results.featureLabels.join(" · ")}
+                </p>
+              )}
             </div>
 
-            <div className="pt-8">
+            <div className="flex items-center gap-4">
               <button
+                type="button"
                 onClick={() => setIsFinished(false)}
-                className="text-gray-500 hover:text-white transition-colors"
+                className="text-xs font-semibold text-[#475569] hover:text-[#0F172A] underline underline-offset-4 cursor-pointer"
               >
-                ← Edit Requirements
+                Adjust Choices
               </button>
-              <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-                <Link
-                  href="/contact"
-                  className="px-8 py-4 bg-blue-600 hover:bg-blue-500 rounded-xl font-bold transition-all text-white"
-                >
-                  Book Discovery Call
-                </Link>
-                <Link
-                  href="/portfolio"
-                  className="px-8 py-4 bg-white/5 hover:bg-white/10 rounded-xl font-bold border border-white/10 transition-all text-white"
-                >
-                  View Similar Projects
-                </Link>
-              </div>
+              <button
+                type="button"
+                onClick={resetPlanner}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#475569] hover:text-[#0F172A] cursor-pointer"
+              >
+                <RotateCcw size={13} />
+                <span>Start Over</span>
+              </button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="p-6 md:p-8 bg-[#1E293B] text-white rounded-xl border border-[#334155]">
+              <span className="text-xs font-medium text-[#E2E8F0] block mb-2">
+                Estimated Project Budget
+              </span>
+              <div className="font-mono tabular-nums text-3xl md:text-4xl font-semibold text-white">
+                ${results.min.toLocaleString()} – ${results.max.toLocaleString()}
+              </div>
+              <p className="text-xs text-white/80 mt-2">
+                Includes clean design, development, mobile testing, and live launch.
+              </p>
+            </div>
+
+            <div className="p-6 md:p-8 bg-[#F8FAFC] rounded-xl border border-[#CBD5E1]">
+              <span className="text-xs font-medium text-[#475569] block mb-2">
+                Estimated Launch Time
+              </span>
+              <div className="font-mono tabular-nums text-3xl md:text-4xl font-semibold text-[#0F172A]">
+                {results.timeline}
+              </div>
+              <p className="text-xs text-[#475569] mt-2">
+                With weekly live preview links so you can review every step.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <Link
+              href={`/contact?scope=${encodeURIComponent(summaryText)}`}
+              className="px-6 py-3.5 bg-[#0F172A] hover:bg-[#334155] text-white text-sm font-semibold rounded-lg transition-colors inline-flex items-center justify-center whitespace-nowrap min-h-[46px]"
+            >
+              Send Estimate &amp; Book a Chat
+            </Link>
+            <button
+              type="button"
+              onClick={handleCopySummary}
+              className="px-5 py-3.5 bg-white hover:bg-[#F1F5F9] text-[#0F172A] text-sm font-semibold rounded-lg border border-[#CBD5E1] transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[46px] cursor-pointer"
+            >
+              {copied ? <Check size={15} /> : <Copy size={15} />}
+              <span>{copied ? "Copied!" : "Copy Summary"}</span>
+            </button>
+            <Link
+              href="/portfolio"
+              className="px-5 py-3.5 text-[#475569] hover:text-[#0F172A] text-sm font-semibold transition-colors inline-flex items-center justify-center whitespace-nowrap min-h-[46px]"
+            >
+              See Our Work
+            </Link>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

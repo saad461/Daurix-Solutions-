@@ -1,12 +1,17 @@
-import React from "react";
+import React, { Suspense } from "react";
 import ContactClient from "./ContactClient";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Ready to build something remarkable? Connect with Daurix Solutions today. Our team is ready to transform your vision into technical reality.",
+  description:
+    "Reach out to Daurix Solutions to discuss your website, online store, or custom web app project.",
 };
 
 export default function ContactPage() {
-  return <ContactClient />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <ContactClient />
+    </Suspense>
+  );
 }

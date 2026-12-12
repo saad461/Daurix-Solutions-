@@ -4,6 +4,7 @@ import { Hero } from "@/components/home/Hero";
 import { Intro } from "@/components/home/Intro";
 import { Expertise } from "@/components/home/Expertise";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
+import { ClientOutcomes } from "@/components/home/ClientOutcomes";
 import { Process } from "@/components/home/Process";
 import { Ecosystem } from "@/components/home/Ecosystem";
 import { CTA } from "@/components/home/CTA";
@@ -20,9 +21,16 @@ export default function Home() {
       <Hero />
       <Intro />
       <Expertise />
-      <Suspense fallback={<div className="h-[600px] flex items-center justify-center bg-brand-charcoal text-brand-offwhite/20">Loading Featured Work...</div>}>
+      <Suspense
+        fallback={
+          <div className="h-[420px] flex items-center justify-center bg-[#F8FAFC] text-[#475569] text-sm">
+            Loading selected engineering work...
+          </div>
+        }
+      >
         <FeaturedWorkSection />
       </Suspense>
+      <ClientOutcomes />
       <Process />
       <Ecosystem />
       <CTA />

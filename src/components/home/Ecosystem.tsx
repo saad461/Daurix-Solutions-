@@ -2,75 +2,63 @@
 
 import React from "react";
 import { Section } from "@/components/layout/Section";
-import { motion } from "framer-motion";
-import {
-  Cloud,
-  Database,
-  CreditCard,
-  Cpu,
-  Code2,
-  Globe
-} from "lucide-react";
+import { Reveal } from "@/components/ui/Motion";
 
 const partners = [
-  { name: "Vercel", description: "Edge Runtime & Deployment", icon: Cloud },
-  { name: "Supabase", description: "Real-time Database & Auth", icon: Database },
-  { name: "Stripe", description: "Financial Orchestration", icon: CreditCard },
-  { name: "OpenAI", description: "Applied Intelligence & RAG", icon: Cpu },
-  { name: "Next.js", description: "Full-stack Framework", icon: Code2 },
-  { name: "AWS", description: "Cloud Infrastructure", icon: Globe },
+  { index: "01", name: "Next.js & React", role: "Fast, SEO-friendly websites & web apps" },
+  { index: "02", name: "Vercel", role: "Instant global hosting & automatic SSL" },
+  { index: "03", name: "Supabase & Postgres", role: "Secure user logins & databases" },
+  { index: "04", name: "Stripe & Shopify", role: "Trusted online payments & stores" },
+  { index: "05", name: "OpenAI & Gemini", role: "Practical AI search & assistants" },
+  { index: "06", name: "Tailwind CSS", role: "Clean mobile-first UI design" },
 ];
 
 export const Ecosystem = () => {
   return (
-    <Section className="bg-brand-gray/5 border-y border-white/5">
-      <div className="flex flex-col md:flex-row items-center gap-16">
-        <div className="flex-1 space-y-8">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-4xl md:text-6xl font-bold font-montserrat leading-tight text-white">
-              Built on a <br />
-              <span className="text-brand-blue">World-Class Stack.</span>
-            </h2>
-            <p className="text-brand-offwhite/60 mt-8 text-lg leading-relaxed max-w-xl">
-              We don&apos;t just build custom software; we architect ecosystems using the
-              same technologies that power the world&apos;s most innovative tech giants.
-              Enterprise-grade reliability is our baseline.
-            </p>
-          </motion.div>
+    <Section className="bg-white border-b border-[#CBD5E1]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <Reveal className="lg:col-span-5 space-y-6">
+          <p className="text-xs font-semibold text-[#0F172A]">
+            Trusted Tech Stack
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight text-[#0F172A] leading-tight">
+            Built with reliable tools you actually own.
+          </h2>
+          <p className="text-base text-[#475569] leading-relaxed">
+            We use widely trusted, open-standard platforms instead of fragile templates—so your site stays fast, affordable to run, and easy for any developer to maintain later.
+          </p>
 
-          <div className="flex flex-wrap gap-4 pt-4">
-            {["SOC2 Ready", "HIPAA Compliant", "99.9% Uptime", "Global Edge"].map((label) => (
-              <span key={label} className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-xs font-mono uppercase tracking-widest text-brand-blue font-bold">
-                {label}
-              </span>
+          <div className="pt-5 border-t border-[#E2E8F0] flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-mono font-semibold text-[#0F172A]">
+            <span>100% Code Ownership</span>
+            <span className="text-[#94A3B8]" aria-hidden="true">·</span>
+            <span>No Lock-In</span>
+            <span className="text-[#94A3B8]" aria-hidden="true">·</span>
+            <span className="tabular-nums">99.9% Uptime</span>
+            <span className="text-[#94A3B8]" aria-hidden="true">·</span>
+            <span>Mobile Ready</span>
+          </div>
+        </Reveal>
+
+        <Reveal delay={60} className="lg:col-span-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#CBD5E1] rounded-2xl bg-[#F8FAFC] overflow-hidden shadow-[0_14px_32px_-20px_rgba(15,23,42,0.12)]">
+            {partners.map((partner, idx) => (
+              <div
+                key={partner.name}
+                className={`group p-6 md:p-7 border-[#CBD5E1] bg-white transition-colors duration-150 hover:bg-[#F8FAFC] ${
+                  idx < 4 ? "border-b" : idx === 4 ? "border-b sm:border-b-0" : ""
+                } ${idx % 2 === 0 ? "sm:border-r" : ""}`}
+              >
+                <span className="font-mono tabular-nums text-[11px] font-semibold text-[#0F172A] block mb-2">
+                  {partner.index}
+                </span>
+                <h3 className="font-display text-lg font-bold text-[#0F172A] group-hover:text-[#475569] mb-1 transition-colors">
+                  {partner.name}
+                </h3>
+                <p className="text-xs text-[#475569]">{partner.role}</p>
+              </div>
             ))}
           </div>
-        </div>
-
-        <div className="flex-1 grid grid-cols-2 gap-4">
-          {partners.map((partner, index) => (
-            <motion.div
-              key={partner.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="p-8 bg-white/5 border border-white/10 rounded-[32px] hover:border-brand-blue transition-colors group"
-            >
-              <div className="w-12 h-12 bg-brand-blue/10 rounded-2xl flex items-center justify-center text-brand-blue mb-6 group-hover:scale-110 transition-transform">
-                <partner.icon size={24} />
-              </div>
-              <h3 className="text-xl font-bold mb-2 text-white">{partner.name}</h3>
-              <p className="text-brand-offwhite/40 text-xs uppercase tracking-widest leading-relaxed">
-                {partner.description}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+        </Reveal>
       </div>
     </Section>
   );

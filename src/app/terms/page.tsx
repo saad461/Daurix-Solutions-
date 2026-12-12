@@ -1,51 +1,74 @@
 import React from "react";
+import type { Metadata } from "next";
 import { Section } from "@/components/layout/Section";
+import { siteConfig } from "@/lib/site-config";
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description: "Terms governing access to and use of the Daurix Solutions website and services.",
+};
 
 export default function TermsPage() {
   return (
-    <div>
-      <Section className="pt-24 md:pt-32">
-        <h1 className="text-4xl md:text-6xl font-bold mb-12 font-montserrat">Terms of Service</h1>
-        <div className="prose prose-invert max-w-none text-brand-offwhite/70 space-y-8">
-          <section>
-            <h2 className="text-2xl font-bold text-white mb-4">1. Agreement to Terms</h2>
+    <div className="bg-white text-[#0F172A]">
+      <Section className="pt-28 md:pt-36">
+        <p className="text-xs font-semibold text-[#0F172A] mb-3">Legal</p>
+        <h1 className="font-display text-4xl md:text-5xl font-bold mb-10 tracking-tight text-[#0F172A]">
+          Terms of Service
+        </h1>
+
+        <div className="max-w-3xl text-[#4B5362] space-y-8 text-base leading-relaxed">
+          <section className="space-y-3">
+            <h2 className="font-display text-xl font-bold text-[#0F172A]">
+              1. Agreement to Terms
+            </h2>
             <p>
-              These Terms of Service constitute a legally binding agreement made between you, whether personally or on behalf of an entity (&quot;you&quot;) and Daurix Solutions (&quot;Company&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;), concerning your access to and use of the website as well as any other media form, media channel, mobile website or mobile application related, linked, or otherwise connected thereto.
+              These Terms of Service constitute a legally binding agreement between you and {siteConfig.name} governing your access to and use of this website and related consulting services.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-2xl font-bold text-white mb-4">2. Intellectual Property Rights</h2>
+          <section className="space-y-3">
+            <h2 className="font-display text-xl font-bold text-[#111318]">
+              2. Intellectual Property Rights
+            </h2>
             <p>
-              Unless otherwise indicated, the Website is our proprietary property and all source code, databases, functionality, software, website designs, audio, video, text, photographs, and graphics on the Website (collectively, the &quot;Content&quot;) and the trademarks, service marks, and logos contained therein (the &quot;Marks&quot;) are owned or controlled by us or licensed to us.
+              Unless otherwise indicated or governed by a separate Master Services Agreement, the website content, codebase, and trademarks displayed on this site are proprietary to Daurix Solutions.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-2xl font-bold text-white mb-4">3. User Representations</h2>
+          <section className="space-y-3">
+            <h2 className="font-display text-xl font-bold text-[#111318]">
+              3. User Representations
+            </h2>
             <p>
-              By using the Website, you represent and warrant that: (1) all registration information you submit will be true, accurate, current, and complete; (2) you will maintain the accuracy of such information and promptly update such registration information as necessary.
+              By submitting inquiries through this website, you represent that the contact details and project information provided are accurate and submitted with authorization.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-2xl font-bold text-white mb-4">4. Prohibited Activities</h2>
+          <section className="space-y-3">
+            <h2 className="font-display text-xl font-bold text-[#111318]">
+              4. Prohibited Activities
+            </h2>
             <p>
-              You may not access or use the Website for any purpose other than that for which we make the Website available. The Website may not be used in connection with any commercial endeavors except those that are specifically endorsed or approved by us.
+              You may not access or use the website for unauthorized scraping, automated load testing, or unlawful purposes.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-2xl font-bold text-white mb-4">5. Governing Law</h2>
+          <section className="space-y-3">
+            <h2 className="font-display text-xl font-bold text-[#111318]">
+              5. Governing Law
+            </h2>
             <p>
-              These Terms shall be governed by and defined following the laws of Daurix Solutions&apos; operating jurisdiction. Daurix Solutions and yourself irrevocably consent that the courts of said jurisdiction shall have exclusive jurisdiction to resolve any dispute which may arise in connection with these terms.
+              These Terms are governed by the laws of Daurix Solutions&apos; operating jurisdiction.
             </p>
           </section>
 
-          <section>
-            <h2 className="text-2xl font-bold text-white mb-4">6. Contact Us</h2>
+          <section className="space-y-3">
+            <h2 className="font-display text-xl font-bold text-[#111318]">
+              6. Contact Us
+            </h2>
             <p>
-              In order to resolve a complaint regarding the Website or to receive further information regarding use of the Website, please contact us at info@daurixsolutions.com.
+              To resolve a complaint or request further information regarding these Terms, contact {siteConfig.email}.
             </p>
           </section>
         </div>

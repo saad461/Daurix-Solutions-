@@ -1,91 +1,141 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/Button";
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import React, { useState } from "react";
+import { Link } from "next-view-transitions";
+import { ArrowRight, Building2 } from "lucide-react";
+import heroStudioImg from "@/assets/images/hero_engineering_studio_1796982876544.jpg";
+
+const proofMetrics = [
+  { value: "1–6 Weeks", label: "Typical launch for websites & MVPs" },
+  { value: "5+ Live", label: "Real client products shipped" },
+  { value: "99.9%", label: "Reliable hosting & checkout uptime" },
+  { value: "+45%", label: "Mobile sales conversion lift" },
+];
 
 export const Hero = () => {
+  const [imgError, setImgError] = useState(false);
+
   return (
-    <div className="relative min-h-[80vh] md:min-h-[850px] flex flex-col items-center justify-start overflow-hidden pt-32 md:pt-48">
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-brand-blue/20 rounded-full blur-[120px] animate-pulse" />
-        <div className="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-brand-blue/10 rounded-full blur-[100px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(0,122,255,0.05)_0%,transparent_70%)]" />
+    <section className="relative pt-28 pb-16 md:pt-32 md:pb-20 px-6 md:px-10 bg-white bg-arch-grid border-b border-[#CBD5E1] overflow-hidden">
+      <div className="max-w-[1200px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          <div className="lg:col-span-6 flex flex-col justify-between py-2">
+            <div>
+              <p
+                className="text-xs font-semibold text-[#475569] tracking-wide mb-5 animate-enter-up"
+                style={{ animationDelay: "0ms" }}
+              >
+                Web Design &amp; Software Studio · Built for Growing Businesses
+              </p>
+
+              <h1
+                className="font-display font-bold tracking-tight text-[#0F172A] leading-[1.04] text-[clamp(2.5rem,4.5vw,4.1rem)] mb-6 animate-enter-up"
+                style={{ animationDelay: "70ms" }}
+              >
+                Websites and apps built to{" "}
+                <span className="text-[#475569]">grow your business.</span>
+              </h1>
+
+              <p
+                className="text-base md:text-lg text-[#475569] leading-relaxed max-w-xl mb-8 animate-enter-up"
+                style={{ animationDelay: "140ms" }}
+              >
+                Daurix Solutions builds fast business websites, high-converting online stores, and custom web apps for startups and growing brands—with clear pricing and direct communication.
+              </p>
+            </div>
+
+            <div
+              className="space-y-3 pt-2 animate-enter-up"
+              style={{ animationDelay: "210ms" }}
+            >
+              <div className="flex flex-wrap items-center gap-4">
+                <Link
+                  href="/contact"
+                  className="group px-6 py-3.5 text-sm font-semibold text-white bg-[#0F172A] hover:bg-[#334155] rounded-lg transition-all duration-150 inline-flex items-center gap-2 whitespace-nowrap shrink-0 min-h-[46px] shadow-[0_12px_24px_-10px_rgba(15,23,42,0.32)] hover:-translate-y-0.5"
+                >
+                  <span>Start a Project</span>
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform duration-150 group-hover:translate-x-1"
+                  />
+                </Link>
+
+                <Link
+                  href="/portfolio"
+                  className="group px-6 py-3.5 text-sm font-semibold text-[#0F172A] bg-white border border-[#94A3B8] hover:border-[#0F172A] hover:bg-[#F1F5F9] rounded-lg transition-all duration-150 inline-flex items-center gap-2 whitespace-nowrap shrink-0 min-h-[46px]"
+                >
+                  <span>See Our Work</span>
+                  <ArrowRight
+                    size={15}
+                    className="transition-transform duration-150 group-hover:translate-x-1"
+                  />
+                </Link>
+              </div>
+              <p className="text-xs text-[#475569]">
+                Free 20-min chat · No obligation · 100% code ownership
+              </p>
+            </div>
+          </div>
+
+          <div
+            className="lg:col-span-6 animate-enter-up"
+            style={{ animationDelay: "160ms" }}
+          >
+            <div className="group relative w-full h-full min-h-[320px] lg:min-h-[450px] rounded-2xl overflow-hidden border border-[#CBD5E1] bg-[#F1F5F9] shadow-[0_24px_48px_-20px_rgba(15,23,42,0.18)]">
+              {imgError ? (
+                <div className="w-full h-full min-h-[320px] flex flex-col items-center justify-center p-8 text-center text-[#475569]">
+                  <Building2 size={32} className="mb-3 opacity-60" />
+                  <p className="font-display font-semibold text-[#0F172A]">
+                    Daurix Web &amp; Software Studio
+                  </p>
+                  <p className="text-xs mt-1">
+                    Clean design, fast builds, and reliable launch support
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <img
+                    src={heroStudioImg.src}
+                    alt="Daurix Solutions modern web and software studio workspace"
+                    referrerPolicy="no-referrer"
+                    onError={() => setImgError(true)}
+                    className="w-full h-full lg:h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/40 to-transparent flex items-end justify-between gap-4">
+                    <div>
+                      <p className="text-xs font-mono text-[#E2E8F0]">
+                        Direct Founder Collaboration
+                      </p>
+                      <p className="font-display text-sm md:text-base font-semibold text-white mt-0.5">
+                        Clear Timelines · Honest Communication · Real Results
+                      </p>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="grid grid-cols-2 lg:grid-cols-4 border border-[#CBD5E1] rounded-xl bg-[#F8FAFC] mt-12 divide-y lg:divide-y-0 lg:divide-x divide-[#CBD5E1] shadow-[0_14px_32px_-16px_rgba(15,23,42,0.12)] overflow-hidden animate-enter-up"
+          style={{ animationDelay: "260ms" }}
+        >
+          {proofMetrics.map((metric) => (
+            <div
+              key={metric.label}
+              className="p-6 md:p-7 flex flex-col justify-between gap-2 bg-white hover:bg-[#F8FAFC] transition-colors duration-150"
+            >
+              <span className="font-mono tabular-nums text-2xl md:text-3xl font-bold text-[#0F172A]">
+                {metric.value}
+              </span>
+              <span className="text-xs md:text-sm font-medium text-[#334155] leading-snug">
+                {metric.label}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
-
-      <div className="relative z-10 text-center px-6">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="mb-8 inline-block px-4 py-1.5 rounded-full border border-brand-blue/30 bg-brand-blue/10 backdrop-blur-sm"
-        >
-          <span className="text-brand-blue text-xs md:text-sm font-bold tracking-widest uppercase">
-            Next-Gen Software Agency
-          </span>
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-          className="text-5xl md:text-9xl font-bold font-montserrat tracking-tighter mb-8 leading-[0.9]"
-        >
-          Architecting <br />
-          <span className="blue-gradient bg-clip-text text-transparent">Digital Excellence.</span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-          className="text-lg md:text-2xl text-brand-offwhite/60 max-w-3xl mx-auto mb-12 leading-relaxed font-light"
-        >
-          Daurix Solutions crafts high-performance software, scalable SaaS, and
-          immersive digital experiences for forward-thinking enterprises.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
-          className="flex flex-col md:flex-row items-center justify-center gap-6"
-        >
-          <Link href="/contact" className="w-full md:w-auto">
-            <Button size="lg" className="w-full group">
-              Start Your Project <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-            </Button>
-          </Link>
-          <Link href="/portfolio" className="w-full md:w-auto">
-            <Button variant="outline" size="lg" className="w-full bg-white/5 backdrop-blur-sm">
-              View Portfolio
-            </Button>
-          </Link>
-        </motion.div>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="text-[10px] uppercase tracking-[0.2em] text-white/30 font-bold">Scroll to explore</span>
-        <motion.div
-          animate={{
-            y: [0, 10, 0],
-            opacity: [0.3, 1, 0.3]
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-          className="w-px h-12 bg-gradient-to-b from-brand-blue to-transparent"
-        />
-      </motion.div>
-    </div>
+    </section>
   );
 };
