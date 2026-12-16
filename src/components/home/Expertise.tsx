@@ -13,7 +13,7 @@ const saasTabs = [
     label: "Business Sites",
     summary:
       "Fast, mobile-friendly company websites designed to build instant trust and convert visitors into inquiries.",
-    metric: "Launch in 2–3 weeks",
+    metric: "Launch in 1–2 weeks",
   },
   {
     id: "mvp",
@@ -89,39 +89,41 @@ export const Expertise = () => {
       </Reveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Reveal delay={0} className="lg:col-span-2">
-          <div className="h-full bg-[#1E293B] text-white border border-[#334155] rounded-2xl p-8 md:p-10 flex flex-col justify-between gap-8 shadow-[0_20px_44px_-20px_rgba(30,41,59,0.45)] transition-transform duration-200 hover:-translate-y-1">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-4">
+        <Reveal delay={0} className="lg:col-span-2 min-w-0">
+          <div className="h-full min-w-0 bg-[#1E293B] text-white border border-[#334155] rounded-2xl p-6 sm:p-8 md:p-10 flex flex-col justify-between gap-8 shadow-[0_20px_44px_-20px_rgba(30,41,59,0.45)] transition-transform duration-200 hover:-translate-y-1">
+            <div className="space-y-4 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-3 min-w-0">
                 <span className="font-mono tabular-nums text-xs font-semibold text-[#E2E8F0]">
                   01 · Core Focus
                 </span>
 
-                <div
-                  className="inline-flex items-center gap-1 p-1 bg-white/10 rounded-lg"
-                  role="tablist"
-                  aria-label="Core web and product offerings"
-                >
-                  {saasTabs.map((tab) => {
-                    const active = tab.id === activeSaasTab;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setActiveSaasTab(tab.id)}
-                        className={cn(
-                          "px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer",
-                          active
-                            ? "bg-white text-[#1E293B]"
-                            : "text-white/80 hover:text-white"
-                        )}
-                      >
-                        {tab.label}
-                      </button>
-                    );
-                  })}
+                <div className="w-full sm:w-auto max-w-full overflow-x-auto pb-0.5 sm:pb-0">
+                  <div
+                    className="inline-flex items-center gap-1 p-1 bg-white/10 rounded-lg"
+                    role="tablist"
+                    aria-label="Core web and product offerings"
+                  >
+                    {saasTabs.map((tab) => {
+                      const active = tab.id === activeSaasTab;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          onClick={() => setActiveSaasTab(tab.id)}
+                          className={cn(
+                            "px-3 py-1.5 min-h-[34px] text-xs font-semibold rounded-md transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer",
+                            active
+                              ? "bg-white text-[#1E293B]"
+                              : "text-white/80 hover:text-white"
+                          )}
+                        >
+                          {tab.label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
@@ -191,39 +193,41 @@ export const Expertise = () => {
           </div>
         </Reveal>
 
-        <Reveal delay={120} className="lg:col-span-2">
-          <div className="h-full bg-white border border-[#CBD5E1] rounded-2xl p-8 md:p-10 flex flex-col justify-between gap-8 transition-all duration-200 hover:-translate-y-1 hover:border-[#0F172A] hover:shadow-[0_20px_40px_-16px_rgba(15,23,42,0.16)]">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-4">
+        <Reveal delay={120} className="lg:col-span-2 min-w-0">
+          <div className="h-full min-w-0 bg-white border border-[#CBD5E1] rounded-2xl p-6 sm:p-8 md:p-10 flex flex-col justify-between gap-8 transition-all duration-200 hover:-translate-y-1 hover:border-[#0F172A] hover:shadow-[0_20px_40px_-16px_rgba(15,23,42,0.16)]">
+            <div className="space-y-4 min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-3 min-w-0">
                 <span className="font-mono tabular-nums text-xs font-semibold text-[#0F172A]">
                   04 · Growth &amp; Automation
                 </span>
 
-                <div
-                  className="inline-flex items-center gap-1 p-1 bg-[#F1F5F9] rounded-lg"
-                  role="tablist"
-                  aria-label="Commerce and automation offerings"
-                >
-                  {aiTabs.map((tab) => {
-                    const active = tab.id === activeAiTab;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setActiveAiTab(tab.id)}
-                        className={cn(
-                          "px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer",
-                          active
-                            ? "bg-[#0F172A] text-white"
-                            : "text-[#475569] hover:text-[#0F172A]"
-                        )}
-                      >
-                        {tab.label}
-                      </button>
-                    );
-                  })}
+                <div className="w-full sm:w-auto max-w-full overflow-x-auto pb-0.5 sm:pb-0">
+                  <div
+                    className="inline-flex items-center gap-1 p-1 bg-[#F1F5F9] rounded-lg"
+                    role="tablist"
+                    aria-label="Commerce and automation offerings"
+                  >
+                    {aiTabs.map((tab) => {
+                      const active = tab.id === activeAiTab;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          onClick={() => setActiveAiTab(tab.id)}
+                          className={cn(
+                            "px-3 py-1.5 min-h-[34px] text-xs font-semibold rounded-md transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer",
+                            active
+                              ? "bg-[#0F172A] text-white"
+                              : "text-[#475569] hover:text-[#0F172A]"
+                          )}
+                        >
+                          {tab.label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 

@@ -21,7 +21,7 @@ async function ServicesContent() {
 export default function ServicesPage() {
   return (
     <div className="bg-white text-[#0F172A]">
-      <Section className="pt-28 md:pt-36 pb-12 border-b border-[#E2E5EC] bg-white bg-arch-grid">
+      <Section className="pt-28 md:pt-36 pb-12 border-b border-[#CBD5E1] bg-white bg-arch-grid print:hidden">
         <p className="text-xs font-semibold text-[#0F172A] mb-3 animate-enter-up">
           What We Offer
         </p>
@@ -32,7 +32,7 @@ export default function ServicesPage() {
           Websites and software built for real results.
         </h1>
         <p
-          className="text-[#4B5362] text-base md:text-lg max-w-2xl leading-relaxed animate-enter-up"
+          className="text-[#475569] text-base md:text-lg max-w-2xl leading-relaxed animate-enter-up"
           style={{ animationDelay: "140ms" }}
         >
           From your company’s first modern website to online stores and Version 1 web apps, we build clean products that are fast, secure, and easy to grow.
@@ -41,25 +41,27 @@ export default function ServicesPage() {
 
       <Suspense
         fallback={
-          <div className="h-96 flex items-center justify-center text-[#4B5362] text-sm">
+          <div className="h-96 flex items-center justify-center text-[#475569] text-sm print:hidden">
             Loading services...
           </div>
         }
       >
-        <ServicesContent />
+        <div className="print:hidden">
+          <ServicesContent />
+        </div>
       </Suspense>
 
-      <Section className="pt-12 bg-white">
+      <Section className="pt-12 bg-white print:p-0">
         <LeadMagnet />
       </Section>
 
-      <Section className="pt-0 bg-white">
-        <div className="border-t border-[#E2E5EC] pt-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <Section className="pt-0 bg-white print:hidden">
+        <div className="border-t border-[#CBD5E1] pt-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-[#0F172A]">
               Have a website or app idea in mind?
             </h2>
-            <p className="text-[#4B5362] text-sm mt-1">
+            <p className="text-[#475569] text-sm mt-1">
               Tell us what you need and get a clear timeline and price range.
             </p>
           </div>

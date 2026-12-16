@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { siteConfig } from "@/lib/site-config";
 
 export const alt = "Daurix Solutions — Web Design & Software Studio";
 export const size = {
@@ -7,7 +8,16 @@ export const size = {
 };
 export const contentType = "image/png";
 
+function getDisplayHost(): string {
+  try {
+    return new URL(siteConfig.baseUrl).host.replace(/^www\./, "");
+  } catch {
+    return "daurixsolutions.com";
+  }
+}
+
 export default function OpenGraphImage() {
+  const displayHost = getDisplayHost();
   return new ImageResponse(
     (
       <div
@@ -98,7 +108,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Starter Websites from $60 · 1–6 Week Delivery</span>
-          <span>daurixsolutions.com</span>
+          <span>{displayHost}</span>
         </div>
       </div>
     ),

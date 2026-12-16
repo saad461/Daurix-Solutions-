@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import { siteConfig } from "@/lib/site-config";
 
 const footerLinks = {
@@ -18,7 +18,7 @@ const footerLinks = {
 
 export const Footer = () => {
   return (
-    <footer className="bg-white border-t border-[#CBD5E1] pt-16 pb-20 sm:pb-10 px-6 md:px-10 text-[#0F172A]">
+    <footer className="bg-white border-t border-[#CBD5E1] pt-16 pb-20 sm:pb-10 px-6 md:px-10 text-[#0F172A] print:hidden">
       <div className="max-w-[1200px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-[#E2E8F0]">
           <div className="md:col-span-6 space-y-5">

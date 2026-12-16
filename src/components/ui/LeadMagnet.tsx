@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Check, ArrowRight, Printer, FileCheck } from "lucide-react";
+import { Check, ArrowRight, Printer, FileCheck, Copy } from "lucide-react";
 import { submitChecklistLead } from "@/app/services/actions";
 
 const STORAGE_KEY = "daurix_launch_checklist_v1";
@@ -27,6 +27,7 @@ export const LeadMagnet = () => {
   const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
   const [showChecklist, setShowChecklist] = useState(false);
   const [checkedItems, setCheckedItems] = useState<Record<number, boolean>>({});
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const rafId = requestAnimationFrame(() => {
@@ -68,7 +69,7 @@ export const LeadMagnet = () => {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailPattern.test(trimmed)) {
-      setError("Please enter a valid work email address.");
+      setError("Please enter a valid email address.");
       return;
     }
 
@@ -95,9 +96,35 @@ export const LeadMagnet = () => {
     });
   };
 
+  const completedCount = interactiveChecklistItems.reduce(
+    (count, _, idx) => count + (checkedItems[idx] ? 1 : 0),
+    0
+  );
+  const progressPercent = Math.round(
+    (completedCount / interactiveChecklistItems.length) * 100
+  );
+
+  const handleCopyChecklist = async () => {
+    const lines = [
+      "Daurix Solutions — Website & MVP Launch Checklist",
+      "",
+      ...interactiveChecklistItems.map(
+        (item, idx) => `[${checkedItems[idx] ? "x" : " "}] ${idx + 1}. ${item}`
+      ),
+    ].join("\n");
+
+    try {
+      await navigator.clipboard.writeText(lines);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
-    <div className="bg-[#1E293B] bg-arch-grid-navy text-white rounded-2xl p-8 md:p-14 border border-[#334155] shadow-[0_24px_48px_-20px_rgba(30,41,59,0.4)] space-y-8">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div className="bg-[#1E293B] bg-arch-grid-navy text-white rounded-2xl p-6 sm:p-8 md:p-14 border border-[#334155] shadow-[0_24px_48px_-20px_rgba(30,41,59,0.4)] space-y-8 print:bg-white print:bg-none print:text-[#0F172A] print:border-0 print:rounded-none print:p-0 print:shadow-none">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center print:hidden">
         <div className="lg:col-span-7 space-y-5">
           <p className="text-xs font-semibold text-[#E2E8F0]">
             Free Launch Guide · 2026 Edition
@@ -119,7 +146,7 @@ export const LeadMagnet = () => {
           </ul>
         </div>
 
-        <div className="lg:col-span-5 bg-white text-[#0F172A] p-7 rounded-xl border border-white/20 shadow-lg">
+        <div className="lg:col-span-5 bg-white text-[#0F172A] p-6 sm:p-7 rounded-xl border border-white/20 shadow-lg">
           {status !== "success" ? (
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div className="space-y-2">
@@ -127,20 +154,21 @@ export const LeadMagnet = () => {
                   htmlFor="lead-magnet-email"
                   className="text-xs font-semibold text-[#0F172A] block"
                 >
-                  Work Email Address
+                  Email Address
                 </label>
                 <input
                   id="lead-magnet-email"
                   type="email"
                   required
-                  placeholder="name@company.com"
+                  autoComplete="email"
+                  placeholder="your@email.com"
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
                     if (error) setError("");
                   }}
                   aria-invalid={Boolean(error)}
-                  className="w-full px-4 py-3 bg-[#F8FAFC] text-[#0F172A] border border-[#CBD5E1] rounded-lg outline-none focus:border-[#0F172A] focus:bg-white text-sm placeholder:text-[#94A3B8]"
+                  className="w-full px-4 py-3 bg-[#F8FAFC] text-[#0F172A] border border-[#CBD5E1] rounded-lg outline-none focus:border-[#0F172A] focus:bg-white text-base sm:text-sm placeholder:text-[#94A3B8]"
                 />
                 {error && (
                   <p className="text-xs text-red-600" role="alert">
@@ -155,7 +183,7 @@ export const LeadMagnet = () => {
                 className="w-full py-3 px-5 bg-[#0F172A] hover:bg-[#334155] text-white text-sm font-semibold rounded-lg transition-colors inline-flex items-center justify-center gap-2 min-h-[46px] cursor-pointer disabled:opacity-50"
               >
                 <span>
-                  {status === "loading" ? "Opening Checklist..." : "Unlock Checklist"}
+                  {status === "loading" ? "Opening Checklist..." : "Open Checklist"}
                 </span>
                 {status !== "loading" && <ArrowRight size={15} />}
               </button>
@@ -168,10 +196,10 @@ export const LeadMagnet = () => {
             <div className="py-2 space-y-4">
               <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
                 <Check size={18} />
-                <span>Checklist Unlocked</span>
+                <span>Checklist Ready</span>
               </div>
               <p className="text-sm text-[#475569] leading-relaxed">
-                Your interactive Launch Checklist is ready below—check off items or print/save it as a PDF.
+                Your interactive Launch Checklist is ready below—check off items, copy it to your notes, or print/save it as a PDF.
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <button
@@ -200,41 +228,66 @@ export const LeadMagnet = () => {
       </div>
 
       {showChecklist && (
-        <div className="bg-white text-[#0F172A] rounded-xl p-6 md:p-8 border border-[#CBD5E1] space-y-5 animate-panel-in">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
-            <div>
-              <h3 className="font-display text-lg font-bold text-[#0F172A]">
-                Pre-Launch Checklist (Interactive)
+        <div className="bg-white text-[#0F172A] rounded-xl p-6 md:p-8 border border-[#CBD5E1] space-y-5 animate-panel-in print:border-0 print:rounded-none print:p-0 print:animate-none">
+          <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
+            <div className="space-y-1">
+              <p className="hidden print:block text-xs font-semibold text-[#475569]">
+                Daurix Solutions · daurixsolutions@gmail.com
+              </p>
+              <h3 className="font-display text-lg md:text-xl font-bold text-[#0F172A]">
+                Website &amp; MVP Pre-Launch Checklist
               </h3>
-              <p className="text-xs text-[#475569]">
-                Tick off each item as you prepare for kickoff.
+              <p className="text-xs text-[#475569] font-mono tabular-nums">
+                {completedCount} of {interactiveChecklistItems.length} completed
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg text-[#0F172A] transition-colors cursor-pointer"
-            >
-              <Printer size={14} />
-              <span>Print / Save PDF</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2 print:hidden">
+              <button
+                type="button"
+                onClick={handleCopyChecklist}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg text-[#0F172A] transition-colors cursor-pointer min-h-[38px]"
+              >
+                {copied ? <Check size={14} /> : <Copy size={14} />}
+                <span>{copied ? "Copied!" : "Copy Checklist"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold border border-[#CBD5E1] hover:border-[#0F172A] rounded-lg text-[#0F172A] transition-colors cursor-pointer min-h-[38px]"
+              >
+                <Printer size={14} />
+                <span>Print / Save PDF</span>
+              </button>
+            </div>
           </div>
 
-          <ul className="space-y-3">
+          <div
+            className="h-1.5 w-full rounded-sm bg-[#E2E8F0] overflow-hidden print:hidden"
+            aria-hidden="true"
+          >
+            <div
+              className="h-full bg-[#0F172A] transition-transform duration-200 origin-left"
+              style={{ transform: `scaleX(${progressPercent / 100})` }}
+            />
+          </div>
+
+          <ul className="space-y-3.5">
             {interactiveChecklistItems.map((item, idx) => {
               const checked = Boolean(checkedItems[idx]);
               return (
                 <li key={item}>
-                  <label className="flex items-start gap-3 text-sm cursor-pointer select-none">
+                  <label className="flex items-start gap-3 text-sm cursor-pointer select-none leading-relaxed">
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleItem(idx)}
-                      className="mt-1 h-4 w-4 rounded border-[#CBD5E1] accent-[#0F172A]"
+                      className="mt-1 h-4 w-4 rounded border-[#CBD5E1] accent-[#0F172A] shrink-0"
                     />
                     <span
                       className={
-                        checked ? "line-through text-[#94A3B8]" : "text-[#0F172A]"
+                        checked
+                          ? "line-through text-[#64748B]"
+                          : "text-[#0F172A]"
                       }
                     >
                       {item}

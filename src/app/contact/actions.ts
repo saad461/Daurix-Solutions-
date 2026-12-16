@@ -4,6 +4,15 @@ import { Resend } from "resend";
 import { siteConfig } from "@/lib/site-config";
 
 export async function submitContactForm(formData: FormData) {
+  const honeypot = ((formData.get("website") as string) || "").trim();
+  if (honeypot) {
+    return {
+      success: true,
+      message:
+        "Thank you for reaching out. We will review your message and reply within one business day.",
+    };
+  }
+
   const name = ((formData.get("name") as string) || "").trim();
   const email = ((formData.get("email") as string) || "").trim();
   const company = ((formData.get("company") as string) || "").trim();
@@ -28,6 +37,13 @@ export async function submitContactForm(formData: FormData) {
     };
   }
 
+  if (replyMethod === "Phone / WhatsApp" && phone.replace(/\D/g, "").length < 7) {
+    return {
+      success: false,
+      message: "Please include your phone or WhatsApp number so we can reply.",
+    };
+  }
+
   if (message.length < 10) {
     return {
       success: false,
@@ -38,21 +54,10 @@ export async function submitContactForm(formData: FormData) {
   try {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
-      console.log("Resend API Key missing. Form submission:", {
-        name,
-        email,
-        company,
-        phone,
-        projectType,
-        replyMethod,
-        source,
-        message,
-      });
-      await new Promise((resolve) => setTimeout(resolve, 600));
+      console.error("Resend API Key missing. Contact form submission could not be delivered.");
       return {
-        success: true,
-        message:
-          "Thank you for reaching out. We will review your message and reply within one business day.",
+        success: false,
+        message: "The email delivery service is temporarily unavailable.",
       };
     }
 

@@ -24,6 +24,7 @@ const techStack = [
 const starterPackages = [
   {
     typeId: "website",
+    label: "Best for Starting Out",
     name: "Starter Website",
     price: "From $60",
     timeline: "1–2 weeks",
@@ -34,9 +35,11 @@ const starterPackages = [
       "Contact form wired to your inbox",
       "Domain, SSL & 100% code ownership",
     ],
+    featured: true,
   },
   {
     typeId: "ecommerce",
+    label: "For Online Sellers",
     name: "Online Store",
     price: "From $250",
     timeline: "2–4 weeks",
@@ -47,10 +50,10 @@ const starterPackages = [
       "Inventory & order email notifications",
       "Mobile-first product galleries",
     ],
-    featured: true,
   },
   {
     typeId: "mvp",
+    label: "For New Products",
     name: "Startup MVP",
     price: "From $550",
     timeline: "3–6 weeks",
@@ -188,7 +191,10 @@ export default function ServicesClient({ services }: { services: ServiceType[] }
         </div>
       </Section>
 
-      <Section className="bg-[#F1F5F9] border-y border-[#CBD5E1]">
+      <Section
+        id="packages"
+        className="bg-[#F1F5F9] border-y border-[#CBD5E1] scroll-mt-20"
+      >
         <Reveal>
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-semibold text-[#0F172A] mb-2">
@@ -212,18 +218,28 @@ export default function ServicesClient({ services }: { services: ServiceType[] }
               )}
             >
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2">
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span
+                      className={cn(
+                        "font-semibold",
+                        pkg.featured ? "text-[#E2E8F0]" : "text-[#475569]"
+                      )}
+                    >
+                      {pkg.label}
+                    </span>
+                    <span
+                      className={cn(
+                        "font-mono font-semibold tabular-nums whitespace-nowrap",
+                        pkg.featured ? "text-[#CBD5E1]" : "text-[#475569]"
+                      )}
+                    >
+                      {pkg.timeline}
+                    </span>
+                  </div>
                   <h3 className="font-display text-xl font-bold">
                     {pkg.name}
                   </h3>
-                  <span
-                    className={cn(
-                      "font-mono text-xs font-semibold tabular-nums",
-                      pkg.featured ? "text-[#E2E8F0]" : "text-[#475569]"
-                    )}
-                  >
-                    {pkg.timeline}
-                  </span>
                 </div>
 
                 <div className="font-mono tabular-nums text-2xl font-bold">
@@ -294,9 +310,10 @@ export default function ServicesClient({ services }: { services: ServiceType[] }
                 key={tech.name}
                 className={cn(
                   "group p-6 border-[#E2E8F0] transition-colors duration-150 hover:bg-[#F8FAFC]",
-                  idx < 4 ? "border-b" : "",
-                  idx % 4 !== 3 ? "md:border-r" : "",
-                  idx % 2 === 0 ? "border-r md:border-r" : ""
+                  idx < 6 ? "border-b" : "",
+                  idx >= 4 ? "md:border-b-0" : "",
+                  idx % 2 === 0 ? "border-r" : "",
+                  idx % 4 !== 3 ? "md:border-r" : "md:border-r-0"
                 )}
               >
                 <span className="font-mono tabular-nums text-[11px] font-semibold text-[#0F172A] block mb-2">

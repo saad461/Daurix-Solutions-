@@ -11,8 +11,16 @@ import { siteConfig } from "@/lib/site-config";
 interface FieldErrors {
   name?: string;
   email?: string;
+  phone?: string;
   message?: string;
 }
+
+const TYPE_PARAM_TO_LABEL: Record<string, string> = {
+  website: "Business Website",
+  ecommerce: "Online Store",
+  mvp: "Startup MVP / Web App",
+  custom: "Custom Portal / Tool",
+};
 
 const nextSteps = [
   {
@@ -32,15 +40,61 @@ const nextSteps = [
   },
 ];
 
+function inferProjectType(typeParam: string, scope: string): string {
+  if (TYPE_PARAM_TO_LABEL[typeParam]) {
+    return TYPE_PARAM_TO_LABEL[typeParam];
+  }
+  const lower = scope.toLowerCase();
+  if (lower.includes("online store") || lower.includes("e-commerce")) {
+    return "Online Store";
+  }
+  if (lower.includes("startup mvp") || lower.includes("saas") || lower.includes("erp")) {
+    return "Startup MVP / Web App";
+  }
+  if (lower.includes("custom portal") || lower.includes("health-tech") || lower.includes("ed-tech")) {
+    return "Custom Portal / Tool";
+  }
+  return "Business Website";
+}
+
+function getPrefillContext(sourceParam: string, scope: string) {
+  if (!scope) {
+    return { heading: "", initialBrief: "" };
+  }
+  if (sourceParam === "project" || scope.toLowerCase().startsWith("similar to ")) {
+    return {
+      heading: "Inquiry based on a past project",
+      initialBrief: `Interested in a similar build:\n${scope}\n\nProject details: `,
+    };
+  }
+  if (sourceParam === "planner" || scope.includes("Estimated Budget")) {
+    return {
+      heading: "Included from Project Budget Planner",
+      initialBrief: `Budget Planner Estimate:\n${scope}\n\nProject details: `,
+    };
+  }
+  return {
+    heading: "Included project note",
+    initialBrief: `${scope}\n\nProject details: `,
+  };
+}
+
 export default function ContactClient() {
   const searchParams = useSearchParams();
   const prefilledScope = searchParams.get("scope") || "";
+  const sourceParam = searchParams.get("source") || "";
+  const typeParam = searchParams.get("type") || "";
+  const prefill = getPrefillContext(sourceParam, prefilledScope);
+
   const formRef = useRef<HTMLFormElement>(null);
   const [isPending, startTransition] = useTransition();
-  const [brief, setBrief] = useState(() =>
-    prefilledScope
-      ? `Budget Planner Estimate:\n${prefilledScope}\n\nProject details: `
-      : ""
+  const [projectType, setProjectType] = useState(() =>
+    inferProjectType(typeParam, prefilledScope)
+  );
+  const [replyMethod, setReplyMethod] = useState("Email");
+  const [brief, setBrief] = useState(() => prefill.initialBrief);
+  const [showPrefillBanner, setShowPrefillBanner] = useState(
+    Boolean(prefilledScope)
   );
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [emailCopied, setEmailCopied] = useState(false);
@@ -49,10 +103,13 @@ export default function ContactClient() {
     message: string;
   } | null>(null);
 
+  const isPhoneRequired = replyMethod === "Phone / WhatsApp";
+
   function validateForm(formData: FormData): FieldErrors {
     const errors: FieldErrors = {};
     const name = ((formData.get("name") as string) || "").trim();
     const email = ((formData.get("email") as string) || "").trim();
+    const phone = ((formData.get("phone") as string) || "").trim();
     const message = ((formData.get("message") as string) || "").trim();
 
     if (name.length < 2) {
@@ -61,8 +118,13 @@ export default function ContactClient() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       errors.email = "Please enter a valid email address.";
     }
+    if (isPhoneRequired && phone.replace(/\D/g, "").length < 7) {
+      errors.phone =
+        "Please include your phone or WhatsApp number so we can reply there.";
+    }
     if (message.length < 10) {
-      errors.message = "Please add a short note about what you want to build (10+ characters).";
+      errors.message =
+        "Please add a short note about what you want to build (10+ characters).";
     }
     return errors;
   }
@@ -78,12 +140,16 @@ export default function ContactClient() {
     }
 
     setFieldErrors({});
+    setResult(null);
     startTransition(async () => {
       const response = await submitContactForm(formData);
       setResult(response);
       if (response.success) {
         formRef.current?.reset();
         setBrief("");
+        setProjectType("Business Website");
+        setReplyMethod("Email");
+        setShowPrefillBanner(false);
       }
     });
   }
@@ -146,19 +212,47 @@ export default function ContactClient() {
               </div>
             ) : (
               <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-6">
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="contact-website">Leave this field blank</label>
+                  <input
+                    id="contact-website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
+
                 {result && !result.success && (
                   <div
                     role="alert"
-                    className="p-4 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium"
+                    className="p-4 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium space-y-1.5"
                   >
-                    {result.message}
+                    <p>{result.message}</p>
+                    <p className="text-red-700/90">
+                      Or reach us directly at{" "}
+                      <a
+                        href={`mailto:${siteConfig.email}`}
+                        className="underline font-semibold"
+                      >
+                        {siteConfig.email}
+                      </a>{" "}
+                      /{" "}
+                      <a
+                        href={siteConfig.phoneHref}
+                        className="underline font-semibold font-mono tabular-nums"
+                      >
+                        {siteConfig.phone}
+                      </a>
+                      .
+                    </p>
                   </div>
                 )}
 
-                {prefilledScope && (
+                {showPrefillBanner && prefilledScope && (
                   <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-xs text-[#334155] space-y-1">
                     <p className="font-semibold text-[#0F172A]">
-                      Included from Project Budget Planner
+                      {prefill.heading}
                     </p>
                     <p className="text-[#475569] leading-relaxed">{prefilledScope}</p>
                   </div>
@@ -176,14 +270,15 @@ export default function ContactClient() {
                       id="contact-name"
                       name="name"
                       type="text"
-                      placeholder="Alex Mercer"
+                      autoComplete="name"
+                      placeholder="Your full name"
                       aria-invalid={Boolean(fieldErrors.name)}
                       onChange={() => {
                         if (fieldErrors.name) {
                           setFieldErrors((prev) => ({ ...prev, name: undefined }));
                         }
                       }}
-                      className={`w-full bg-[#F8FAFC] border rounded-lg px-4 py-3 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white outline-none transition-colors ${
+                      className={`w-full bg-[#F8FAFC] border rounded-lg px-4 py-3 text-base sm:text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white outline-none transition-colors ${
                         fieldErrors.name
                           ? "border-red-400 focus:border-red-600"
                           : "border-[#CBD5E1] focus:border-[#0F172A]"
@@ -200,20 +295,21 @@ export default function ContactClient() {
                       htmlFor="contact-email"
                       className="text-xs font-semibold text-[#0F172A] block"
                     >
-                      Work Email <span className="text-[#475569]">*</span>
+                      Email Address <span className="text-[#475569]">*</span>
                     </label>
                     <input
                       id="contact-email"
                       name="email"
                       type="email"
-                      placeholder="alex@company.com"
+                      autoComplete="email"
+                      placeholder="your@email.com"
                       aria-invalid={Boolean(fieldErrors.email)}
                       onChange={() => {
                         if (fieldErrors.email) {
                           setFieldErrors((prev) => ({ ...prev, email: undefined }));
                         }
                       }}
-                      className={`w-full bg-[#F8FAFC] border rounded-lg px-4 py-3 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white outline-none transition-colors ${
+                      className={`w-full bg-[#F8FAFC] border rounded-lg px-4 py-3 text-base sm:text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white outline-none transition-colors ${
                         fieldErrors.email
                           ? "border-red-400 focus:border-red-600"
                           : "border-[#CBD5E1] focus:border-[#0F172A]"
@@ -238,14 +334,15 @@ export default function ContactClient() {
                     <select
                       id="contact-project-type"
                       name="projectType"
-                      defaultValue="Business Website"
-                      className="w-full bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg px-4 py-3 text-sm text-[#0F172A] focus:border-[#0F172A] focus:bg-white outline-none transition-colors"
+                      value={projectType}
+                      onChange={(e) => setProjectType(e.target.value)}
+                      className="w-full bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg px-4 py-3 text-base sm:text-sm text-[#0F172A] focus:border-[#0F172A] focus:bg-white outline-none transition-colors"
                     >
-                      <option>Business Website</option>
-                      <option>Online Store</option>
-                      <option>Startup MVP / Web App</option>
-                      <option>Custom Portal / Tool</option>
-                      <option>Not sure yet</option>
+                      <option value="Business Website">Business Website</option>
+                      <option value="Online Store">Online Store</option>
+                      <option value="Startup MVP / Web App">Startup MVP / Web App</option>
+                      <option value="Custom Portal / Tool">Custom Portal / Tool</option>
+                      <option value="Not sure yet">Not sure yet</option>
                     </select>
                   </div>
                   <div className="space-y-1.5">
@@ -258,12 +355,19 @@ export default function ContactClient() {
                     <select
                       id="contact-reply-method"
                       name="replyMethod"
-                      defaultValue="Email"
-                      className="w-full bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg px-4 py-3 text-sm text-[#0F172A] focus:border-[#0F172A] focus:bg-white outline-none transition-colors"
+                      value={replyMethod}
+                      onChange={(e) => {
+                        const next = e.target.value;
+                        setReplyMethod(next);
+                        if (next !== "Phone / WhatsApp" && fieldErrors.phone) {
+                          setFieldErrors((prev) => ({ ...prev, phone: undefined }));
+                        }
+                      }}
+                      className="w-full bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg px-4 py-3 text-base sm:text-sm text-[#0F172A] focus:border-[#0F172A] focus:bg-white outline-none transition-colors"
                     >
-                      <option>Email</option>
-                      <option>Phone / WhatsApp</option>
-                      <option>Video Call</option>
+                      <option value="Email">Email</option>
+                      <option value="Phone / WhatsApp">Phone / WhatsApp</option>
+                      <option value="Video Call">Video Call</option>
                     </select>
                   </div>
                 </div>
@@ -274,14 +378,15 @@ export default function ContactClient() {
                       htmlFor="contact-company"
                       className="text-xs font-semibold text-[#0F172A] block"
                     >
-                      Company (Optional)
+                      Business Name (Optional)
                     </label>
                     <input
                       id="contact-company"
                       name="company"
                       type="text"
-                      placeholder="Your business name"
-                      className="w-full bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg px-4 py-3 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F172A] focus:bg-white outline-none transition-colors"
+                      autoComplete="organization"
+                      placeholder="Your business or brand"
+                      className="w-full bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg px-4 py-3 text-base sm:text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F172A] focus:bg-white outline-none transition-colors"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -289,15 +394,42 @@ export default function ContactClient() {
                       htmlFor="contact-phone"
                       className="text-xs font-semibold text-[#0F172A] block"
                     >
-                      Phone (Optional)
+                      {isPhoneRequired ? (
+                        <>
+                          Phone / WhatsApp <span className="text-[#475569]">*</span>
+                        </>
+                      ) : (
+                        "Phone / WhatsApp (Optional)"
+                      )}
                     </label>
                     <input
                       id="contact-phone"
                       name="phone"
                       type="tel"
-                      placeholder="+1 (555) 000-0000"
-                      className="w-full bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg px-4 py-3 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F172A] focus:bg-white outline-none transition-colors"
+                      autoComplete="tel"
+                      required={isPhoneRequired}
+                      aria-invalid={Boolean(fieldErrors.phone)}
+                      placeholder="With country code, e.g. +92 300 1234567"
+                      onChange={() => {
+                        if (fieldErrors.phone) {
+                          setFieldErrors((prev) => ({ ...prev, phone: undefined }));
+                        }
+                      }}
+                      className={`w-full bg-[#F8FAFC] border rounded-lg px-4 py-3 text-base sm:text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white outline-none transition-colors ${
+                        fieldErrors.phone
+                          ? "border-red-400 focus:border-red-600"
+                          : "border-[#CBD5E1] focus:border-[#0F172A]"
+                      }`}
                     />
+                    {fieldErrors.phone ? (
+                      <p role="alert" className="text-xs text-red-600 font-medium">
+                        {fieldErrors.phone}
+                      </p>
+                    ) : isPhoneRequired ? (
+                      <p className="text-xs text-[#475569]">
+                        Required so we can message or call you back directly.
+                      </p>
+                    ) : null}
                   </div>
                 </div>
 
@@ -312,7 +444,7 @@ export default function ContactClient() {
                     id="contact-source"
                     name="source"
                     defaultValue="Google Search"
-                    className="w-full bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg px-4 py-3 text-sm text-[#0F172A] focus:border-[#0F172A] focus:bg-white outline-none transition-colors"
+                    className="w-full bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg px-4 py-3 text-base sm:text-sm text-[#0F172A] focus:border-[#0F172A] focus:bg-white outline-none transition-colors"
                   >
                     <option>Google Search</option>
                     <option>LinkedIn</option>
@@ -341,7 +473,7 @@ export default function ContactClient() {
                       }
                     }}
                     placeholder="Tell us what you want to build, your timeline, or any questions..."
-                    className={`w-full bg-[#F8FAFC] border rounded-lg px-4 py-3 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white outline-none transition-colors resize-none ${
+                    className={`w-full bg-[#F8FAFC] border rounded-lg px-4 py-3 text-base sm:text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-white outline-none transition-colors resize-none ${
                       fieldErrors.message
                         ? "border-red-400 focus:border-red-600"
                         : "border-[#CBD5E1] focus:border-[#0F172A]"

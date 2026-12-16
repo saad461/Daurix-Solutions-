@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Send, X, ArrowRight, Cpu } from "lucide-react";
+import { Send, X, ArrowRight, Cpu, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { processQuery } from "@/lib/advisor/engine";
 import Link from "next/link";
@@ -11,10 +11,22 @@ interface Message {
   role: "assistant" | "user";
   text: string;
   title?: string;
-  intents?: string[];
   suggestions?: string[];
   isCTA?: boolean;
+  showPlannerLink?: boolean;
 }
+
+const INITIAL_MESSAGE: Message = {
+  id: "initial",
+  role: "assistant",
+  text: "Hi there — I am the Daurix Project Advisor. Ask about website pricing, launch timelines, online stores, startup MVPs, or code ownership.",
+  suggestions: [
+    "Business Websites & MVPs",
+    "Online Store & Checkout",
+    "Project timeline & budget",
+    "Hosting & Code Ownership",
+  ],
+};
 
 export const Advisor = ({
   mode = "inline",
@@ -31,19 +43,7 @@ export const Advisor = ({
   const expanded =
     mode === "floating" && isOpen !== undefined ? isOpen : isExpanded;
 
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: "initial",
-      role: "assistant",
-      text: "Hi there — I am the Daurix Project Advisor. Ask about website pricing, launch timelines, online stores, startup MVPs, or code ownership.",
-      suggestions: [
-        "Business Websites & MVPs",
-        "Online Store & Checkout",
-        "Project timeline & budget",
-        "Hosting & Code Ownership",
-      ],
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -71,22 +71,31 @@ export const Advisor = ({
 
     const result = processQuery(text);
 
+    const lower = text.toLowerCase();
+    const isPricingQuery =
+      result.id.includes("pricing") ||
+      lower.includes("cost") ||
+      lower.includes("price") ||
+      lower.includes("budget");
+
     msgCounter.current += 1;
     const assistantMsg: Message = {
       id: `assistant-${msgCounter.current}-${result.id}`,
       role: "assistant",
       title: result.title,
       text: result.response,
-      intents: result.intentsDetected,
       suggestions: result.suggestions,
-      isCTA:
-        result.id === "fallback" ||
-        text.toLowerCase().includes("cost") ||
-        text.toLowerCase().includes("price") ||
-        text.toLowerCase().includes("budget"),
+      isCTA: result.id === "fallback" || isPricingQuery,
+      showPlannerLink: isPricingQuery,
     };
 
     setMessages((prev) => [...prev, assistantMsg]);
+    setIsAnalyzing(false);
+  };
+
+  const handleReset = () => {
+    setMessages([INITIAL_MESSAGE]);
+    setInput("");
     setIsAnalyzing(false);
   };
 
@@ -129,30 +138,44 @@ export const Advisor = ({
           : "h-[580px] rounded-2xl"
       )}
     >
-      <div className="px-4 py-3.5 border-b border-[#334155] bg-[#1E293B] text-white flex items-center justify-between">
-        <div>
+      <div className="px-4 py-3.5 border-b border-[#334155] bg-[#1E293B] text-white flex items-center justify-between gap-2">
+        <div className="min-w-0">
           <h3 className="font-display font-semibold text-sm text-white">
             Project Advisor
           </h3>
           <p className="text-[11px] text-[#E2E8F0]">
-            Pricing, Timeline &amp; Stack Guide
+            Pricing, Timeline &amp; Process Guide
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            setIsExpanded(false);
-            onClose?.();
-          }}
-          aria-label="Close Project Advisor"
-          className="text-white/80 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg cursor-pointer min-w-[36px] min-h-[36px] inline-flex items-center justify-center"
-        >
-          <X size={18} />
-        </button>
+        <div className="flex items-center gap-1 shrink-0">
+          {messages.length > 1 && (
+            <button
+              type="button"
+              onClick={handleReset}
+              aria-label="Reset conversation"
+              title="Reset chat"
+              className="text-white/80 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg cursor-pointer min-w-[36px] min-h-[36px] inline-flex items-center justify-center"
+            >
+              <RotateCcw size={15} />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              setIsExpanded(false);
+              onClose?.();
+            }}
+            aria-label="Close Project Advisor"
+            className="text-white/80 hover:text-white transition-colors p-2 hover:bg-white/10 rounded-lg cursor-pointer min-w-[36px] min-h-[36px] inline-flex items-center justify-center"
+          >
+            <X size={18} />
+          </button>
+        </div>
       </div>
 
       <div
         ref={scrollRef}
+        aria-live="polite"
         className="flex-1 overflow-y-auto p-4 space-y-5 scroll-smooth bg-[#F8FAFC]"
       >
         {messages.map((m) => (
@@ -182,12 +205,6 @@ export const Advisor = ({
 
             {m.role === "assistant" && (
               <div className="space-y-2.5">
-                {m.intents && m.intents.length > 0 && (
-                  <p className="text-[11px] font-mono text-[#64748B]">
-                    Topics: {m.intents.join(" · ")}
-                  </p>
-                )}
-
                 {m.suggestions && m.suggestions.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {m.suggestions.map((s) => (
@@ -204,14 +221,30 @@ export const Advisor = ({
                 )}
 
                 {m.isCTA && (
-                  <div className="pt-1">
+                  <div className="pt-1 flex flex-wrap items-center gap-2">
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0F172A] hover:bg-[#334155] text-white text-xs font-semibold transition-colors"
+                      onClick={() => {
+                        setIsExpanded(false);
+                        onClose?.();
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0F172A] hover:bg-[#334155] text-white text-xs font-semibold transition-colors whitespace-nowrap"
                     >
-                      <span>Request Proposal</span>
+                      <span>Start a Project</span>
                       <ArrowRight size={12} />
                     </Link>
+                    {m.showPlannerLink && (
+                      <Link
+                        href="/plan"
+                        onClick={() => {
+                          setIsExpanded(false);
+                          onClose?.();
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1] text-xs font-semibold transition-colors whitespace-nowrap"
+                      >
+                        <span>Budget Planner</span>
+                      </Link>
+                    )}
                   </div>
                 )}
               </div>
@@ -220,8 +253,8 @@ export const Advisor = ({
         ))}
 
         {isAnalyzing && (
-          <div className="text-xs text-[#0F172A] font-medium">
-            Reviewing architecture patterns...
+          <div className="text-xs text-[#475569] font-medium">
+            Finding the best answer...
           </div>
         )}
       </div>
@@ -234,9 +267,10 @@ export const Advisor = ({
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask about stack, SaaS, AI, or timeline..."
+            placeholder="Ask about pricing, timelines, or websites..."
+            aria-label="Ask a project question"
             disabled={isAnalyzing}
-            className="w-full bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg pl-3.5 pr-11 py-2.5 focus:border-[#0F172A] focus:bg-white outline-none text-xs text-[#0F172A] placeholder:text-[#94A3B8]"
+            className="w-full bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg pl-3.5 pr-11 py-2.5 focus:border-[#0F172A] focus:bg-white outline-none text-base sm:text-xs text-[#0F172A] placeholder:text-[#94A3B8]"
           />
           <button
             type="submit"

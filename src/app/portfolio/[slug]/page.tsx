@@ -68,9 +68,20 @@ export default async function CaseStudyPage({
     ...project.images.filter((img) => img !== project.featuredImage),
   ];
 
-  const similarBuildScope = encodeURIComponent(
-    `Similar to ${project.title} (${project.category})`
-  );
+  const categoryLower = project.category.toLowerCase();
+  const mappedType = categoryLower.includes("commerce")
+    ? "ecommerce"
+    : categoryLower.includes("saas") || categoryLower.includes("erp")
+      ? "mvp"
+      : categoryLower.includes("ai") || categoryLower.includes("health")
+        ? "custom"
+        : "website";
+
+  const similarBuildParams = new URLSearchParams({
+    source: "project",
+    type: mappedType,
+    scope: `Similar to ${project.title} (${project.category})`,
+  });
 
   return (
     <div className="bg-white text-[#0F172A]">
@@ -130,7 +141,7 @@ export default async function CaseStudyPage({
               </Link>
 
               <Link
-                href={`/contact?scope=${similarBuildScope}`}
+                href={`/contact?${similarBuildParams.toString()}`}
                 className="px-6 py-3 text-sm font-semibold text-[#0F172A] border border-[#94A3B8] hover:border-[#0F172A] hover:bg-[#F8FAFC] rounded-lg transition-colors inline-flex items-center whitespace-nowrap shrink-0 min-h-[46px]"
               >
                 Request Similar Build
@@ -143,10 +154,10 @@ export default async function CaseStudyPage({
             style={{ animationDelay: "120ms" }}
           >
             <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-[#CBD5E1] bg-[#F1F5F9] shadow-[0_24px_48px_-20px_rgba(15,23,42,0.18)]">
-              <ImageCarousel images={cardImages} title={project.title} />
+              <ImageCarousel images={cardImages} title={project.title} priority />
             </div>
             <p className="text-xs text-[#475569] mt-3">
-              Click the screenshot or expand icon to inspect full size.
+              Tap or swipe screenshots, or open full size.
             </p>
           </div>
         </div>

@@ -73,7 +73,7 @@ const structuredData = {
   email: siteConfig.email,
   telephone: siteConfig.phone,
   areaServed: "Worldwide",
-  priceRange: "$$",
+  priceRange: "$ - $$",
 };
 
 export default function RootLayout({
@@ -92,8 +92,14 @@ export default function RootLayout({
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
           />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#0F172A] focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold"
+          >
+            Skip to main content
+          </a>
           <Navbar />
-          <main className="min-h-screen">{children}</main>
+          <main id="main-content" className="min-h-screen">{children}</main>
           <Footer />
           <FloatingContact />
         </body>

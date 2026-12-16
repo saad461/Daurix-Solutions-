@@ -53,7 +53,7 @@ const trustGuarantees = [
 
 export const ClientOutcomes = () => {
   return (
-    <Section className="bg-white border-b border-[#CBD5E1]">
+    <Section className="bg-[#F8FAFC] border-b border-[#CBD5E1]">
       <Reveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-[#E2E8F0]">
           <div className="max-w-2xl">
@@ -66,7 +66,7 @@ export const ClientOutcomes = () => {
           </div>
 
           <Link
-            href="/services"
+            href="/services#packages"
             className="group text-sm font-semibold text-[#0F172A] hover:text-[#475569] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
             <span>See Starter Packages (From $60)</span>
@@ -83,14 +83,14 @@ export const ClientOutcomes = () => {
           <Reveal key={item.slug} delay={idx * 50}>
             <Link
               href={`/portfolio/${item.slug}`}
-              className="group h-full bg-[#F8FAFC] hover:bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-2xl p-6 flex flex-col justify-between gap-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_-18px_rgba(15,23,42,0.16)]"
+              className="group h-full bg-white border border-[#CBD5E1] hover:border-[#0F172A] rounded-2xl p-6 flex flex-col justify-between gap-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_-18px_rgba(15,23,42,0.16)]"
             >
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2 text-xs text-[#475569]">
-                  <span className="font-medium text-[#0F172A]">
+                <div className="flex flex-col gap-0.5 text-xs">
+                  <span className="font-semibold text-[#0F172A]">
                     {item.project}
                   </span>
-                  <span>{item.category}</span>
+                  <span className="text-[#475569]">{item.category}</span>
                 </div>
 
                 <div>

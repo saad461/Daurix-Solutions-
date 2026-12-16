@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { Link } from "next-view-transitions";
 import { Section } from "@/components/layout/Section";
-import { Compass } from "lucide-react";
+import { ArrowRight, Compass } from "lucide-react";
 import { Reveal } from "@/components/ui/Motion";
 import aboutAtelierImg from "@/assets/images/about_architecture_atelier_1796982877412.jpg";
 
@@ -116,6 +117,8 @@ export default function AboutClient() {
                   src={aboutAtelierImg.src}
                   alt="Technical architect sketching system blueprints beside a laptop on a travertine desk"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   onError={() => setImgError(true)}
                   className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                 />
@@ -187,6 +190,37 @@ export default function AboutClient() {
               </div>
             </Reveal>
           ))}
+        </div>
+      </Section>
+
+      <Section className="bg-white border-t border-[#CBD5E1]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-[#0F172A]">
+              Ready to build something clean and reliable?
+            </h2>
+            <p className="text-sm md:text-base text-[#475569] mt-2 leading-relaxed">
+              Start with a quick, no-pressure chat about your website or app—starter sites begin at $60 with clear milestones.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href="/contact"
+              className="group px-6 py-3.5 text-sm font-semibold text-white bg-[#0F172A] hover:bg-[#334155] rounded-lg transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 min-h-[46px]"
+            >
+              <span>Start a Project</span>
+              <ArrowRight
+                size={16}
+                className="transition-transform duration-150 group-hover:translate-x-1"
+              />
+            </Link>
+            <Link
+              href="/portfolio"
+              className="px-6 py-3.5 text-sm font-semibold text-[#0F172A] bg-white border border-[#94A3B8] hover:border-[#0F172A] hover:bg-[#F8FAFC] rounded-lg transition-colors inline-flex items-center justify-center whitespace-nowrap shrink-0 min-h-[46px]"
+            >
+              See Our Work
+            </Link>
+          </div>
         </div>
       </Section>
     </div>

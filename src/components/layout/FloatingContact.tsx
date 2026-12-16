@@ -1,12 +1,18 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowUp, MessageSquare, X } from "lucide-react";
 import { Advisor } from "@/components/ai/Advisor";
 
 export const FloatingContact = () => {
-  const [isAdvisorOpen, setIsAdvisorOpen] = useState(false);
+  const pathname = usePathname();
+  const isContactPage = pathname === "/contact";
+  const [openedPath, setOpenedPath] = useState<string | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const isAdvisorOpen = !isContactPage && openedPath === pathname;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,18 +27,47 @@ export const FloatingContact = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!isAdvisorOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenedPath(null);
+      }
+    };
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setOpenedPath(null);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [isAdvisorOpen]);
+
   function scrollToTop() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   return (
-    <div className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 pointer-events-none">
+    <div
+      ref={containerRef}
+      className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 pointer-events-none print:hidden"
+    >
       {isAdvisorOpen && (
         <div className="pointer-events-auto animate-panel-in">
           <Advisor
             mode="floating"
             isOpen={isAdvisorOpen}
-            onClose={() => setIsAdvisorOpen(false)}
+            onClose={() => setOpenedPath(null)}
           />
         </div>
       )}
@@ -50,25 +85,31 @@ export const FloatingContact = () => {
           </button>
         )}
 
-        <button
-          type="button"
-          onClick={() => setIsAdvisorOpen((prev) => !prev)}
-          aria-label={isAdvisorOpen ? "Close Project Advisor" : "Open Project Advisor"}
-          aria-expanded={isAdvisorOpen}
-          className="pointer-events-auto h-10 px-3 sm:h-11 sm:px-4 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold border border-[#334155] shadow-[0_14px_32px_-8px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          {isAdvisorOpen ? (
-            <>
-              <X size={15} />
-              <span>Close</span>
-            </>
-          ) : (
-            <>
-              <MessageSquare size={15} />
-              <span>Project Advisor</span>
-            </>
-          )}
-        </button>
+        {!isContactPage && (
+          <button
+            type="button"
+            onClick={() =>
+              setOpenedPath((prev) => (prev === pathname ? null : pathname))
+            }
+            aria-label={
+              isAdvisorOpen ? "Close Project Advisor" : "Open Project Advisor"
+            }
+            aria-expanded={isAdvisorOpen}
+            className="pointer-events-auto h-10 px-3 sm:h-11 sm:px-4 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold border border-[#334155] shadow-[0_14px_32px_-8px_rgba(15,23,42,0.45)] transition-all duration-150 hover:-translate-y-0.5 inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            {isAdvisorOpen ? (
+              <>
+                <X size={15} />
+                <span>Close</span>
+              </>
+            ) : (
+              <>
+                <MessageSquare size={15} />
+                <span>Project Advisor</span>
+              </>
+            )}
+          </button>
+        )}
       </div>
     </div>
   );

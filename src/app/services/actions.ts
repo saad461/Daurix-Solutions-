@@ -10,7 +10,7 @@ export async function submitChecklistLead(emailInput: string) {
   if (!emailRegex.test(email)) {
     return {
       success: false,
-      message: "Please enter a valid work email address.",
+      message: "Please enter a valid email address.",
     };
   }
 

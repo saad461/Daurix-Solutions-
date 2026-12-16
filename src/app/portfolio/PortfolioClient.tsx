@@ -86,7 +86,7 @@ export default function PortfolioClient({ projects }: { projects: Project[] }) {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by keyword or tool..."
             aria-label="Search portfolio projects"
-            className="w-full bg-white border border-[#CBD5E1] rounded-lg pl-9 pr-9 py-2.5 text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F172A] outline-none transition-colors"
+            className="w-full bg-white border border-[#CBD5E1] rounded-lg pl-9 pr-9 py-2.5 text-base sm:text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#0F172A] outline-none transition-colors"
           />
           {searchQuery && (
             <button
@@ -102,7 +102,7 @@ export default function PortfolioClient({ projects }: { projects: Project[] }) {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 mb-8 text-xs text-[#475569]">
-        <span className="font-mono tabular-nums">
+        <span className="font-mono tabular-nums" aria-live="polite">
           Showing {filteredProjects.length} of {projects.length} projects
         </span>
         {hasFilters && (

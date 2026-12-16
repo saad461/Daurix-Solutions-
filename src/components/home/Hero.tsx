@@ -72,7 +72,7 @@ export const Hero = () => {
                 </Link>
               </div>
               <p className="text-xs text-[#475569]">
-                Free 20-min chat · No obligation · 100% code ownership
+                Starter websites from $60 · Free 20-min chat · 100% code ownership
               </p>
             </div>
           </div>
@@ -98,6 +98,7 @@ export const Hero = () => {
                     src={heroStudioImg.src}
                     alt="Daurix Solutions modern web and software studio workspace"
                     referrerPolicy="no-referrer"
+                    decoding="async"
                     onError={() => setImgError(true)}
                     className="w-full h-full lg:h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                   />
@@ -118,13 +119,17 @@ export const Hero = () => {
         </div>
 
         <div
-          className="grid grid-cols-2 lg:grid-cols-4 border border-[#CBD5E1] rounded-xl bg-[#F8FAFC] mt-12 divide-y lg:divide-y-0 lg:divide-x divide-[#CBD5E1] shadow-[0_14px_32px_-16px_rgba(15,23,42,0.12)] overflow-hidden animate-enter-up"
+          className="grid grid-cols-2 lg:grid-cols-4 border border-[#CBD5E1] rounded-xl bg-[#F8FAFC] mt-12 shadow-[0_14px_32px_-16px_rgba(15,23,42,0.12)] overflow-hidden animate-enter-up"
           style={{ animationDelay: "260ms" }}
         >
-          {proofMetrics.map((metric) => (
+          {proofMetrics.map((metric, idx) => (
             <div
               key={metric.label}
-              className="p-6 md:p-7 flex flex-col justify-between gap-2 bg-white hover:bg-[#F8FAFC] transition-colors duration-150"
+              className={`p-5 sm:p-6 md:p-7 flex flex-col justify-between gap-2 bg-white hover:bg-[#F8FAFC] transition-colors duration-150 border-[#CBD5E1] ${
+                idx < 2 ? "border-b lg:border-b-0" : ""
+              } ${idx % 2 === 0 ? "border-r" : ""} ${
+                idx < 3 ? "lg:border-r" : "lg:border-r-0"
+              }`}
             >
               <span className="font-mono tabular-nums text-2xl md:text-3xl font-bold text-[#0F172A]">
                 {metric.value}

@@ -26,9 +26,13 @@ export function processQuery(query: string): EngineResponse {
       id: "empty",
       title: "How can I help?",
       response:
-        "Please describe your project vision, and I'll provide a technical architecture proposal.",
+        "Tell me a little about what you want to build, and I will share typical pricing, timelines, and next steps.",
       intentsDetected: [],
-      suggestions: ["Build a SaaS", "E-commerce details", "AI Integration"],
+      suggestions: [
+        "Business Websites & MVPs",
+        "Online Store & Checkout",
+        "Project timeline & budget",
+      ],
       confidence: 1,
     };
   }
@@ -60,7 +64,7 @@ export function processQuery(query: string): EngineResponse {
     return {
       id: `combined-${primary.id}-${secondary.id}`,
       title: `${primary.title} & ${secondary.title}`,
-      response: `${primary.response}\n\nAdditionally, for the ${secondary.title} aspects, we leverage ${secondary.response.toLowerCase().substring(0, 100)}...`,
+      response: `${primary.response}\n\n${secondary.response}`,
       intentsDetected: relevantMatches.map((r) => r.item.title),
       suggestions: [
         ...new Set([...primary.suggestions, ...secondary.suggestions]),

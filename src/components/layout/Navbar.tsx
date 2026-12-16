@@ -13,6 +13,8 @@ const navItems = [
   { name: "About", href: "/about" },
 ];
 
+const mobileNavItems = [{ name: "Home", href: "/" }, ...navItems];
+
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -62,15 +64,24 @@ export const Navbar = () => {
   }, [isOpen]);
 
   return (
-    <header
-      ref={headerRef}
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-colors duration-200 border-b",
-        scrolled
-          ? "bg-white/95 backdrop-blur-md border-[#CBD5E1] shadow-[0_8px_24px_-16px_rgba(15,23,42,0.16)]"
-          : "bg-white/95 backdrop-blur-sm border-[#E2E8F0]"
+    <>
+      {isOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 top-16 z-40 bg-[#0F172A]/35 backdrop-blur-[1px] md:hidden animate-panel-in print:hidden"
+        />
       )}
-    >
+
+      <header
+        ref={headerRef}
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 transition-colors duration-200 border-b print:hidden",
+          scrolled
+            ? "bg-white/95 backdrop-blur-md border-[#CBD5E1] shadow-[0_8px_24px_-16px_rgba(15,23,42,0.16)]"
+            : "bg-white/95 backdrop-blur-sm border-[#E2E8F0]"
+        )}
+      >
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-8">
         <Link
           href="/"
@@ -135,7 +146,7 @@ export const Navbar = () => {
       {isOpen && (
         <div className="md:hidden bg-white border-t border-[#E2E8F0] px-6 py-4 shadow-[0_18px_36px_-16px_rgba(15,23,42,0.2)]">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-            {navItems.map((item) => {
+            {mobileNavItems.map((item) => {
               const isActive =
                 pathname === item.href ||
                 (item.href !== "/" && pathname.startsWith(item.href));
@@ -168,6 +179,7 @@ export const Navbar = () => {
           </nav>
         </div>
       )}
-    </header>
+      </header>
+    </>
   );
 };

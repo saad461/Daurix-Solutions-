@@ -23,6 +23,7 @@ import {
 
 interface Step {
   id: string;
+  shortLabel: string;
   title: string;
   subtitle: string;
   options: Option[];
@@ -40,6 +41,7 @@ interface Option {
 const STEPS: Step[] = [
   {
     id: "type",
+    shortLabel: "Type",
     title: "What do you want to build?",
     subtitle: "Pick the option that best matches your project.",
     options: [
@@ -79,6 +81,7 @@ const STEPS: Step[] = [
   },
   {
     id: "features",
+    shortLabel: "Features",
     title: "Which features should we include?",
     subtitle: "Select any add-ons you need (or skip if you just need the basics).",
     options: [
@@ -114,6 +117,7 @@ const STEPS: Step[] = [
   },
   {
     id: "complexity",
+    shortLabel: "Stage",
     title: "Which package level fits your stage?",
     subtitle: "Choose the size and polish level you want for launch.",
     options: [
@@ -284,16 +288,47 @@ export default function ProjectPlanner() {
               </p>
             </div>
 
-            <div className="flex gap-1.5" aria-hidden="true">
-              {STEPS.map((s, idx) => (
-                <div
-                  key={s.id}
-                  className={`h-1.5 w-10 rounded-sm transition-colors ${
-                    idx <= currentStep ? "bg-[#0F172A]" : "bg-[#E2E8F0]"
-                  }`}
-                />
-              ))}
-            </div>
+            <nav
+              className="flex items-center gap-2"
+              aria-label="Planner steps"
+            >
+              {STEPS.map((s, idx) => {
+                const isReachable =
+                  idx <= currentStep || selections.type.length > 0;
+                const isCurrent = idx === currentStep;
+                const isComplete = idx < currentStep;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    disabled={!isReachable}
+                    onClick={() => isReachable && setCurrentStep(idx)}
+                    aria-current={isCurrent ? "step" : undefined}
+                    aria-label={`Step ${idx + 1}: ${s.shortLabel}`}
+                    className={`group flex flex-col items-start gap-1 py-1.5 min-w-[56px] sm:min-w-[68px] text-left transition-opacity ${
+                      isReachable
+                        ? "cursor-pointer"
+                        : "cursor-not-allowed opacity-45"
+                    }`}
+                  >
+                    <span
+                      className={`h-1.5 w-full rounded-sm transition-colors ${
+                        isCurrent || isComplete
+                          ? "bg-[#0F172A]"
+                          : "bg-[#CBD5E1] group-hover:bg-[#94A3B8]"
+                      }`}
+                    />
+                    <span
+                      className={`text-[11px] font-medium ${
+                        isCurrent ? "text-[#0F172A] font-semibold" : "text-[#475569]"
+                      }`}
+                    >
+                      {idx + 1}. {s.shortLabel}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -305,6 +340,7 @@ export default function ProjectPlanner() {
                 <button
                   key={option.id}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() =>
                     toggleOption(
                       activeStep.id,
@@ -328,13 +364,24 @@ export default function ProjectPlanner() {
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3
-                      className={`font-display font-semibold text-base ${
-                        isSelected ? "text-white" : "text-[#0F172A]"
-                      }`}
-                    >
-                      {option.label}
-                    </h3>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3
+                        className={`font-display font-semibold text-base ${
+                          isSelected ? "text-white" : "text-[#0F172A]"
+                        }`}
+                      >
+                        {option.label}
+                      </h3>
+                      {option.basePrice !== undefined && (
+                        <span
+                          className={`font-mono tabular-nums text-xs font-semibold whitespace-nowrap shrink-0 ${
+                            isSelected ? "text-[#E2E8F0]" : "text-[#475569]"
+                          }`}
+                        >
+                          From ${option.basePrice}
+                        </span>
+                      )}
+                    </div>
                     <p
                       className={`text-xs md:text-sm mt-1 leading-relaxed ${
                         isSelected ? "text-white/85" : "text-[#475569]"
@@ -466,7 +513,9 @@ export default function ProjectPlanner() {
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
-              href={`/contact?scope=${encodeURIComponent(summaryText)}`}
+              href={`/contact?source=planner&type=${encodeURIComponent(
+                selections.type[0] || "website"
+              )}&scope=${encodeURIComponent(summaryText)}`}
               className="px-6 py-3.5 bg-[#0F172A] hover:bg-[#334155] text-white text-sm font-semibold rounded-lg transition-colors inline-flex items-center justify-center whitespace-nowrap min-h-[46px]"
             >
               Send Estimate &amp; Book a Chat

@@ -12,7 +12,7 @@ export const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     title: "Business Websites & Startup MVPs",
     keywords: ["website", "landing", "saas", "mvp", "app", "startup", "platform"],
     response:
-      "We build fast, mobile-friendly business websites in 2–3 weeks and Version 1 startup apps (with user accounts, dashboards, and Stripe payments) in 4–8 weeks—using clean, modern code you own 100%.",
+      "We build fast, mobile-friendly business websites in 1–2 weeks and Version 1 startup apps (with user accounts, dashboards, and Stripe payments) in 3–6 weeks—using clean, modern code you own 100%.",
     suggestions: [
       "Online Store & Checkout",
       "Project timeline & budget",
