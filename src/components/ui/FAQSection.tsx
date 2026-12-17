@@ -2,33 +2,14 @@
 
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
+import { getServiceFaqs } from "@/lib/faq-data";
 import { cn } from "@/lib/utils";
-
-const faqs = [
-  {
-    question: "How do payments and milestones work?",
-    answer:
-      "We keep billing simple and low-risk: typically 40% to kick off, 30% when you approve the working preview, and the final 30% once your website or app goes live.",
-  },
-  {
-    question: "Do I own 100% of my website, domain, and code?",
-    answer:
-      "Yes, always. Your domain, hosting account, and full source code are set up under your ownership. You are never locked into monthly agency retainers.",
-  },
-  {
-    question: "How long does a typical project take?",
-    answer:
-      "A starter business website usually launches in 1–2 weeks. Online stores take 2–4 weeks, and custom Version 1 web apps or MVPs typically launch in 3–6 weeks.",
-  },
-  {
-    question: "What happens if I need updates or help after launch?",
-    answer:
-      "Every launch includes 14 days of free bug-fix support and a short walkthrough. After that, you can manage content yourself or reach out anytime for new features.",
-  },
-];
 
 export const FAQSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { currency } = useCurrency();
+  const faqs = getServiceFaqs(currency);
 
   return (
     <div className="space-y-8">

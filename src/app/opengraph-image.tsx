@@ -107,7 +107,7 @@ export default function OpenGraphImage() {
             color: "#E2E8F0",
           }}
         >
-          <span>Starter Websites from $60 · 1–6 Week Delivery</span>
+          <span>From $60 / PKR · Pakistan &amp; Worldwide · 1–6 Weeks</span>
           <span>{displayHost}</span>
         </div>
       </div>

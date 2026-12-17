@@ -3,12 +3,16 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Section } from "@/components/layout/Section";
-import { ArrowRight, Check, ChevronDown, Cpu } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Cpu, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { type Service as ServiceType } from "@/lib/data";
 import { Reveal } from "@/components/ui/Motion";
 import { FAQSection } from "@/components/ui/FAQSection";
-import systemsDetailImg from "@/assets/images/services_systems_detail_1796982879205.jpg";
+import { CurrencyToggle } from "@/components/ui/CurrencyToggle";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
+import { USD_TO_PKR_RATE, formatPrice, type CurrencyCode } from "@/lib/currency";
+import { siteConfig } from "@/lib/site-config";
+import systemsDetailImg from "@/assets/images/services_systems_detail_1796982879205.webp";
 
 const techStack = [
   { index: "01", name: "React 19", category: "Interactive UI" },
@@ -17,7 +21,7 @@ const techStack = [
   { index: "04", name: "Python", category: "AI & Automation" },
   { index: "05", name: "PostgreSQL", category: "Database Storage" },
   { index: "06", name: "Supabase", category: "User Logins & Data" },
-  { index: "07", name: "Stripe & Shopify", category: "Online Payments" },
+  { index: "07", name: "Safepay, Stripe & Shopify", category: "Local & Global Checkout" },
   { index: "08", name: "Vercel", category: "Fast Cloud Hosting" },
 ];
 
@@ -26,7 +30,7 @@ const starterPackages = [
     typeId: "website",
     label: "Best for Starting Out",
     name: "Starter Website",
-    price: "From $60",
+    basePriceUsd: 60,
     timeline: "1–2 weeks",
     bestFor: "Introductory rate for new businesses and founders needing a clean, trustworthy online presence fast.",
     includes: [
@@ -41,12 +45,12 @@ const starterPackages = [
     typeId: "ecommerce",
     label: "For Online Sellers",
     name: "Online Store",
-    price: "From $250",
+    basePriceUsd: 250,
     timeline: "2–4 weeks",
-    bestFor: "Retailers and boutiques ready to sell products smoothly on mobile and desktop.",
+    bestFor: "Retailers and boutiques in Pakistan or abroad ready to sell smoothly on mobile and desktop.",
     includes: [
       "Product catalog, filters & shopping cart",
-      "Stripe or Shopify secure checkout",
+      "COD, WhatsApp, Safepay, PayFast, or Stripe/Shopify checkout",
       "Inventory & order email notifications",
       "Mobile-first product galleries",
     ],
@@ -55,17 +59,124 @@ const starterPackages = [
     typeId: "mvp",
     label: "For New Products",
     name: "Startup MVP",
-    price: "From $550",
+    basePriceUsd: 550,
     timeline: "3–6 weeks",
     bestFor: "Founders launching a Version 1 software product, client portal, or AI tool.",
     includes: [
       "User sign-up, login & private dashboards",
-      "Database setup & subscription billing",
+      "Database setup & flexible billing",
       "Optional AI assistant or workflow tools",
       "Weekly live preview builds",
     ],
   },
 ];
+
+type ComparisonCell = boolean | string;
+
+function getComparisonRows(currency: CurrencyCode): Array<{
+  feature: string;
+  starter: ComparisonCell;
+  store: ComparisonCell;
+  mvp: ComparisonCell;
+}> {
+  const payAddon = formatPrice(80, currency);
+  const authAddon = formatPrice(60, currency);
+  const cmsAddon = formatPrice(50, currency);
+  return [
+    {
+      feature: "Best For",
+      starter: "New businesses & founders",
+      store: "Retailers & boutiques",
+      mvp: "New software products",
+    },
+    {
+      feature: "Pages / Screens",
+      starter: "1–4 pages",
+      store: "Storefront + catalog",
+      mvp: "Core app + dashboard",
+    },
+    {
+      feature: "Mobile-First Design",
+      starter: true,
+      store: true,
+      mvp: true,
+    },
+    {
+      feature: "Contact / Inquiry Form",
+      starter: true,
+      store: true,
+      mvp: true,
+    },
+    {
+      feature: "Basic SEO & Speed",
+      starter: true,
+      store: true,
+      mvp: true,
+    },
+    {
+      feature: "Cart, COD & Checkout",
+      starter: false,
+      store: true,
+      mvp: `Billing add-on (+${payAddon})`,
+    },
+    {
+      feature: "User Login & Dashboards",
+      starter: `Add-on (+${authAddon})`,
+      store: `Add-on (+${authAddon})`,
+      mvp: true,
+    },
+    {
+      feature: "Easy Content Editing (CMS)",
+      starter: `Add-on (+${cmsAddon})`,
+      store: `Add-on (+${cmsAddon})`,
+      mvp: `Add-on (+${cmsAddon})`,
+    },
+    {
+      feature: "Revision Rounds",
+      starter: "2 rounds",
+      store: "2 rounds",
+      mvp: "3 rounds",
+    },
+    {
+      feature: "Typical Delivery",
+      starter: "1–2 weeks",
+      store: "2–4 weeks",
+      mvp: "3–6 weeks",
+    },
+    {
+      feature: "Free Post-Launch Support",
+      starter: "14 days",
+      store: "14 days",
+      mvp: "21 days",
+    },
+    {
+      feature: "100% Code Ownership",
+      starter: true,
+      store: true,
+      mvp: true,
+    },
+  ];
+}
+
+function renderComparisonCell(value: ComparisonCell) {
+  if (value === true) {
+    return (
+      <span className="inline-flex items-center justify-center text-[#0F172A]">
+        <Check size={16} aria-hidden="true" />
+        <span className="sr-only">Included</span>
+      </span>
+    );
+  }
+  if (value === false) {
+    return (
+      <span className="inline-flex items-center justify-center text-[#94A3B8]">
+        <Minus size={15} aria-hidden="true" />
+        <span className="sr-only">Not included</span>
+      </span>
+    );
+  }
+  return <span className="tabular-nums">{value}</span>;
+}
 
 function getPlannerTypeForService(title: string) {
   const lower = title.toLowerCase();
@@ -80,6 +191,8 @@ export default function ServicesClient({ services }: { services: ServiceType[] }
     services[0]?.title || null
   );
   const [imgError, setImgError] = useState(false);
+  const { currency } = useCurrency();
+  const comparisonRows = getComparisonRows(currency);
 
   return (
     <>
@@ -196,13 +309,16 @@ export default function ServicesClient({ services }: { services: ServiceType[] }
         className="bg-[#F1F5F9] border-y border-[#CBD5E1] scroll-mt-20"
       >
         <Reveal>
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-semibold text-[#0F172A] mb-2">
-              Starter Packages
-            </p>
-            <h2 className="font-display text-2xl md:text-4xl font-bold text-[#0F172A]">
-              Compare popular ways to start.
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold text-[#0F172A] mb-2">
+                Starter Packages
+              </p>
+              <h2 className="font-display text-2xl md:text-4xl font-bold text-[#0F172A]">
+                Compare popular ways to start.
+              </h2>
+            </div>
+            <CurrencyToggle size="md" />
           </div>
         </Reveal>
 
@@ -243,7 +359,7 @@ export default function ServicesClient({ services }: { services: ServiceType[] }
                 </div>
 
                 <div className="font-mono tabular-nums text-2xl font-bold">
-                  {pkg.price}
+                  From {formatPrice(pkg.basePriceUsd, currency)}
                 </div>
 
                 <p
@@ -289,6 +405,120 @@ export default function ServicesClient({ services }: { services: ServiceType[] }
             </div>
           ))}
         </div>
+
+        <Reveal delay={80} className="mt-10 md:mt-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+            <div>
+              <h3 className="font-display text-lg md:text-xl font-bold text-[#0F172A]">
+                Side-by-side breakdown
+              </h3>
+              <p className="text-xs text-[#475569] mt-0.5">
+                Optional add-ons match the exact rates in our Project Budget Planner.
+              </p>
+            </div>
+            <Link
+              href="/plan?type=custom"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] hover:text-[#475569] transition-colors whitespace-nowrap"
+            >
+              <span>Need a custom portal (from {formatPrice(400, currency)})?</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
+
+          <div className="border border-[#CBD5E1] rounded-2xl bg-white overflow-hidden shadow-[0_14px_32px_-20px_rgba(15,23,42,0.12)]">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px] border-collapse text-left">
+                <thead>
+                  <tr className="border-b border-[#CBD5E1] text-xs">
+                    <th
+                      scope="col"
+                      className="py-4 px-5 md:px-6 font-semibold text-[#475569] w-[31%]"
+                    >
+                      Feature
+                    </th>
+                    <th
+                      scope="col"
+                      className="py-4 px-5 font-display font-bold text-[#0F172A] bg-[#F8FAFC] border-x border-[#E2E8F0] text-center w-[23%]"
+                    >
+                      <span className="block text-sm">Starter Website</span>
+                      <span className="font-mono tabular-nums text-xs font-semibold text-[#475569] mt-0.5 block">
+                        From {formatPrice(60, currency)}
+                      </span>
+                    </th>
+                    <th
+                      scope="col"
+                      className="py-4 px-5 font-display font-bold text-[#0F172A] border-r border-[#E2E8F0] text-center w-[23%]"
+                    >
+                      <span className="block text-sm">Online Store</span>
+                      <span className="font-mono tabular-nums text-xs font-semibold text-[#475569] mt-0.5 block">
+                        From {formatPrice(250, currency)}
+                      </span>
+                    </th>
+                    <th
+                      scope="col"
+                      className="py-4 px-5 font-display font-bold text-[#0F172A] text-center w-[23%]"
+                    >
+                      <span className="block text-sm">Startup MVP</span>
+                      <span className="font-mono tabular-nums text-xs font-semibold text-[#475569] mt-0.5 block">
+                        From {formatPrice(550, currency)}
+                      </span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E2E8F0] text-xs md:text-[13px]">
+                  {comparisonRows.map((row) => (
+                    <tr key={row.feature} className="hover:bg-[#F8FAFC]/60 transition-colors">
+                      <th
+                        scope="row"
+                        className="py-3.5 px-5 md:px-6 font-semibold text-[#0F172A]"
+                      >
+                        {row.feature}
+                      </th>
+                      <td className="py-3.5 px-5 text-center text-[#0F172A] bg-[#F8FAFC] border-x border-[#E2E8F0] font-medium">
+                        {renderComparisonCell(row.starter)}
+                      </td>
+                      <td className="py-3.5 px-5 text-center text-[#334155] border-r border-[#E2E8F0]">
+                        {renderComparisonCell(row.store)}
+                      </td>
+                      <td className="py-3.5 px-5 text-center text-[#334155]">
+                        {renderComparisonCell(row.mvp)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className="text-[11px] text-[#475569] mt-2.5 md:hidden">
+            Swipe table sideways to compare all three packages.
+          </p>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 border border-[#CBD5E1] rounded-xl bg-white divide-y md:divide-y-0 md:divide-x divide-[#E2E8F0] overflow-hidden text-xs">
+            <div className="p-4 sm:p-5 space-y-1">
+              <p className="font-semibold text-[#0F172A]">
+                Accepted Payments — Pakistan (PKR)
+              </p>
+              <p className="text-[#475569] leading-relaxed">
+                {siteConfig.localPaymentMethods.join(" · ")}
+              </p>
+            </div>
+            <div className="p-4 sm:p-5 space-y-1">
+              <p className="font-semibold text-[#0F172A]">
+                Accepted Payments — International (USD)
+              </p>
+              <p className="text-[#475569] leading-relaxed">
+                {siteConfig.internationalPaymentMethods.join(" · ")}
+              </p>
+            </div>
+          </div>
+
+          <p className="text-xs text-[#475569] mt-2.5 leading-relaxed">
+            {currency === "PKR"
+              ? `PKR figures are approximate (1 USD = Rs. ${USD_TO_PKR_RATE}, rounded to the nearest Rs. 500) — your final quote is locked in your chosen currency. `
+              : ""}
+            Account details are shared privately once your scope is confirmed.
+          </p>
+        </Reveal>
       </Section>
 
       <Section className="bg-white border-b border-[#CBD5E1]">

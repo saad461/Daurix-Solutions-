@@ -19,7 +19,7 @@ const saasTabs = [
     id: "mvp",
     label: "Startup MVPs",
     summary:
-      "Focused Version 1 web apps with user login, clean dashboards, and Stripe payments so you can launch and test with real users.",
+      "Focused Version 1 web apps with user login, clean dashboards, and flexible local or global payments so you can launch and test with real users.",
     metric: "Built to scale later",
   },
   {
@@ -36,7 +36,7 @@ const aiTabs = [
     id: "commerce",
     label: "Online Stores",
     summary:
-      "Fast storefronts powered by Shopify or Stripe checkout with smooth mobile browsing and real-time inventory sync.",
+      "Fast storefronts supporting COD, WhatsApp checkout, Safepay, PayFast, Shopify, or Stripe with smooth mobile browsing and inventory sync.",
     metric: "+45% mobile conversion lift",
   },
   {
@@ -181,13 +181,13 @@ export const Expertise = () => {
                 Safe Payments &amp; Data
               </h3>
               <p className="text-sm text-[#475569] leading-relaxed">
-                Protected customer logins, reliable Stripe checkout, and clean database backups so your business stays safe.
+                Protected customer logins, trusted checkout flows (Stripe, Safepay, PayFast &amp; COD), and clean database backups so your business stays safe.
               </p>
             </div>
 
             <div className="pt-5 border-t border-[#E2E8F0] flex flex-col gap-2 text-xs font-semibold text-[#0F172A]">
               <span>Role-based user permissions</span>
-              <span>Verified Stripe &amp; payment flows</span>
+              <span>Local &amp; global payment flows</span>
               <span>Automated cloud backups</span>
             </div>
           </div>

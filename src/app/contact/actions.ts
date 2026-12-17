@@ -2,9 +2,21 @@
 
 import { Resend } from "resend";
 import { siteConfig } from "@/lib/site-config";
+import {
+  buildContactEmailHtml,
+  stripHeaderNewlines,
+} from "@/lib/email-template";
+import { checkRateLimit, getClientKey } from "@/lib/rate-limit";
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function readField(formData: FormData, key: string): string {
+  const value = formData.get(key);
+  return typeof value === "string" ? value.trim() : "";
+}
 
 export async function submitContactForm(formData: FormData) {
-  const honeypot = ((formData.get("website") as string) || "").trim();
+  const honeypot = readField(formData, "website");
   if (honeypot) {
     return {
       success: true,
@@ -13,14 +25,14 @@ export async function submitContactForm(formData: FormData) {
     };
   }
 
-  const name = ((formData.get("name") as string) || "").trim();
-  const email = ((formData.get("email") as string) || "").trim();
-  const company = ((formData.get("company") as string) || "").trim();
-  const phone = ((formData.get("phone") as string) || "").trim();
-  const projectType = ((formData.get("projectType") as string) || "").trim();
-  const replyMethod = ((formData.get("replyMethod") as string) || "").trim();
-  const source = ((formData.get("source") as string) || "").trim();
-  const message = ((formData.get("message") as string) || "").trim();
+  const name = readField(formData, "name");
+  const email = readField(formData, "email");
+  const company = readField(formData, "company").slice(0, 100);
+  const phone = readField(formData, "phone").slice(0, 40);
+  const projectType = readField(formData, "projectType").slice(0, 80);
+  const replyMethod = readField(formData, "replyMethod").slice(0, 40);
+  const source = readField(formData, "source").slice(0, 80);
+  const message = readField(formData, "message");
 
   if (name.length < 2) {
     return {
@@ -28,9 +40,14 @@ export async function submitContactForm(formData: FormData) {
       message: "Please enter your name (at least 2 characters).",
     };
   }
+  if (name.length > 80) {
+    return {
+      success: false,
+      message: "Please keep your name under 80 characters.",
+    };
+  }
 
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
+  if (email.length > 120 || !EMAIL_REGEX.test(email)) {
     return {
       success: false,
       message: "Please enter a valid email address so we can reply.",
@@ -50,6 +67,21 @@ export async function submitContactForm(formData: FormData) {
       message: "Please share a few details about your project (at least 10 characters).",
     };
   }
+  if (message.length > 3000) {
+    return {
+      success: false,
+      message: "Please keep your message under 3,000 characters.",
+    };
+  }
+
+  const rate = checkRateLimit(await getClientKey("contact"), 5, 10 * 60 * 1000);
+  if (!rate.allowed) {
+    return {
+      success: false,
+      message:
+        "Too many messages sent recently. Please wait a few minutes or message us directly on WhatsApp.",
+    };
+  }
 
   try {
     const apiKey = process.env.RESEND_API_KEY;
@@ -67,8 +99,18 @@ export async function submitContactForm(formData: FormData) {
     const primaryRecipient = process.env.RESEND_TO_EMAIL || siteConfig.email;
     const emailPayload = {
       from: fromAddress,
-      subject: `New Project Inquiry from ${name}`,
-      replyTo: email,
+      subject: `New Project Inquiry from ${stripHeaderNewlines(name)}`,
+      replyTo: stripHeaderNewlines(email),
+      html: buildContactEmailHtml({
+        name,
+        email,
+        company,
+        phone,
+        projectType,
+        replyMethod,
+        source,
+        message,
+      }),
       text: [
         `Name: ${name}`,
         `Email: ${email}`,
@@ -88,9 +130,13 @@ export async function submitContactForm(formData: FormData) {
       to: [primaryRecipient],
     });
 
-    if (error && error.message) {
+    if (error?.message && fromAddress.includes("onboarding@resend.dev")) {
       const verifiedMatch = error.message.match(/\(([^)@\s]+@[^)@\s]+)\)/);
-      if (verifiedMatch && verifiedMatch[1] !== primaryRecipient) {
+      if (
+        verifiedMatch &&
+        verifiedMatch[1] !== primaryRecipient &&
+        EMAIL_REGEX.test(verifiedMatch[1])
+      ) {
         const retry = await resend.emails.send({
           ...emailPayload,
           to: [verifiedMatch[1]],
@@ -100,7 +146,7 @@ export async function submitContactForm(formData: FormData) {
     }
 
     if (error) {
-      console.error("Resend error:", error);
+      console.error("Resend delivery error:", error.message || "Unknown error");
       return {
         success: false,
         message: "Failed to send message. Please try again later.",
@@ -113,7 +159,7 @@ export async function submitContactForm(formData: FormData) {
         "Thank you for reaching out. We will review your message and reply within one business day.",
     };
   } catch (err) {
-    console.error("Submission error:", err);
+    console.error("Submission error:", err instanceof Error ? err.message : "Unknown error");
     return {
       success: false,
       message: "An unexpected error occurred. Please try again.",

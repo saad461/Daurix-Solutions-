@@ -23,6 +23,7 @@ const interactiveChecklistItems = [
 
 export const LeadMagnet = () => {
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [error, setError] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
   const [showChecklist, setShowChecklist] = useState(false);
@@ -75,7 +76,7 @@ export const LeadMagnet = () => {
 
     setError("");
     setStatus("loading");
-    const response = await submitChecklistLead(trimmed);
+    const response = await submitChecklistLead(trimmed, website);
     if (!response.success) {
       setStatus("idle");
       setError(response.message);
@@ -149,6 +150,18 @@ export const LeadMagnet = () => {
         <div className="lg:col-span-5 bg-white text-[#0F172A] p-6 sm:p-7 rounded-xl border border-white/20 shadow-lg">
           {status !== "success" ? (
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="lead-magnet-website">Website</label>
+                <input
+                  id="lead-magnet-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
               <div className="space-y-2">
                 <label
                   htmlFor="lead-magnet-email"
@@ -160,6 +173,7 @@ export const LeadMagnet = () => {
                   id="lead-magnet-email"
                   type="email"
                   required
+                  maxLength={120}
                   autoComplete="email"
                   placeholder="your@email.com"
                   value={email}

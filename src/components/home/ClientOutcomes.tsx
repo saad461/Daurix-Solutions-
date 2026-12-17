@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { Reveal } from "@/components/ui/Motion";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
+import { formatPrice } from "@/lib/currency";
 
 const verifiedOutcomes = [
   {
@@ -45,13 +47,14 @@ const verifiedOutcomes = [
   },
 ];
 
-const trustGuarantees = [
-  "Starter websites from $60 so new businesses can start small",
-  "Weekly live preview links before final handover",
-  "100% ownership of your website, domain, and code",
-];
-
 export const ClientOutcomes = () => {
+  const { currency } = useCurrency();
+  const starterPrice = formatPrice(60, currency);
+  const trustGuarantees = [
+    `Starter websites from ${starterPrice} so new businesses can start small`,
+    "Weekly live preview links before final handover",
+    "100% ownership of your website, domain, and code",
+  ];
   return (
     <Section className="bg-[#F8FAFC] border-b border-[#CBD5E1]">
       <Reveal>
@@ -69,7 +72,7 @@ export const ClientOutcomes = () => {
             href="/services#packages"
             className="group text-sm font-semibold text-[#0F172A] hover:text-[#475569] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
-            <span>See Starter Packages (From $60)</span>
+            <span>See Starter Packages (From {starterPrice})</span>
             <ArrowRight
               size={15}
               className="transition-transform duration-150 group-hover:translate-x-1"

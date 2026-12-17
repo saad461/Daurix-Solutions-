@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getProjects } from "@/lib/data";
 import { siteConfig } from "@/lib/site-config";
 
-const LAST_MODIFIED = new Date("2026-12-12T00:00:00.000Z");
+const LAST_MODIFIED = new Date("2026-12-16T00:00:00.000Z");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.baseUrl.replace(/\/$/, "");

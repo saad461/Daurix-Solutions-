@@ -1,6 +1,8 @@
 import React from "react";
 import { Link } from "next-view-transitions";
-import { siteConfig } from "@/lib/site-config";
+import { MessageCircle } from "lucide-react";
+import { CurrencyToggle } from "@/components/ui/CurrencyToggle";
+import { getWhatsAppHref, siteConfig } from "@/lib/site-config";
 
 const footerLinks = {
   Practice: [
@@ -29,9 +31,9 @@ export const Footer = () => {
               {siteConfig.name}
             </Link>
             <p className="text-[#475569] text-sm leading-relaxed max-w-md">
-              Website design and custom software built cleanly for startups and growing brands. Remote-first, serving clients globally.
+              Website design and custom software built cleanly for startups and growing brands. Remote-first, serving clients in Pakistan and worldwide.
             </p>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 pt-1 text-sm">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-1 text-sm">
               <a
                 href={`mailto:${siteConfig.email}`}
                 className="text-[#0F172A] hover:text-[#475569] transition-colors font-semibold"
@@ -41,9 +43,19 @@ export const Footer = () => {
               <span className="hidden sm:inline text-[#CBD5E1]" aria-hidden="true">·</span>
               <a
                 href={siteConfig.phoneHref}
-                className="text-[#475569] hover:text-[#0F172A] transition-colors font-mono tabular-nums text-xs"
+                className="text-[#475569] hover:text-[#0F172A] transition-colors font-mono tabular-nums text-xs whitespace-nowrap"
               >
                 {siteConfig.phone}
+              </a>
+              <span className="hidden sm:inline text-[#CBD5E1]" aria-hidden="true">·</span>
+              <a
+                href={getWhatsAppHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] hover:text-[#475569] transition-colors whitespace-nowrap"
+              >
+                <MessageCircle size={14} />
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>
@@ -83,7 +95,10 @@ export const Footer = () => {
 
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-[#64748B]">
           <p>© 2026 Daurix Solutions. All rights reserved.</p>
-          <p>Software Engineering &amp; Product Architecture</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p>{siteConfig.languages}</p>
+            <CurrencyToggle />
+          </div>
         </div>
       </div>
     </footer>

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link } from "next-view-transitions";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { CurrencyToggle } from "@/components/ui/CurrencyToggle";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -82,16 +83,16 @@ export const Navbar = () => {
             : "bg-white/95 backdrop-blur-sm border-[#E2E8F0]"
         )}
       >
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 h-16 flex items-center justify-between gap-3 lg:gap-8">
         <Link
           href="/"
           onClick={() => setIsOpen(false)}
-          className="font-display font-bold text-lg tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 hover:text-[#475569] transition-colors"
+          className="font-display font-bold text-base sm:text-lg tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 hover:text-[#475569] transition-colors"
         >
           Daurix Solutions
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+        <nav className="hidden md:flex items-center gap-5 lg:gap-8" aria-label="Main navigation">
           {navItems.map((item) => {
             const isActive =
               pathname === item.href ||
@@ -113,7 +114,8 @@ export const Navbar = () => {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center shrink-0">
+        <div className="hidden md:flex items-center gap-3 shrink-0">
+          <CurrencyToggle />
           <Link
             href="/contact"
             className="px-4 py-2 text-xs font-semibold text-white bg-[#0F172A] hover:bg-[#334155] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[38px] inline-flex items-center"
@@ -122,15 +124,18 @@ export const Navbar = () => {
           </Link>
         </div>
 
-        <button
-          type="button"
-          className="md:hidden text-[#0F172A] p-2 -mr-2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg hover:bg-[#F1F5F9]"
-          onClick={() => setIsOpen((prev) => !prev)}
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isOpen}
-        >
-          {isOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div className="md:hidden flex items-center gap-1.5 shrink-0">
+          <CurrencyToggle />
+          <button
+            type="button"
+            className="text-[#0F172A] p-2 -mr-2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg hover:bg-[#F1F5F9]"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
 
       <div

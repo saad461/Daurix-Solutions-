@@ -1,12 +1,21 @@
 "use client";
 
-import React, { useRef, useState, useTransition } from "react";
+import React, { useEffect, useRef, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import { Section } from "@/components/layout/Section";
-import { Mail, Phone, MapPin, Send, Check, Copy, Calendar } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Check,
+  Copy,
+  Calendar,
+  MessageCircle,
+} from "lucide-react";
 import { Advisor } from "@/components/ai/Advisor";
 import { submitContactForm } from "./actions";
-import { siteConfig } from "@/lib/site-config";
+import { getWhatsAppHref, siteConfig } from "@/lib/site-config";
 
 interface FieldErrors {
   name?: string;
@@ -73,6 +82,12 @@ function getPrefillContext(sourceParam: string, scope: string) {
       initialBrief: `Budget Planner Estimate:\n${scope}\n\nProject details: `,
     };
   }
+  if (sourceParam === "advisor") {
+    return {
+      heading: "Included from Project Advisor",
+      initialBrief: `From Project Advisor chat:\n${scope}\n\nAdditional details: `,
+    };
+  }
   return {
     heading: "Included project note",
     initialBrief: `${scope}\n\nProject details: `,
@@ -103,7 +118,32 @@ export default function ContactClient() {
     message: string;
   } | null>(null);
 
+  const appliedQueryRef = useRef(`${sourceParam}|${typeParam}|${prefilledScope}`);
+
+  useEffect(() => {
+    const nextKey = `${sourceParam}|${typeParam}|${prefilledScope}`;
+    if (nextKey === appliedQueryRef.current || !prefilledScope) return;
+    appliedQueryRef.current = nextKey;
+
+    const nextPrefill = getPrefillContext(sourceParam, prefilledScope);
+    const nextType = inferProjectType(typeParam, prefilledScope);
+    const rafId = requestAnimationFrame(() => {
+      setProjectType(nextType);
+      setBrief(nextPrefill.initialBrief);
+      setShowPrefillBanner(true);
+      setResult(null);
+      setFieldErrors((prev) => ({ ...prev, message: undefined }));
+      formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [prefilledScope, sourceParam, typeParam]);
+
   const isPhoneRequired = replyMethod === "Phone / WhatsApp";
+  const whatsappHref = getWhatsAppHref(
+    prefilledScope
+      ? `Hi Daurix Solutions, I'd like to discuss this:\n${prefilledScope.slice(0, 360)}`
+      : "Hi Daurix Solutions, I'd like to discuss a project."
+  );
 
   function validateForm(formData: FormData): FieldErrors {
     const errors: FieldErrors = {};
@@ -165,26 +205,7 @@ export default function ContactClient() {
   }
 
   return (
-    <div className="bg-white text-[#0F172A]">
-      <Section className="pt-28 md:pt-36 pb-12 border-b border-[#CBD5E1] bg-white bg-arch-grid">
-        <p className="text-xs font-semibold text-[#0F172A] mb-3 animate-enter-up">
-          Get in Touch
-        </p>
-        <h1
-          className="font-display text-4xl md:text-6xl font-bold tracking-tight text-[#0F172A] max-w-3xl mb-5 animate-enter-up"
-          style={{ animationDelay: "70ms" }}
-        >
-          Let&apos;s talk about your project.
-        </h1>
-        <p
-          className="text-[#475569] text-base md:text-lg max-w-2xl leading-relaxed animate-enter-up"
-          style={{ animationDelay: "140ms" }}
-        >
-          Share what you want to build, your rough timeline, or any questions you have. We reply to every message within one business day.
-        </p>
-      </Section>
-
-      <Section className="py-12 md:py-16 bg-[#F1F5F9]">
+    <Section className="py-12 md:py-16 bg-[#F1F5F9]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7 bg-white border border-[#CBD5E1] rounded-2xl p-6 md:p-10 shadow-[0_14px_32px_-20px_rgba(15,23,42,0.12)]">
             {result?.success ? (
@@ -243,6 +264,15 @@ export default function ContactClient() {
                         className="underline font-semibold font-mono tabular-nums"
                       >
                         {siteConfig.phone}
+                      </a>{" "}
+                      or{" "}
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline font-semibold"
+                      >
+                        WhatsApp
                       </a>
                       .
                     </p>
@@ -254,7 +284,9 @@ export default function ContactClient() {
                     <p className="font-semibold text-[#0F172A]">
                       {prefill.heading}
                     </p>
-                    <p className="text-[#475569] leading-relaxed">{prefilledScope}</p>
+                    <p className="text-[#475569] leading-relaxed whitespace-pre-line">
+                      {prefilledScope}
+                    </p>
                   </div>
                 )}
 
@@ -536,22 +568,56 @@ export default function ContactClient() {
                   </span>
                 </a>
 
-                <div className="flex items-center gap-3 text-[#475569]">
-                  <MapPin size={17} className="text-[#0F172A] shrink-0" />
-                  <span>{siteConfig.location}</span>
+                <div className="flex items-start gap-3 text-[#475569]">
+                  <MapPin size={17} className="text-[#0F172A] shrink-0 mt-0.5" />
+                  <div className="space-y-0.5">
+                    <span className="block">{siteConfig.location}</span>
+                    <span className="block text-xs text-[#64748B]">
+                      {siteConfig.languages}
+                    </span>
+                  </div>
                 </div>
+
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 w-full py-2.5 px-4 bg-[#F8FAFC] hover:bg-[#0F172A] border border-[#0F172A] text-[#0F172A] hover:text-white text-xs font-semibold rounded-lg transition-colors inline-flex items-center justify-center gap-2 min-h-[44px]"
+                >
+                  <MessageCircle size={15} />
+                  <span>Chat on WhatsApp</span>
+                </a>
 
                 {siteConfig.bookingUrl && (
                   <a
                     href={siteConfig.bookingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 w-full py-2.5 px-4 bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#CBD5E1] hover:border-[#0F172A] text-[#0F172A] text-xs font-semibold rounded-lg transition-colors inline-flex items-center justify-center gap-2 min-h-[42px]"
+                    className="w-full py-2.5 px-4 bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#CBD5E1] hover:border-[#0F172A] text-[#0F172A] text-xs font-semibold rounded-lg transition-colors inline-flex items-center justify-center gap-2 min-h-[42px]"
                   >
                     <Calendar size={14} />
                     <span>Book a 20-Min Discovery Call</span>
                   </a>
                 )}
+              </div>
+
+              <div className="pt-4 border-t border-[#E2E8F0] space-y-2.5 text-xs">
+                <p className="font-semibold text-[#0F172A]">
+                  Accepted Payment Methods
+                </p>
+                <div className="space-y-1 text-[#475569] leading-relaxed">
+                  <p>
+                    <span className="font-semibold text-[#0F172A]">Pakistan (PKR):</span>{" "}
+                    {siteConfig.localPaymentMethods.join(" · ")}
+                  </p>
+                  <p>
+                    <span className="font-semibold text-[#0F172A]">International (USD):</span>{" "}
+                    {siteConfig.internationalPaymentMethods.join(" · ")}
+                  </p>
+                </div>
+                <p className="text-[11px] text-[#64748B]">
+                  Account details are shared privately once your quote is confirmed.
+                </p>
               </div>
             </div>
 
@@ -581,7 +647,6 @@ export default function ContactClient() {
             <Advisor />
           </div>
         </div>
-      </Section>
-    </div>
+    </Section>
   );
 }

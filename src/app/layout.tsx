@@ -5,21 +5,26 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { ViewTransitions } from "next-view-transitions";
+import { CurrencyProvider } from "@/components/providers/CurrencyProvider";
 import { siteConfig } from "@/lib/site-config";
+import { getAbsoluteUrl } from "@/lib/seo";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-bricolage",
+  display: "swap",
 });
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
+  display: "swap",
 });
 
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -30,7 +35,10 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     "Business Website Design",
+    "Web Design Pakistan",
     "Online Store Development",
+    "Online Store COD Pakistan",
+    "Affordable Website Design Pakistan",
     "Startup MVP Studio",
     "Next.js Web Apps",
     "Custom Web Applications",
@@ -39,14 +47,10 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
   metadataBase: new URL(siteConfig.baseUrl),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description:
-      "Fast business websites, online stores, and custom web apps built cleanly for growing brands.",
-    url: siteConfig.baseUrl,
+      "Fast business websites, online stores (COD, local & global checkout), and custom web apps for brands in Pakistan and worldwide.",
     siteName: siteConfig.name,
     locale: "en_US",
     type: "website",
@@ -69,10 +73,12 @@ const structuredData = {
   "@type": "ProfessionalService",
   name: siteConfig.name,
   description: siteConfig.description,
-  url: siteConfig.baseUrl,
+  url: getAbsoluteUrl("/"),
   email: siteConfig.email,
   telephone: siteConfig.phone,
-  areaServed: "Worldwide",
+  areaServed: ["Pakistan", "Worldwide"],
+  availableLanguage: ["English", "Urdu"],
+  currenciesAccepted: "USD, PKR",
   priceRange: "$ - $$",
 };
 
@@ -98,10 +104,12 @@ export default function RootLayout({
           >
             Skip to main content
           </a>
-          <Navbar />
-          <main id="main-content" className="min-h-screen">{children}</main>
-          <Footer />
-          <FloatingContact />
+          <CurrencyProvider>
+            <Navbar />
+            <main id="main-content" className="min-h-screen">{children}</main>
+            <Footer />
+            <FloatingContact />
+          </CurrencyProvider>
         </body>
       </html>
     </ViewTransitions>

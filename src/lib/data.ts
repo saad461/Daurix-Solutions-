@@ -8,7 +8,7 @@ export interface Project {
   image: string;
   featuredImage: string;
   images: string[];
-  url: string;
+  url?: string;
   techStack: string[];
   slug: string;
 }
@@ -47,7 +47,8 @@ const projects: Project[] = [
       "/projects/byon-site/3.webp",
       "/projects/byon-site/4.webp",
     ],
-    url: "https://byon.site",
+    // Temporarily paused until the new live URL is ready
+    url: undefined,
     techStack: ["Next.js", "TypeScript", "Rust/Wasm", "Tailwind CSS", "Vercel"],
   },
   {
@@ -72,7 +73,7 @@ const projects: Project[] = [
     image: "/projects/aaleimran-welfare.webp",
     featuredImage: "/projects/aaleimran-welfare.webp",
     images: ["/projects/aaleimran-welfare.webp"],
-    url: "https://aaleimranwelfare.org",
+    url: "https://www.aaleimranwelfare.org",
     techStack: ["Next.js", "Supabase", "Node.js", "Tailwind CSS", "D3.js"],
   },
   {
@@ -102,7 +103,8 @@ const projects: Project[] = [
       "/projects/musarat-boutique/3.webp",
       "/projects/musarat-boutique/4.webp",
     ],
-    url: "https://musaratbotique.store",
+    // Temporarily paused until the new live URL is ready
+    url: undefined,
     techStack: [
       "Next.js",
       "Shopify API",
@@ -133,7 +135,8 @@ const projects: Project[] = [
     image: "/projects/fitneura.webp",
     featuredImage: "/projects/fitneura.webp",
     images: ["/projects/fitneura/1.webp", "/projects/fitneura/2.webp"],
-    url: "https://fitneura.site",
+    // Temporarily paused until the new live URL is ready
+    url: undefined,
     techStack: ["React", "Supabase", "Tailwind CSS", "PostgreSQL", "Radix UI"],
   },
   {
@@ -163,7 +166,8 @@ const projects: Project[] = [
       "/projects/daurix-skills/3.webp",
       "/projects/daurix-skills/4.webp",
     ],
-    url: "https://daurix-skills.vercel.app",
+    // Temporarily paused until the new live URL is ready
+    url: undefined,
     techStack: ["Next.js", "OpenAI API", "Pinecone", "Tailwind CSS", "Supabase"],
   },
 ];
@@ -178,8 +182,8 @@ const services: Service[] = [
   {
     title: "Online Stores & Checkout",
     description:
-      "Custom e-commerce storefronts powered by Shopify or Stripe so customers can browse smoothly and pay with confidence.",
-    features: ["Shopify & Stripe", "Smooth Mobile Cart", "Inventory Sync"],
+      "Custom e-commerce storefronts supporting Cash on Delivery (COD), WhatsApp orders, Safepay, PayFast, Shopify, or Stripe so customers in Pakistan and abroad can buy with confidence.",
+    features: ["COD, Safepay & Stripe", "Smooth Mobile Cart", "WhatsApp & Inventory Sync"],
   },
   {
     title: "Startup MVPs & Web Apps",

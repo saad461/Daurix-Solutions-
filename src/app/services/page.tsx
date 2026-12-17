@@ -1,16 +1,64 @@
 import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import { Section } from "@/components/layout/Section";
 import ServicesClient from "./ServicesClient";
 import { getServices } from "@/lib/data";
-import { Metadata } from "next";
+import { getServiceFaqs } from "@/lib/faq-data";
+import { PROJECT_TYPES } from "@/lib/pricing";
+import { siteConfig } from "@/lib/site-config";
+import { buildPageMetadata, getAbsoluteUrl } from "@/lib/seo";
 import { LeadMagnet } from "@/components/ui/LeadMagnet";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Web Design, Online Stores & App Services",
   description:
-    "Business websites, online stores, startup MVPs, and custom web apps built cleanly by Daurix Solutions.",
+    "Business websites, online stores with COD, Safepay, PayFast, or Stripe, startup MVPs, and custom web apps for Pakistan and worldwide.",
+  path: "/services",
+});
+
+const serviceStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Web Design, Online Stores & Software Development",
+  provider: {
+    "@type": "ProfessionalService",
+    name: siteConfig.name,
+    url: getAbsoluteUrl("/"),
+  },
+  areaServed: ["Pakistan", "Worldwide"],
+  url: getAbsoluteUrl("/services"),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Daurix Solutions Services",
+    itemListElement: PROJECT_TYPES.map((item) => ({
+      "@type": "Offer",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: item.basePrice,
+        priceCurrency: "USD",
+      },
+      itemOffered: {
+        "@type": "Service",
+        name: item.label,
+        description: item.description,
+      },
+    })),
+  },
+};
+
+const faqStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: getServiceFaqs("USD").map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
 };
 
 async function ServicesContent() {
@@ -21,6 +69,14 @@ async function ServicesContent() {
 export default function ServicesPage() {
   return (
     <div className="bg-white text-[#0F172A]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceStructuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+      />
       <Section className="pt-28 md:pt-36 pb-12 border-b border-[#CBD5E1] bg-white bg-arch-grid print:hidden">
         <p className="text-xs font-semibold text-[#0F172A] mb-3 animate-enter-up">
           What We Offer
@@ -35,7 +91,7 @@ export default function ServicesPage() {
           className="text-[#475569] text-base md:text-lg max-w-2xl leading-relaxed animate-enter-up"
           style={{ animationDelay: "140ms" }}
         >
-          From your company’s first modern website to online stores and Version 1 web apps, we build clean products that are fast, secure, and easy to grow.
+          From your company’s first modern website to online stores and Version 1 web apps, we build clean products for clients in Pakistan and worldwide—quoted clearly in USD or PKR with 40 / 30 / 30 milestones and zero retainer lock-in.
         </p>
       </Section>
 

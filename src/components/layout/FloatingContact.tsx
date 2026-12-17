@@ -57,10 +57,14 @@ export const FloatingContact = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  const isPlanPage = pathname === "/plan";
+
   return (
     <div
       ref={containerRef}
-      className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5 pointer-events-none print:hidden"
+      className={`fixed right-3 sm:right-6 z-40 flex flex-col items-end gap-2.5 pointer-events-none print:hidden ${
+        isPlanPage ? "bottom-[72px] lg:bottom-6" : "bottom-3 sm:bottom-6"
+      }`}
     >
       {isAdvisorOpen && (
         <div className="pointer-events-auto animate-panel-in">

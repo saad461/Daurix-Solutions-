@@ -8,7 +8,7 @@ const partners = [
   { index: "01", name: "Next.js & React", role: "Fast, SEO-friendly websites & web apps" },
   { index: "02", name: "Vercel", role: "Instant global hosting & automatic SSL" },
   { index: "03", name: "Supabase & Postgres", role: "Secure user logins & databases" },
-  { index: "04", name: "Stripe & Shopify", role: "Trusted online payments & stores" },
+  { index: "04", name: "Payments & Commerce", role: "COD, Safepay, PayFast, Stripe & Shopify" },
   { index: "05", name: "OpenAI & Gemini", role: "Practical AI search & assistants" },
   { index: "06", name: "Tailwind CSS", role: "Clean mobile-first UI design" },
 ];

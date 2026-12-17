@@ -195,15 +195,21 @@ export default function PortfolioClient({ projects }: { projects: Project[] }) {
                       />
                     </Link>
 
-                    <Link
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#475569] hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0"
-                    >
-                      <span>Live Site</span>
-                      <ArrowUpRight size={13} />
-                    </Link>
+                    {project.url ? (
+                      <Link
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#475569] hover:text-[#0F172A] transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span>Live Site</span>
+                        <ArrowUpRight size={13} />
+                      </Link>
+                    ) : (
+                      <span className="text-[11px] font-medium text-[#64748B] whitespace-nowrap shrink-0">
+                        Link updating
+                      </span>
+                    )}
                   </div>
                 </div>
               </article>

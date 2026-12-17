@@ -1,16 +1,18 @@
 import React, { Suspense } from "react";
+import type { Metadata } from "next";
 import { Section } from "@/components/layout/Section";
 import PortfolioClient from "./PortfolioClient";
 import { getProjects } from "@/lib/data";
-import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Portfolio",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Portfolio & Case Studies",
   description:
-    "Explore real websites, online stores, web apps, and AI tools built by Daurix Solutions.",
-};
+    "Explore shipped websites, Shopify and custom online stores, startup web apps, non-profit portals, and AI tools built by Daurix Solutions.",
+  path: "/portfolio",
+});
 
 async function PortfolioGrid() {
   const projects = await getProjects();
@@ -34,7 +36,15 @@ export default function PortfolioPage() {
           className="text-[#475569] text-base md:text-lg max-w-2xl leading-relaxed animate-enter-up"
           style={{ animationDelay: "140ms" }}
         >
-          Browse our recent launches across online stores, startup apps, non-profit portals, and smart AI tools.
+          Browse our recent launches across online stores, startup apps, non-profit portals, and smart AI tools. Compare{" "}
+          <Link href="/services" className="font-semibold text-[#0F172A] underline underline-offset-4 hover:text-[#475569]">
+            our services
+          </Link>{" "}
+          or use the{" "}
+          <Link href="/plan" className="font-semibold text-[#0F172A] underline underline-offset-4 hover:text-[#475569]">
+            budget planner
+          </Link>{" "}
+          to price a similar build in USD or PKR.
         </p>
       </Section>
 

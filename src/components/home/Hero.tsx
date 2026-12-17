@@ -3,7 +3,9 @@
 import React, { useState } from "react";
 import { Link } from "next-view-transitions";
 import { ArrowRight, Building2 } from "lucide-react";
-import heroStudioImg from "@/assets/images/hero_engineering_studio_1796982876544.jpg";
+import { useCurrency } from "@/components/providers/CurrencyProvider";
+import { formatPrice } from "@/lib/currency";
+import heroStudioImg from "@/assets/images/hero_engineering_studio_1796982876544.webp";
 
 const proofMetrics = [
   { value: "1–6 Weeks", label: "Typical launch for websites & MVPs" },
@@ -14,6 +16,7 @@ const proofMetrics = [
 
 export const Hero = () => {
   const [imgError, setImgError] = useState(false);
+  const { currency } = useCurrency();
 
   return (
     <section className="relative pt-28 pb-16 md:pt-32 md:pb-20 px-6 md:px-10 bg-white bg-arch-grid border-b border-[#CBD5E1] overflow-hidden">
@@ -40,7 +43,7 @@ export const Hero = () => {
                 className="text-base md:text-lg text-[#475569] leading-relaxed max-w-xl mb-8 animate-enter-up"
                 style={{ animationDelay: "140ms" }}
               >
-                Daurix Solutions builds fast business websites, high-converting online stores, and custom web apps for startups and growing brands—with clear pricing and direct communication.
+                Daurix Solutions builds fast business websites, high-converting online stores, and custom web apps for startups and growing brands in Pakistan and worldwide—with clear USD &amp; PKR pricing and direct communication.
               </p>
             </div>
 
@@ -72,7 +75,11 @@ export const Hero = () => {
                 </Link>
               </div>
               <p className="text-xs text-[#475569]">
-                Starter websites from $60 · Free 20-min chat · 100% code ownership
+                Starter websites from{" "}
+                <span className="font-mono tabular-nums font-semibold text-[#0F172A]">
+                  {formatPrice(60, currency)}
+                </span>{" "}
+                · Free 20-min chat · 100% code ownership
               </p>
             </div>
           </div>
